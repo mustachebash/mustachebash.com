@@ -17,13 +17,13 @@ App Platform app at `https://stage.mustachebash.com`. It uses the live API for t
 data and disables purchase submission, including Apple Pay, in the preview.
 
 The workflow shares the `DIGITALOCEAN_PAT` secret used by production and uses
-the built-in `GITHUB_TOKEN` to push the image. Make these secrets available to
-the staging job.
+the built-in `GITHUB_TOKEN` to push a `stage-<commit SHA>` tag to the existing
+public package at `ghcr.io/mustachebash/public`. DigitalOcean pulls the image by
+digest. The preview password hash is supplied at runtime.
 
 | Secret | Value |
 | --- | --- |
 | `DIGITALOCEAN_PAT` | The existing App Platform token. It needs permission to create the staging app on the first run and update it on later runs. |
-| `GHCR_CREDENTIALS` | Reuse a shared registry pull secret if it has access to the private `mustachebash/public-staging` package. Otherwise, set `username:token` in the `staging` environment using a GitHub personal access token (classic) with `read:packages`. DigitalOcean uses it to pull the image even after the Actions job ends. |
 | `STAGE_HTPASSWD_B64` | Base64-encoded bcrypt htpasswd entries for the `staging` environment. |
 
 To enter a password interactively and upload the encoded entry without printing it, run

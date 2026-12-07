@@ -37,11 +37,10 @@ jobs:
       - name: Check deployment secrets
         env:
           DIGITALOCEAN_PAT: ${{ secrets.DIGITALOCEAN_PAT }}
-          GHCR_CREDENTIALS: ${{ secrets.GHCR_CREDENTIALS }}
           HTPASSWD: ${{ secrets.STAGE_HTPASSWD_B64 }}
         run: |
-          if [[ -z "$DIGITALOCEAN_PAT" || -z "$GHCR_CREDENTIALS" || -z "$HTPASSWD" ]]; then
-            echo 'Staging needs access to DIGITALOCEAN_PAT, GHCR_CREDENTIALS and STAGE_HTPASSWD_B64.' >&2
+          if [[ -z "$DIGITALOCEAN_PAT" || -z "$HTPASSWD" ]]; then
+            echo 'Staging needs access to DIGITALOCEAN_PAT and STAGE_HTPASSWD_B64.' >&2
             exit 1
           fi
       - uses: actions/checkout@v4
@@ -57,7 +56,7 @@ jobs:
           context: .
           target: staging
           push: true
-          tags: ghcr.io/mustachebash/public-staging:${{ github.sha }}
+          tags: ghcr.io/mustachebash/public:stage-${{ github.sha }}
           labels: org.opencontainers.image.source=https://github.com/${{ github.repository }}
       - name: Deploy staging app
         uses: digitalocean/app_action/deploy@v2
@@ -66,5 +65,4 @@ jobs:
           token: ${{ secrets.DIGITALOCEAN_PAT }}
         env:
           STAGE_IMAGE_DIGEST: ${{ steps.image.outputs.digest }}
-          GHCR_CREDENTIALS: ${{ secrets.GHCR_CREDENTIALS }}
           STAGE_HTPASSWD_B64: ${{ secrets.STAGE_HTPASSWD_B64 }}
