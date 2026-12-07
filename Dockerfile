@@ -41,6 +41,22 @@ RUN --mount=type=cache,target=/root/.npm \
 	--mount=type=bind,source=.env.production,target=.env.production \
 	npm run build
 
+FROM build-deps AS staging-build
+RUN --mount=type=cache,target=/root/.npm \
+	--mount=type=bind,source=astro.config.mjs,target=astro.config.mjs \
+	--mount=type=bind,source=tsconfig.json,target=tsconfig.json \
+	--mount=type=bind,source=types.d.ts,target=types.d.ts \
+	--mount=type=bind,source=src,target=src \
+	--mount=type=bind,source=public,target=public \
+	--mount=type=bind,source=.env.production,target=.env.production \
+	STAGE_PREVIEW=true npm run build
+
+FROM nginx:1.27.3-alpine AS staging
+COPY .do/nginx-staging.conf /etc/nginx/conf.d/default.conf
+COPY --chmod=755 .do/40-staging-auth.sh /docker-entrypoint.d/40-staging-auth.sh
+COPY --from=staging-build /build/dist /static
+WORKDIR /static
+
 # release
 FROM nginx:1.27.3-alpine AS release
 # Replace the default config
