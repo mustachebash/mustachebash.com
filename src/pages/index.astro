@@ -20,6 +20,8 @@ import nextBashPosterImg from './_img/next-bash-poster.webp';
 import photoBreakImg from './_img/photo-break.webp';
 
 const recapUrl = 'https://youtu.be/dAb-nCPd2rQ';
+const desktopVideoId = 'y6_wSRdGZ2I';
+const mobileVideoId = 'sAiQslMPP7M';
 ---
 
 <Layout
@@ -47,12 +49,18 @@ const recapUrl = 'https://youtu.be/dAb-nCPd2rQ';
 					<h2>Where the soul of<br />&lsquo;75 comes alive</h2>
 					<p>A boutique celebration of free love, funkified fashion and the thick staches of yesteryear.</p>
 				</div>
-				<a class="video" href={recapUrl} target="_blank" rel="noopener noreferrer">
-					<picture>
-						<source media="(max-width: 679px)" srcset={videoCoverMobileImg.src} width={videoCoverMobileImg.width} height={videoCoverMobileImg.height} />
-						<img src={videoCoverImg.src} width={videoCoverImg.width} height={videoCoverImg.height} alt="Watch the Mustache Bash video" />
-					</picture>
-				</a>
+				<div class="video" data-desktop-video={desktopVideoId} data-mobile-video={mobileVideoId}>
+					<div class="video-screen" id="home-video">
+						<a class="video-poster" href={`https://youtu.be/${desktopVideoId}`} target="_blank" rel="noopener noreferrer">
+							<picture>
+								<source media="(width < 680px)" srcset={videoCoverMobileImg.src} width={videoCoverMobileImg.width} height={videoCoverMobileImg.height} />
+								<img src={videoCoverImg.src} width={videoCoverImg.width} height={videoCoverImg.height} alt="" />
+							</picture>
+							<span>Watch on YouTube</span>
+						</a>
+					</div>
+					<button class="video-sound" type="button" aria-controls="home-video" disabled>Unmute video</button>
+				</div>
 				<a class="watch-more" href={recapUrl} target="_blank" rel="noopener noreferrer">Watch More</a>
 			</div>
 		</PageContainer>
@@ -124,6 +132,125 @@ const recapUrl = 'https://youtu.be/dAb-nCPd2rQ';
 	</section>
 </Layout>
 
+<script>
+	interface YouTubePlayer {
+		mute(): void;
+		unMute(): void;
+		playVideo(): void;
+		destroy(): void;
+	}
+
+	interface YouTubePlayerOptions {
+		events: {
+			onReady(event: { target: YouTubePlayer }): void;
+			onError(): void;
+		};
+	}
+
+	const youtube = window as Window & {
+		YT?: { Player: new (iframe: HTMLIFrameElement, options: YouTubePlayerOptions) => YouTubePlayer };
+		onYouTubeIframeAPIReady?: () => void;
+	};
+
+	const video = document.querySelector<HTMLElement>('#tagline-video .video')!;
+	const screen = video.querySelector<HTMLElement>('.video-screen')!;
+	const poster = video.querySelector<HTMLAnchorElement>('.video-poster')!;
+	const unmute = video.querySelector<HTMLButtonElement>('.video-sound')!;
+	const mobile = matchMedia('(width < 680px)');
+
+	if (video.dataset.desktopVideo && video.dataset.mobileVideo) {
+		const { desktopVideo, mobileVideo } = video.dataset;
+		let videoId = '';
+		let player: YouTubePlayer | undefined;
+		let readyPlayer: YouTubePlayer | undefined;
+		let autoplayPending = false;
+		let visible = false;
+		let loadingApi = false;
+
+		function autoplay() {
+			if (visible && readyPlayer && autoplayPending) {
+				autoplayPending = false;
+				readyPlayer.playVideo();
+			}
+		}
+
+		function syncVideo() {
+			const selectedId = mobile.matches ? mobileVideo : desktopVideo;
+			poster.href = `https://youtu.be/${selectedId}`;
+			if (selectedId !== videoId) {
+				player?.destroy();
+				player = readyPlayer = undefined;
+				unmute.disabled = true;
+				poster.hidden = false;
+				videoId = '';
+			}
+			if (!visible || selectedId === videoId) return;
+
+			if (!youtube.YT?.Player) {
+				if (loadingApi) return;
+				loadingApi = true;
+				youtube.onYouTubeIframeAPIReady = syncVideo;
+				const script = document.createElement('script');
+				script.src = 'https://www.youtube.com/iframe_api';
+				script.async = true;
+				document.head.append(script);
+				return;
+			}
+
+			videoId = selectedId;
+			const url = new URL(`https://www.youtube.com/embed/${videoId}`);
+			url.search = new URLSearchParams({
+				enablejsapi: '1',
+				origin: location.origin,
+				playsinline: '1',
+				rel: '0'
+			}).toString();
+
+			const iframe = document.createElement('iframe');
+			iframe.src = url.href;
+			iframe.title = 'The Mustache Bash video';
+			iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+			iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+			screen.append(iframe);
+			poster.hidden = true;
+			player = new youtube.YT.Player(iframe, {
+				events: {
+					onReady({ target }) {
+						if (!iframe.isConnected) return;
+						target.mute();
+						readyPlayer = target;
+						autoplayPending = true;
+						unmute.disabled = false;
+						autoplay();
+					},
+					onError() {
+						if (!iframe.isConnected) return;
+						player?.destroy();
+						player = readyPlayer = undefined;
+						unmute.disabled = true;
+						poster.hidden = false;
+					}
+				}
+			});
+		}
+
+		unmute.addEventListener('click', () => {
+			readyPlayer?.unMute();
+			readyPlayer?.playVideo();
+		});
+		mobile.addEventListener('change', syncVideo);
+		syncVideo();
+		new IntersectionObserver(
+			([entry]) => {
+				visible = (entry?.intersectionRatio ?? 0) >= 0.51;
+				syncVideo();
+				autoplay();
+			},
+			{ threshold: 0.51 }
+		).observe(screen);
+	}
+</script>
+
 <style>
 	#hero {
 		background: #e1e6e9;
@@ -188,11 +315,63 @@ const recapUrl = 'https://youtu.be/dAb-nCPd2rQ';
 	.video {
 		grid-area: video;
 	}
+	.video-screen {
+		position: relative;
+		aspect-ratio: 16 / 9;
+		min-height: 200px;
+		border-radius: 1.125rem;
+		overflow: hidden;
+		background-color: #000;
+	}
+	.video-poster,
+	.video-screen :global(iframe) {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+	}
+	.video-screen :global(iframe) {
+		border: 0;
+	}
+	.video-poster span {
+		position: absolute;
+		bottom: 1rem;
+		left: 1rem;
+		padding: 0.5rem 0.875rem;
+		border-radius: 999px;
+		background: #000;
+		color: #fff;
+		font-size: 0.875rem;
+		font-weight: 700;
+	}
+	.video-poster:focus-visible span {
+		outline: 2px solid #fff;
+		outline-offset: 2px;
+	}
 	.video img {
 		display: block;
 		width: 100%;
-		height: auto;
-		border-radius: 1.125rem;
+		height: 100%;
+		object-fit: cover;
+	}
+	.video-sound {
+		display: block;
+		margin: 0.5rem 0 0 auto;
+		padding: 0.5rem 0.875rem;
+		border: 1px solid currentColor;
+		border-radius: 999px;
+		background: transparent;
+		color: #000;
+		cursor: pointer;
+		font-size: 0.875rem;
+		font-weight: 700;
+	}
+	.video-sound:hover {
+		background-color: #000;
+		color: #fff;
+	}
+	.video-sound:disabled {
+		visibility: hidden;
 	}
 	.watch-more {
 		grid-area: watch-more;
@@ -215,13 +394,20 @@ const recapUrl = 'https://youtu.be/dAb-nCPd2rQ';
 		border-color: #000;
 		color: #fff;
 	}
-	@media (max-width: 679px) {
+	@media (width < 680px) {
 		#tagline-video {
 			padding: 0 0 3.75rem;
 		}
 		.video-layout {
 			grid-template: "tagline" "video" "watch-more" / minmax(0, 1fr);
 			max-width: 30rem;
+			margin-inline: auto;
+		}
+		.video-screen {
+			aspect-ratio: 9 / 16;
+		}
+		.video {
+			width: min(100%, 56.25svh);
 			margin-inline: auto;
 		}
 		.tagline {
