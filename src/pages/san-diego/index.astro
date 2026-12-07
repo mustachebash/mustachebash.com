@@ -1,5 +1,4 @@
 ---
-import { getImage } from 'astro:assets';
 import Layout from '@/layouts/Layout.astro';
 
 import PageContainer from '@/components/PageContainer.astro';
@@ -11,21 +10,18 @@ import PresaleTicker from '@/components/PresaleTicker.astro';
 import opengraphImg from './_img/opengraph-image.jpg';
 import jsonLD from './_jsonLD.json';
 
-import heroImg from './_img/hero.jpg';
-import heroImgMobile from './_img/hero-mobile.jpg';
+import heroImg from './_img/hero.webp';
+import heroImgMobile from './_img/hero-mobile.webp';
 import videoCoverImg from './_img/video-cover.jpg';
 import videoCoverMobileImg from './_img/video-cover-mobile.jpg';
 import introImg from './_img/intro.jpg';
-import venueImg from './_img/venue.png';
-import photoBreakImg from './_img/photo-break.jpg';
-import vipImg from './_img/vip-2027.jpg';
-import lineupImgImport from './_img/lineup.jpg';
-import lineupImgMobileImport from './_img/lineup-mobile.jpg';
+import venueImg from './_img/venue.webp';
+import photoBreakImg from './_img/photo-break.webp';
+import vipImg from './_img/vip-2027.webp';
+import lineupImg from './_img/lineup.webp';
+import lineupImgMobile from './_img/lineup-mobile.webp';
 
 import ResponsiveImage from '@/components/ResponsiveImage.astro';
-
-const lineupImg = await getImage({ src: lineupImgImport, format: 'webp' });
-const lineupImgMobile = await getImage({ src: lineupImgMobileImport, format: 'webp' });
 ---
 
 <Layout
@@ -377,7 +373,7 @@ const lineupImgMobile = await getImage({ src: lineupImgMobileImport, format: 'we
 		}
 	}
 	#set-times {
-		background: url('./_img/set-times.jpg') #ffffff no-repeat;
+		background: url('./_img/set-times.webp') #ffffff no-repeat;
 		background-position: bottom center;
 		background-size: cover;
 		padding: 6.25em 0 20em;
@@ -385,7 +381,7 @@ const lineupImgMobile = await getImage({ src: lineupImgMobileImport, format: 'we
 	}
 	@media (max-width: 600px) {
 		#set-times {
-			background-image: url('./_img/set-times-mobile.jpg');
+			background-image: url('./_img/set-times-mobile.webp');
 			padding: 2em 0 10em;
 		}
 	}

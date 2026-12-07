@@ -1,17 +1,17 @@
 ---
 import { Image } from 'astro:assets';
 
-import redFringePerformer from './img/gallery/red-fringe-performer.jpg';
-import discoBallCrowd from './img/gallery/disco-ball-crowd.jpg';
-import friendsDancing from './img/gallery/friends-dancing.jpg';
-import blueStageLasers from './img/gallery/blue-stage-lasers.jpg';
-import bubblesAtTheBarricade from './img/gallery/bubbles-at-the-barricade.jpg';
-import rollerSkaters from './img/gallery/roller-skaters.jpg';
+import redFringePerformer from './img/gallery/red-fringe-performer.webp';
+import discoBallCrowd from './img/gallery/disco-ball-crowd.webp';
+import friendsDancing from './img/gallery/friends-dancing.webp';
+import blueStageLasers from './img/gallery/blue-stage-lasers.webp';
+import bubblesAtTheBarricade from './img/gallery/bubbles-at-the-barricade.webp';
+import rollerSkaters from './img/gallery/roller-skaters.webp';
 import blueNightStage from './img/gallery/blue-night-stage.jpg';
-import redCarpetCrowd from './img/gallery/red-carpet-crowd.jpg';
-import coupleOnTheLawn from './img/gallery/couple-on-the-lawn.jpg';
-import outdoorStage from './img/gallery/outdoor-stage.jpg';
-import crowdUnderTheTent from './img/gallery/crowd-under-the-tent.jpg';
+import redCarpetCrowd from './img/gallery/red-carpet-crowd.webp';
+import coupleOnTheLawn from './img/gallery/couple-on-the-lawn.webp';
+import outdoorStage from './img/gallery/outdoor-stage.webp';
+import crowdUnderTheTent from './img/gallery/crowd-under-the-tent.webp';
 
 interface Props {
 	desktopLinkLabel?: string;
@@ -52,6 +52,7 @@ const columns = [
 								src={src}
 								alt={alt}
 								format="webp"
+								quality={74}
 								widths={[320, 480, 640, 800, 1024]}
 								sizes="(min-width: 1210px) 384px, (min-width: 680px) calc((100vw - 56px) / 3), calc(100vw - 40px)"
 								loading="lazy"

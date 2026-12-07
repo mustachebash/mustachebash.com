@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
-import { Picture, Image } from 'astro:assets';
+import { Image } from 'astro:assets';
 
 import PageContainer from '../components/PageContainer.astro';
 import NewsletterSignup from '../components/NewsletterSignup.astro';
@@ -10,14 +10,14 @@ import PresaleTicker from '../components/PresaleTicker.astro';
 
 import opengraphImg from './_img/opengraph-image.jpg';
 
-import heroImg from './_img/hero.jpg';
-import heroImgMobile from './_img/hero-mobile.jpg';
+import heroImg from './_img/hero.webp';
+import heroImgMobile from './_img/hero-mobile.webp';
 import videoCoverImg from './_img/home-video-still.jpg';
 import videoCoverMobileImg from './_img/home-video-still-mobile.jpg';
-import introImg from './_img/intro.jpg';
+import introImg from './_img/intro.webp';
 import nextBashBugImg from './_img/next-bash-bug.png';
-import nextBashPosterImg from './_img/next-bash-poster.jpg';
-import photoBreakImg from './_img/photo-break.jpg';
+import nextBashPosterImg from './_img/next-bash-poster.webp';
+import photoBreakImg from './_img/photo-break.webp';
 
 const recapUrl = 'https://youtu.be/dAb-nCPd2rQ';
 ---
@@ -86,8 +86,9 @@ const recapUrl = 'https://youtu.be/dAb-nCPd2rQ';
 				class="next-bash-poster"
 				src={nextBashPosterImg}
 				layout="constrained"
-				widths={[320, 470, 640, 940]}
+				widths={[320, 470, 640, nextBashPosterImg.width]}
 				sizes="(min-width: 850px) min(40vw, 470px), (min-width: 550px) 512px, 90vw"
+				quality={74}
 				alt="The Mustache Bash San Diego poster. Saturday, March 27. Lineup dropping soon."
 			/>
 		</div>
@@ -95,7 +96,7 @@ const recapUrl = 'https://youtu.be/dAb-nCPd2rQ';
 
 	<section id="photo-break">
 		<div class="photo-wrapper">
-			<Picture layout="full-width" src={photoBreakImg} alt="Gallery" />
+			<Image layout="full-width" src={photoBreakImg} format="webp" quality={64} alt="Gallery" />
 		</div>
 	</section>
 
@@ -106,8 +107,9 @@ const recapUrl = 'https://youtu.be/dAb-nCPd2rQ';
 			class="intro-image"
 			src={introImg}
 			layout="constrained"
-			widths={[360, 600, 700, 960, 1132]}
+			widths={[360, 600, 700, 960, introImg.width]}
 			sizes="(min-width: 680px) 50vw, 100vw"
+			quality={74}
 			alt="Disco collage with a sign reading The Bash returns 03.27.27"
 		/>
 		<div class="intro-text">
