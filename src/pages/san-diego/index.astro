@@ -129,12 +129,30 @@ import ResponsiveImage from '@/components/ResponsiveImage.astro';
 		</div><div class="vip-image"><img src={vipImg.src} alt="A man in a white suit beside a white horse" /></div>
 	</div></PageContainer></section>
 	<NewsletterSignup design2027 />
-	<section id="event-faq"><PageContainer><h3 class="section-title">FAQ</h3><h4 class="section-subtitle">General Info</h4>
-		<p class="section-copy">The next Mustache Bash is March 27 at Mariner’s Point Park in Mission Beach, San Diego. Doors open and music starts at 2:00 PM. Lineup and set times are subject to change.</p>
-		<p class="section-copy">The Mustache Bash is a 21+ event; bring a valid ID. Mustaches and '70s outfits are encouraged. Everyone is subject to search on entry, and the show takes place rain or shine.</p>
-		<h4 class="section-subtitle">Tickets and Check In</h4><p class="section-copy">Tickets are non-refundable. Have your ID and live ticket confirmation ready at check-in. For transfers, contact <a href="mailto:contact@mustachebash.com">contact@mustachebash.com</a>.</p>
-		<a href="/info">More Info &amp; FAQs</a>
-	</PageContainer></section>
+	<section id="event-faq" aria-labelledby="event-faq-title">
+		<PageContainer>
+			<div class="faq-content">
+				<h3 class="section-title" id="event-faq-title">FAQ</h3>
+				<div class="faq-group">
+					<h4 class="section-subtitle">General Info</h4>
+					<p>The next Mustache Bash is on <strong>March 27 at Mariner’s Point Park</strong> in Mission Beach, San Diego.</p>
+					<p>Doors open and music starts at <strong>2:00 PM</strong>. Lineup and set times are subject to change.</p>
+					<p>The Mustache Bash is a <strong>21+</strong> event. ID is required for wristband pickup and entry to the venue.</p>
+					<p>Mustaches and ’70s outfits are optional and strongly encouraged!</p>
+					<p>Everyone is subject to search upon entry.</p>
+					<p>The show will take place rain or shine.</p>
+				</div>
+				<div class="faq-group">
+					<h4 class="section-subtitle">Tickets and Check In</h4>
+					<p>Tickets are non-refundable.</p>
+					<p>Right after purchase, you’ll receive an email with your confirmation number and check-in instructions.</p>
+					<p>Have your ID and live ticket confirmation page ready to show at the check-in booth at the entry gates.</p>
+					<p>Buying tickets for a group? You’ll need to arrive together and show your live confirmation page at check-in.</p>
+					<p>To transfer your order to someone else, email <a href="mailto:contact@mustachebash.com">contact@mustachebash.com</a>.</p>
+				</div>
+			</div>
+		</PageContainer>
+	</section>
 </Layout>
 
 <style>
@@ -143,8 +161,38 @@ import ResponsiveImage from '@/components/ResponsiveImage.astro';
 	#vip { background: #dfe3e6; }
 	#vip .vip-image { overflow: hidden; }
 	#vip .vip-image img { width: 100%; }
-	#event-faq { background: white; padding: 5em 0; }
-	#event-faq p { max-width: 48em; }
+	#event-faq {
+		background: #fff;
+		padding: 5.625rem 0 7.25rem;
+		scroll-margin-top: 5.625rem;
+	}
+	.faq-content {
+		max-width: 48rem;
+	}
+	#event-faq .section-title {
+		margin: 0 0 0.75rem;
+	}
+	#event-faq .section-subtitle {
+		margin: 0 0 0.875rem;
+		transform: scaleX(var(--section-type-width));
+		transform-origin: left center;
+	}
+	.faq-group + .faq-group {
+		margin-top: 1.75rem;
+	}
+	.faq-group p {
+		font-size: 0.9375rem;
+		line-height: 1.125rem;
+		margin: 0;
+	}
+	.faq-group p + p {
+		margin-top: 0.875rem;
+	}
+	.faq-group a {
+		color: inherit;
+		text-decoration: underline;
+		overflow-wrap: anywhere;
+	}
 	@media (max-width: 600px) { #vip .vip-image { margin: 2em -1.875em 0; } }
 	#hero {
 		background: #e0e5e8;
@@ -811,13 +859,15 @@ import ResponsiveImage from '@/components/ResponsiveImage.astro';
 	}
 	@media (max-width: 600px) {
 		#event-faq {
-			padding-top: 3rem;
+			padding: 3.125rem 0 3.75rem;
+			scroll-margin-top: 4.8125rem;
 		}
-		#event-faq .section-title,
-		#event-faq .section-subtitle,
-		#event-faq .section-copy,
-		#event-faq a[href='/info'] {
+		.faq-content {
 			margin-inline: -0.625rem;
+		}
+		.faq-group p {
+			font-size: 0.9375rem;
+			line-height: 1.0625rem;
 		}
 		.venue-mobile-break {
 			display: revert;
