@@ -1,5 +1,6 @@
 import client from 'braintree-web/client';
 import hostedFields, { type HostedFields } from 'braintree-web/hosted-fields';
+import dataCollector from 'braintree-web/data-collector';
 import applePay, { ApplePaySession, type ApplePay } from 'braintree-web/apple-pay';
 import { API_HOST, BRAINTREE_TOKEN } from 'astro:env/client';
 
@@ -40,6 +41,7 @@ const customer: Record<string, any> = {},
 
 let cart: Record<string, any>[] = [],
 	promo: Record<string, any>;
+let deviceData: string | undefined;
 
 // Requires tickets section
 // Never allow this form to submit
@@ -117,6 +119,7 @@ function completePurchase(nonce: string) {
 		},
 		body: JSON.stringify({
 			paymentMethodNonce: nonce,
+			deviceData,
 			customer,
 			cart,
 			promoId: promo && promo.id,
@@ -311,18 +314,24 @@ function purchaseFlowInit({ hostedFieldsInstance, applePayInstance }: { hostedFi
 
 		for (const id of Object.values(events).flatMap(({ meta }) => meta.ticketsOrder)) {
 			if (!products[id]) continue;
-			const { name, price, status, eventId, admissionTier, type: productType } = products[id],
+			const { name, price, status, eventId, admissionTier, type: productType, meta: productMeta } = products[id],
 				alwaysAvailable = admissionTier === 'vip' || productType === 'accomodation',
 				classes = [];
+			const isCurrentOffer = status === 'active' && productType !== 'bundle-ticket' &&
+				(events[eventId].meta.currentTicket === id || alwaysAvailable) &&
+				(!productMeta?.saleStartsAt || now >= productMeta.saleStartsAt) &&
+				(!productMeta?.saleEndsAt || now < productMeta.saleEndsAt);
+			if (!isCurrentOffer) continue;
 
 			if (status !== 'active' || !Object.values(events).some(ev => ev.salesEnabled) || !events[eventId].meta.currentTicket || now < events[eventId].openingSales) classes.push('disabled');
 
 			if (status === 'archived') classes.push('sold-out');
 			if (promo && promo.productId === id) classes.push('promo');
 
-			ticketsListHTML.push(`<h6 class="${classes.join(' ')}" data-product-id="${id}">${name} - $${price}</h6>`);
+			ticketsListHTML.push(`<h6 class="section-subtitle ${classes.join(' ')}" data-product-id="${id}">${name} –&nbsp;$${price}</h6>`);
 
-			if (status === 'active' && events[eventId].salesEnabled && (events[eventId].meta.currentTicket === id || alwaysAvailable) && now > events[eventId].openingSales) {
+			if (isCurrentOffer && events[eventId].salesEnabled && now > events[eventId].openingSales) {
+				const ticketsPerPack = productMeta?.ticketsPerPack === 2 ? 2 : 1;
 				// The regex check is janky, but we don't want to pre-populate afterparty ticket quantities
 				quantitiesHTML.push(`
 					<div class="ticket flex-row flex-row-mobile">
@@ -330,12 +339,12 @@ function purchaseFlowInit({ hostedFieldsInstance, applePayInstance }: { hostedFi
 						<div class="select-wrap">
 							<select name="${id}-quantity">
 								<option selected value="0">0</option>
-								<option value="1">1</option>
+								<option value="1">${ticketsPerPack === 2 ? '1 pack (2 tickets)' : '1'}</option>
 								${
 									(!promo || promo.productId !== id) && productType !== 'accomodation'
-										? `<option value="2">2</option>
-									<option value="3">3</option>
-									<option value="4">4</option>`
+										? `<option value="2">${ticketsPerPack === 2 ? '2 packs (4 tickets)' : '2'}</option>
+									<option value="3">${ticketsPerPack === 2 ? '3 packs (6 tickets)' : '3'}</option>
+									<option value="4">${ticketsPerPack === 2 ? '4 packs (8 tickets)' : '4'}</option>`
 										: ''
 								}
 							</select>
@@ -512,8 +521,6 @@ function purchaseFlowInit({ hostedFieldsInstance, applePayInstance }: { hostedFi
 					applePayInstance
 						.tokenize({ token: event.payment.token })
 						.then(payload => {
-							console.log(JSON.stringify(event.payment));
-
 							try {
 								window.gtag?.('event', 'add_payment_info', {
 									currency: 'USD',
@@ -803,6 +810,9 @@ function braintreeInit() {
 	return client
 		.create({ authorization: BRAINTREE_TOKEN })
 		.then(clientInstance => {
+			const deviceDataPromise = dataCollector.create({ client: clientInstance })
+				.then(collector => { deviceData = collector.deviceData; })
+				.catch(error => { console.error('Device data collection unavailable', error); });
 			const hostedFieldsPromise = hostedFields.create({
 				client: clientInstance,
 				styles: {
@@ -829,6 +839,10 @@ function braintreeInit() {
 						selector: '#cvv',
 						placeholder: 'CVV'
 					},
+					postalCode: {
+						selector: '#postal-code',
+						placeholder: 'Billing ZIP / Postal Code'
+					},
 					expirationDate: {
 						selector: '#expiration',
 						placeholder: 'MM/YYYY'
@@ -850,7 +864,7 @@ function braintreeInit() {
 				applePayPromise = applePay.create({ client: clientInstance }).catch(applePayErr => console.error('Error creating applePayInstance:', applePayErr)) as Promise<ApplePay>;
 			}
 
-			return Promise.all([hostedFieldsPromise, applePayPromise]).then(([hostedFieldsInstance, applePayInstance]) => ({ hostedFieldsInstance, applePayInstance }));
+			return Promise.all([hostedFieldsPromise, applePayPromise, deviceDataPromise]).then(([hostedFieldsInstance, applePayInstance]) => ({ hostedFieldsInstance, applePayInstance }));
 		})
 		.then(purchaseFlowInit)
 		.catch(e => {

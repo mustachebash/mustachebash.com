@@ -11,9 +11,10 @@ interface Props {
 	openGraphImage?: ImageMetadata;
 	jsonLD?: Record<string, unknown>;
 	robots?: string;
+	bodyClass?: string;
 }
 
-const { title, openGraphTitle, openGraphDescription, openGraphImage, jsonLD, robots } = Astro.props;
+const { title, openGraphTitle, openGraphDescription, openGraphImage, jsonLD, robots, bodyClass } = Astro.props;
 
 // This allows us to use an absolute URL but still process and hash the image name
 const ogImageURL = openGraphImage ? new URL(openGraphImage.src, Astro.site).href : '';
@@ -145,7 +146,7 @@ const ogImageURL = openGraphImage ? new URL(openGraphImage.src, Astro.site).href
 		<!-- End TikTok Pixel Code-->
 	</head>
 
-	<body>
+	<body class={bodyClass}>
 		<header>
 			<PageContainer>
 				<div class="flex-row">

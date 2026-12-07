@@ -1,7 +1,7 @@
 ---
 import Layout from '@/layouts/Layout.astro';
 
-import { Picture } from 'astro:assets';
+import { Image } from 'astro:assets';
 
 import PageContainer from '@/components/PageContainer.astro';
 import NewsletterSignup from '@/components/NewsletterSignup.astro';
@@ -9,10 +9,10 @@ import ResponsiveImage from '@/components/ResponsiveImage.astro';
 
 import opengraphImg from './_img/opengraph-image.jpg';
 
-import heroImg from './_img/hero.jpg';
-import heroImgMobile from './_img/hero-mobile.jpg';
+import heroImg from './_img/hero.webp';
+import heroImgMobile from './_img/hero-mobile.webp';
 import introImg from './_img/intro.jpg';
-import polaroidsImg from './_img/polaroids.jpg';
+import polaroidsImg from './_img/polaroids.webp';
 import artistsStickerImg from './_img/artists-sticker.jpg';
 
 import bash1Img from './_img/bash-1.jpg';
@@ -43,8 +43,8 @@ import bash15Img from './_img/bash-15.jpg';
 			<div class="graphics">
 				<picture>
 					<source media="(min-width: 680px)" srcset={heroImg.src} />
-					<source srcset={heroImgMobile.src} />
-					<img src={heroImg.src} alt="Mustache Bash Tradition" />
+					<source srcset={heroImgMobile.src} width={heroImgMobile.width} height={heroImgMobile.height} />
+					<img src={heroImg.src} width={heroImg.width} height={heroImg.height} alt="Mustache Bash Tradition" />
 				</picture>
 			</div>
 		</PageContainer>
@@ -77,7 +77,7 @@ import bash15Img from './_img/bash-15.jpg';
 
 	<section id="polaroids">
 		<div class="photo-wrapper">
-			<Picture layout="full-width" src={polaroidsImg} alt="Gallery" />
+			<Image layout="full-width" src={polaroidsImg} format="webp" quality={70} alt="Gallery" />
 		</div>
 	</section>
 
@@ -375,11 +375,11 @@ import bash15Img from './_img/bash-15.jpg';
 	</PageContainer>
 </section>
 
-<NewsletterSignup />
+<NewsletterSignup design2027 />
 
 <style>
 	#hero {
-		background: #dfe3e6;
+		background: #e1e5e8;
 		box-sizing: border-box;
 	}
 
@@ -389,7 +389,6 @@ import bash15Img from './_img/bash-15.jpg';
 
 	@media (max-width: 600px) {
 		#hero {
-			background: #dfe3e6;
 			height: auto;
 			padding-bottom: 3em;
 		}
@@ -400,13 +399,14 @@ import bash15Img from './_img/bash-15.jpg';
 		margin-right: -1.875em;
 	}
 
-	#hero .graphics img,
-	#hero .graphics picture {
-		max-width: 100%;
+	#hero .graphics img {
+		display: block;
+		width: 100%;
+		height: auto;
 	}
 
 	#tagline {
-		background-color: #dfe3e6;
+		background-color: #e1e5e8;
 		padding-bottom: 2em;
 	}
 
