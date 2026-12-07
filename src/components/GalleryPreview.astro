@@ -1,0 +1,159 @@
+---
+import { Image } from 'astro:assets';
+
+import redFringePerformer from './img/gallery/red-fringe-performer.jpg';
+import discoBallCrowd from './img/gallery/disco-ball-crowd.jpg';
+import friendsDancing from './img/gallery/friends-dancing.jpg';
+import blueStageLasers from './img/gallery/blue-stage-lasers.jpg';
+import bubblesAtTheBarricade from './img/gallery/bubbles-at-the-barricade.jpg';
+import rollerSkaters from './img/gallery/roller-skaters.jpg';
+import blueNightStage from './img/gallery/blue-night-stage.jpg';
+import redCarpetCrowd from './img/gallery/red-carpet-crowd.jpg';
+import coupleOnTheLawn from './img/gallery/couple-on-the-lawn.jpg';
+import outdoorStage from './img/gallery/outdoor-stage.jpg';
+import crowdUnderTheTent from './img/gallery/crowd-under-the-tent.jpg';
+
+interface Props {
+	desktopLinkLabel?: string;
+}
+
+const { desktopLinkLabel } = Astro.props;
+const columns = [
+	[
+		{ src: redFringePerformer, alt: 'A singer in red fringe performs at the mic' },
+		{ src: discoBallCrowd, alt: 'Festivalgoers in glitter and faux fur dance in the crowd' },
+		{ src: friendsDancing, alt: 'Friends in sequins and sunglasses dance together' }
+	],
+	[
+		{ src: blueStageLasers, alt: 'Blue and red lasers light up the dance floor' },
+		{ src: bubblesAtTheBarricade, alt: 'Festivalgoers laugh amid bubbles at the barricade' },
+		{ src: rollerSkaters, alt: 'Two roller skaters pose on a checkerboard floor' },
+		{ src: blueNightStage, alt: 'A beam of blue light shines over the outdoor crowd after dark' }
+	],
+	[
+		{ src: redCarpetCrowd, alt: 'An overhead view of the crowd lining the red carpet' },
+		{ src: coupleOnTheLawn, alt: 'Two festivalgoers stroll across the sunny lawn' },
+		{ src: outdoorStage, alt: 'A crowd gathers around the outdoor stage under a blue sky' },
+		{ src: crowdUnderTheTent, alt: 'A packed dance floor beneath the festival tent' }
+	]
+];
+---
+
+<section id="gallery" aria-labelledby="gallery-heading">
+	<div class="gallery-content">
+		<h3 id="gallery-heading" class="section-title">Gallery</h3>
+		<p class="gallery-subtitle section-subtitle">A Few Choice Memories<br class="mobile-break" /> from Years Past</p>
+		<div class="gallery-photos">
+			{
+				columns.map(column => (
+					<div class="gallery-column">
+						{column.map(({ src, alt }) => (
+							<Image
+								src={src}
+								alt={alt}
+								format="webp"
+								widths={[320, 480, 640, 800, 1024]}
+								sizes="(min-width: 1210px) 384px, (min-width: 680px) calc((100vw - 56px) / 3), calc(100vw - 40px)"
+								loading="lazy"
+								decoding="async"
+							/>
+						))}
+					</div>
+				))
+			}
+		</div>
+		<a class="ghost-button" href="/gallery">
+			{desktopLinkLabel && <span class="desktop-link-label">{desktopLinkLabel}</span>}
+			<span class:list={{ 'mobile-link-label': desktopLinkLabel }}>View the Archive</span>
+		</a>
+	</div>
+</section>
+
+<style>
+	#gallery {
+		padding: clamp(3rem, 5.5vw, 5rem) 0;
+		background: #fff;
+		text-align: center;
+	}
+	.gallery-content {
+		width: min(calc(100% - 40px), 1170px);
+		margin-inline: auto;
+	}
+	h3 {
+		margin: 0;
+		font-family: 'league-gothic', Impact, 'Arial Narrow', Helvetica, sans-serif;
+		font-size: min(6.25rem, 19vw);
+		line-height: 0.95;
+	}
+	.gallery-subtitle {
+		margin: 0.35rem auto 2rem;
+		font: 400 min(1.875rem, 6.25vw) / 1.05 'league-gothic', Impact, 'Arial Narrow', Helvetica, sans-serif;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+	}
+	.gallery-photos,
+	.gallery-column {
+		display: grid;
+		gap: 10px;
+		align-content: start;
+	}
+	.gallery-photos {
+		position: relative;
+	}
+	.gallery-photos::after {
+		position: absolute;
+		inset: auto 0 0;
+		height: min(calc(100vw - 40px), 24rem);
+		background: linear-gradient(transparent, #fff);
+		pointer-events: none;
+		content: '';
+	}
+	.gallery-column img {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: clamp(12px, 2vw, 20px);
+	}
+	.ghost-button {
+		display: inline-block;
+		width: auto;
+		margin-top: 2rem;
+		padding: 0.5em 1.25em;
+		border: 2px solid #000;
+		border-radius: 999px;
+		color: #000;
+		line-height: 1.1;
+	}
+	.ghost-button:hover {
+		background: #000;
+		color: #fff;
+	}
+	.desktop-link-label {
+		display: none;
+	}
+	@media (min-width: 680px) {
+		.gallery-subtitle {
+			margin-bottom: 3.5rem;
+		}
+		.mobile-break {
+			display: none;
+		}
+		.gallery-photos {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		.gallery-photos,
+		.gallery-column {
+			gap: 8px;
+		}
+		.gallery-photos::after {
+			inset: 62% 0 0;
+			height: auto;
+		}
+		.desktop-link-label {
+			display: inline;
+		}
+		.mobile-link-label {
+			display: none;
+		}
+	}
+</style>

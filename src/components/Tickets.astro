@@ -14,13 +14,13 @@ const { eventIds } = Astro.props;
 <section id="tickets" data-event-ids={JSON.stringify(eventIds)}>
 	<PageContainer>
 		<div class="flex-row">
-			<div class="tickets-description">
-				<h3>Tickets</h3>
-				<h4>Get 'Em While The Gettin' is Good</h4>
-				<p>
+			<div class="tickets-description section-description">
+				<h3 class="section-title">Tickets</h3>
+				<h4 class="section-subtitle">Get 'Em While The Gettin' is Good</h4>
+				<p class="section-copy">
 					Ticket prices will increase incrementally as fewer become available and demand increases. Ticket tiers go fast and they sell out early! In other words: don't snooze on getting your Bash tickets – FOMO ain't no fun. If you're 21+ and ready to funk, we have a pass for you. All sales are final, but don't worry, you won't want to miss this anyway.
 				</p>
-				<div class="flex-row flex-row-mobile">
+				<div class="ticket-pricing flex-row flex-row-mobile">
 					<div class="prices" id="tickets-list"></div>
 					<div class="ticket-image"><ResponsiveImage src={ticketImg} alt="No Fees" /></div>
 				</div>
@@ -86,6 +86,10 @@ const { eventIds } = Astro.props;
 									<div id="cvv"></div>
 								</fieldset>
 							</div>
+							<fieldset name="postal-code">
+								<label>Billing ZIP / Postal Code</label>
+								<div id="postal-code"></div>
+							</fieldset>
 						</form>
 						<div class="flex-row flex-row-mobile step-footer">
 							<button id="enter-payment-info">Next</button>
@@ -149,9 +153,6 @@ const { eventIds } = Astro.props;
 	#tickets {
 		background: #ffffff;
 	}
-	#tickets h3 {
-		margin-bottom: 0;
-	}
 	#tickets h4 {
 		margin-top: 0;
 	}
@@ -177,9 +178,7 @@ const { eventIds } = Astro.props;
 		}
 	}
 	#tickets .tickets-description,
-	#tickets .tickets-flow,
-	#tickets .prices,
-	#tickets .ticket-image {
+	#tickets .tickets-flow {
 		box-sizing: border-box;
 		flex: 1 0 50%;
 	}
@@ -192,17 +191,26 @@ const { eventIds } = Astro.props;
 			margin-bottom: 3em;
 		}
 	}
-	#tickets .tickets-description h6 {
+	#tickets .ticket-pricing {
+		align-items: flex-start;
+		gap: 0.75rem;
+	}
+	#tickets .prices {
+		flex: 1;
+		min-width: 0;
+	}
+	#tickets-list h6 {
 		position: relative;
-		font-family: 'brandon-grotesque', Helvetica, Arial, sans-serif;
-		font-weight: 900;
-		font-size: 1.375em;
-		/* 22/16 */
+		width: calc(100% / var(--section-type-width, 1));
 		margin: 0;
-		margin-bottom: 0.25em;
-		text-transform: uppercase;
 		color: #000000;
-		white-space: nowrap;
+		font-size: calc(var(--section-subtitle-size, 1.875rem) * 5 / 6);
+		line-height: 1.15;
+		letter-spacing: 0.035em;
+		text-wrap: balance;
+		overflow-wrap: anywhere;
+		transform: scaleX(var(--section-type-width, 1));
+		transform-origin: left center;
 	}
 	#tickets .tickets-description h6 sup {
 		position: absolute;
@@ -234,34 +242,28 @@ const { eventIds } = Astro.props;
 		text-decoration: line-through;
 	}
 	#tickets .tickets-description h6.sold-out:after {
-		content: 'Sold out!';
+		content: 'Sold out';
 		display: inline-block;
-		position: relative;
 		white-space: nowrap;
 		text-decoration: none;
-		color: #f3e339;
-		margin: 0;
-		font-size: 0.625rem;
-		/* 10/16 */
-		left: -2em;
-		top: -5px;
-		transform: rotate(25deg);
+		color: #000;
+		margin-inline-start: 0.5rem;
+		font: 700 1rem 'proxima-nova', Helvetica, Arial, sans-serif;
+		letter-spacing: 0.05em;
+	}
+	#tickets .ticket-image {
+		flex: 0 0 min(40%, 12.5rem);
 	}
 	@media (max-width: 600px) {
 		#tickets .tickets-description {
 			padding: 2em 0;
 		}
-		#tickets .tickets-description h6 {
-			font-size: 1.125em;
-			/* 18/16 */
-		}
 		#tickets .tickets-description .prices {
-			padding-top: 1em;
-			flex: 3 0;
+			padding-top: 0.5rem;
 		}
-	}
-	#tickets .ticket-image {
-		flex: 2 0;
+		#tickets .ticket-image {
+			flex-basis: clamp(3.5rem, 18vw, 4.5rem);
+		}
 	}
 	#tickets #promo-details h5 {
 		text-align: center;
@@ -432,17 +434,6 @@ const { eventIds } = Astro.props;
 	}
 	#tickets .quantity-selector .quantity-controls {
 		padding: 1.3em 0;
-	}
-	#tickets .quantity-selector .quantity-controls .ticket {
-		justify-content: space-between;
-		align-items: center;
-		margin-bottom: 1em;
-	}
-	#tickets .quantity-selector .quantity-controls .ticket .ticket-name {
-		font-weight: 700;
-	}
-	#tickets .quantity-selector .quantity-controls .ticket .select-wrap {
-		flex: 0 1 4em;
 	}
 	#tickets .quantity-selector + .step-footer {
 		text-align: center;
@@ -671,7 +662,8 @@ const { eventIds } = Astro.props;
 	}
 	#card-number,
 	#expiration,
-	#cvv {
+	#cvv,
+	#postal-code {
 		margin-bottom: 1em;
 		border: 1px solid #072039;
 		transition: box-shadow 200ms;
@@ -682,18 +674,21 @@ const { eventIds } = Astro.props;
 	}
 	#card-number.braintree-hosted-fields-focused,
 	#expiration.braintree-hosted-fields-focused,
-	#cvv.braintree-hosted-fields-focused {
+	#cvv.braintree-hosted-fields-focused,
+	#postal-code.braintree-hosted-fields-focused {
 		box-shadow: 0 0 4px 1px rgba(7, 32, 57, 0.3);
 	}
 	#card-number.braintree-hosted-fields-invalid,
 	#expiration.braintree-hosted-fields-invalid,
-	#cvv.braintree-hosted-fields-invalid {
+	#cvv.braintree-hosted-fields-invalid,
+	#postal-code.braintree-hosted-fields-invalid {
 		position: relative;
 		border-color: #302922;
 	}
 	#card-number.braintree-hosted-fields-invalid:after,
 	#expiration.braintree-hosted-fields-invalid:after,
-	#cvv.braintree-hosted-fields-invalid:after {
+	#cvv.braintree-hosted-fields-invalid:after,
+	#postal-code.braintree-hosted-fields-invalid:after {
 		content: '!';
 		display: block;
 		position: absolute;

@@ -1,13 +1,13 @@
 ---
 import PageContainer from './PageContainer.astro';
 
-const { id } = Astro.props;
+const { id, design2027 = false } = Astro.props;
 ---
 
-<section id={id}>
+<section id={id} class:list={[{ 'newsletter-2027': design2027 }]}>
 	<PageContainer>
 		<!-- non-breaking space for mobile -->
-		<h4>Get all the bash updates to&nbsp;your&nbsp;inbox</h4>
+		<h4 class="section-subtitle">{design2027 ? 'Get the skinny! Sign up for our newsletter here' : 'Get all the bash updates to your inbox'}</h4>
 		<form method="post" action="/" name="newsletter" class="flex-row">
 			<fieldset class="newsletter-name">
 				<label data-error-message="Please enter your first and last name">Full Name</label>
@@ -18,9 +18,15 @@ const { id } = Astro.props;
 				<input type="email" name="newsletter-email" placeholder="Enter your email" maxlength="75" />
 			</fieldset>
 			<fieldset class="submit">
-				<button type="submit" id="newsletter-submit" class="yellow rounded">Sign Up</button>
+				<button type="submit" id="newsletter-submit" class:list={[design2027 ? 'newsletter-outline' : 'yellow rounded']}>{design2027 ? 'Get Updates' : 'Sign Up'}</button>
 			</fieldset>
 		</form>
+		{design2027 && (
+			<p class="newsletter-privacy">
+				By submitting this form, you agree to receive marketing promotions from The Mustache Bash.
+				<a href="/privacy-policy">View Privacy Policy</a>
+			</p>
+		)}
 		<h5 class="newsletter-success">You've successfully signed up!</h5>
 	</PageContainer>
 </section>
@@ -30,6 +36,35 @@ const { id } = Astro.props;
 		background: url('./img/newsletter.jpg') #ffffff no-repeat;
 		background-size: cover;
 		background-position: center center;
+	}
+	section.newsletter-2027 {
+		background-color: #110f18;
+		background-image: url('./img/newsletter-2027.jpg');
+		padding: 4.5em 0 3em;
+	}
+	@media (max-width: 600px) {
+		section.newsletter-2027 {
+			background-image: url('./img/newsletter-2027-mobile.jpg');
+		}
+	}
+	.newsletter-outline { background: transparent; border: 2px solid white; border-radius: 400px; color: white; text-transform: uppercase; }
+	.newsletter-privacy {
+		margin: 1.5rem auto 1rem;
+		color: #fff;
+		font-size: 1.125rem;
+		line-height: 1.5rem;
+		text-align: center;
+	}
+	.newsletter-privacy a {
+		display: block;
+		width: fit-content;
+		margin: 1rem auto 0;
+		color: inherit;
+		font-size: 1rem;
+		font-weight: 700;
+		line-height: 1.125;
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
 	}
 	h4 {
 		color: #ffffff;

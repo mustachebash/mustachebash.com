@@ -1,10 +1,12 @@
 ---
-import { Image, getImage } from 'astro:assets';
+import { getImage } from 'astro:assets';
 import Layout from '@/layouts/Layout.astro';
 
 import PageContainer from '@/components/PageContainer.astro';
 import NewsletterSignup from '@/components/NewsletterSignup.astro';
 import Tickets from '@/components/Tickets.astro';
+import GalleryPreview from '@/components/GalleryPreview.astro';
+import PresaleTicker from '@/components/PresaleTicker.astro';
 
 import opengraphImg from './_img/opengraph-image.jpg';
 import jsonLD from './_jsonLD.json';
@@ -12,12 +14,14 @@ import jsonLD from './_jsonLD.json';
 import heroImg from './_img/hero.jpg';
 import heroImgMobile from './_img/hero-mobile.jpg';
 import videoCoverImg from './_img/video-cover.jpg';
+import videoCoverMobileImg from './_img/video-cover-mobile.jpg';
 import introImg from './_img/intro.jpg';
+import venueImg from './_img/venue.png';
+import photoBreakImg from './_img/photo-break.jpg';
+import vipImg from './_img/vip-2027.jpg';
 import lineupImgImport from './_img/lineup.jpg';
 import lineupImgMobileImport from './_img/lineup-mobile.jpg';
 
-import galleryCoverImg from './_img/gallery-cover-desktop.jpg';
-import galleryCoverImgMobile from './_img/gallery-cover-mobile.jpg';
 import ResponsiveImage from '@/components/ResponsiveImage.astro';
 
 const lineupImg = await getImage({ src: lineupImgImport, format: 'webp' });
@@ -26,6 +30,7 @@ const lineupImgMobile = await getImage({ src: lineupImgMobileImport, format: 'we
 
 <Layout
 	title="The Mustache Bash"
+	bodyClass="san-diego"
 	openGraphImage={opengraphImg}
 	openGraphTitle="San Diego Mustache Bash - March 2027"
 	openGraphDescription="San Diego Original - A party, a reunion, an excuse to take pride in the dirty fuzz you fertilize above your upper lip. Whatever you call it, let it be known: The Mustache Bash is calling."
@@ -37,7 +42,14 @@ const lineupImgMobile = await getImage({ src: lineupImgMobileImport, format: 'we
 				<picture>
 					<source media="(min-width: 680px)" srcset={heroImg.src} />
 					<source srcset={heroImgMobile.src} />
-					<img src={heroImg.src} alt="Mustache Bash 2027" />
+					<img
+						src={heroImg.src}
+						style={{
+							'--hero-desktop-ratio': `${heroImg.width} / ${heroImg.height}`,
+							'--hero-mobile-ratio': `${heroImgMobile.width} / ${heroImgMobile.height}`
+						}}
+						alt="Mustache Bash 2027"
+					/>
 				</picture>
 			</div>
 		</PageContainer>
@@ -47,17 +59,18 @@ const lineupImgMobile = await getImage({ src: lineupImgMobileImport, format: 'we
 		<PageContainer>
 			<div class="flex-row">
 				<div class="tagline">
-					<h3>
-						<!-- non-breaking space for mobile -->
-						Family. Freedom. Fun.<br />The Funk. Welcome to the&nbsp;Mustache&nbsp;Bash.
-					</h3>
-					<h3 class="next-line">The Funkiest Disco Day on&nbsp;Earth.</h3>
+					<h3>Welcome to the<br />Mustache Bash</h3>
+					<h4>The Funkiest Disco Day on Earth!</h4>
+					<a class="watch-more desktop-watch" href="https://youtu.be/dAb-nCPd2rQ" target="_blank" rel="noopener noreferrer">Watch More</a>
 				</div>
 				<div class="video img-wrap">
 					<a href="https://youtu.be/dAb-nCPd2rQ" target="_blank">
-						<Image layout="full-width" src={videoCoverImg} alt="The Mustache Bash Experience" />
-						<p>View More on Youtube <span>&#x2023;</span></p>
+						<picture>
+							<source media="(max-width: 600px)" srcset={videoCoverMobileImg.src} />
+							<img src={videoCoverImg.src} alt="The Mustache Bash Experience" />
+						</picture>
 					</a>
+					<a class="watch-more mobile-watch" href="https://youtu.be/dAb-nCPd2rQ" target="_blank" rel="noopener noreferrer">Watch More</a>
 				</div>
 			</div>
 		</PageContainer>
@@ -71,20 +84,17 @@ const lineupImgMobile = await getImage({ src: lineupImgMobileImport, format: 'we
 				</div>
 
 				<div class="intro-text">
-					<h4>Looking Back<br />Bashing Forward</h4>
+					<h4>Looking Back...<br />Bashing Forward</h4>
 					<p>
-						We’re still reeling from the 2026 Mustache Bash at Mariner’s Point Parl—and wow, did San Diego show up to shine. The sun was beaming, the vibes were pristine, and Bashers turned Mission Bay into a full-blown Disco Day Dream. History was made with the first-ever Stache-N-Fashion Show, where the fits were fierce, the struts were intergalactic, and our community proved once again that style is a state of funk. Bashers showed up and showed out!
+						We’re still reeling from the 2026 Mustache Bash—and wow, did San Diego show up to shine. The sun was beaming, the vibes were pristine, and Bashers turned Mission Bay into a disco daydream. History was made with the first-ever Stache-N-Fashion Show where our community proved once again that style is a state of funk. And then there was that moment—Danilo Plessow closing out the night on the beach at the Fire Stage. A sweaty, shimmering, soul-lifting finale that reminded all of us why we Bash in the first place.
 					</p>
-					<p>And then there was that moment—Danilo Plessow closing out the night on the beach at the Fire Stage. A sweaty, shimmering, soul-lifting finale that reminded all of us why we Bash in the first place.</p>
-					<p>We’re gearing up to return on March 27, 2027—ready to funk harder, and brighter than ever before. Follow <a
-							style="color:#ffffff;"
-							target="_blank"
-							href="https://www.instagram.com/themustachebash/">@TheMustacheBash</a
-						> and subscribe to our email list to be the first to know when tickets go on sale.</p>
-					<div class="follow-button"><a class="ghost-button" target="_blank" href="https://www.instagram.com/themustachebash/">Follow&nbsp;On&nbsp;Instagram</a></div>
+					<p>We’re gearing up to return on March 27, 2027—ready to funk harder and brighter than ever before. Lock in your tickets now and prepare for another wild ride.</p>
+					<div class="follow-button"><a class="ghost-button" href="#tickets">Get&nbsp;Tickets</a></div>
 				</div>
 			</div>
 		</PageContainer>
+
+		<PresaleTicker />
 	</section>
 
 	<section id="lineup">
@@ -103,24 +113,45 @@ const lineupImgMobile = await getImage({ src: lineupImgMobileImport, format: 'we
 		'86c2d349-1131-4f51-a750-34c3a2446897' // bash
 	]}/>
 
-	<section id="gallery">
-		<div class="cover-wrapper">
-			<a href="/gallery">
-				<picture>
-					<source media="(min-width: 680px)" srcset={galleryCoverImg.src} />
-					<source srcset={galleryCoverImgMobile.src} />
-					<img src={galleryCoverImg.src} alt="Gallery" />
-				</picture>
-			</a>
-		</div>
+	<section id="venue">
+		<PageContainer><div class="flex-row">
+			<div class="venue-description section-description"><h3 class="section-title">Venue</h3><h4 class="section-subtitle">Mariner’s Point Park, <br class="venue-mobile-break" />Mission Beach</h4>
+				<p class="section-copy">Sand, sailboats and a psychedelic sunset. Other than that, expect that same ole boogie by the bay. Studio 54-style disco? Yup. Free-for-all roller rink? Double yup. Bottomless bars, three stages, live funk bands, disco DJs and thousands of funky souls spirited in their '70s best? You funkin' betcha!</p>
+				<a class="ghost-button" href="https://maps.google.com/?q=Mariners+Point+Park+San+Diego" target="_blank" rel="noopener noreferrer">Get Directions</a>
+			</div><div class="venue-image"><img src={venueImg.src} width={venueImg.width} height={venueImg.height} alt="Mariner’s Point Park" /></div>
+		</div></PageContainer>
 	</section>
+	<section class="photo-break"><img src={photoBreakImg.src} alt="Bashers dancing at the festival" /></section>
 
-	<NewsletterSignup />
+	<GalleryPreview desktopLinkLabel="View Full Gallery" />
+
+	<section id="vip"><PageContainer><div class="flex-row">
+		<div class="vip-description section-description"><h3 class="section-title">VIP Experience</h3><h4 class="section-subtitle">Upgrade Your Ticket</h4>
+			<p class="section-copy">If you've ever Bashed, you know it's one big VIP experience—just getting through the gates makes you a VIP! But back again by popular demand, we present the Bash VIP experience for the funkiest among funky specimens.</p>
+			<p class="section-copy">VIP tickets include a private lounge with DJs, separate entrance, private bars, extra restrooms, and complimentary snacks and non-alcoholic beverages.</p>
+			<a class="ghost-button" href="#tickets">Get Tickets</a>
+		</div><div class="vip-image"><img src={vipImg.src} alt="A man in a white suit beside a white horse" /></div>
+	</div></PageContainer></section>
+	<NewsletterSignup design2027 />
+	<section id="event-faq"><PageContainer><h3 class="section-title">FAQ</h3><h4 class="section-subtitle">General Info</h4>
+		<p class="section-copy">The next Mustache Bash is March 27 at Mariner’s Point Park in Mission Beach, San Diego. Doors open and music starts at 2:00 PM. Lineup and set times are subject to change.</p>
+		<p class="section-copy">The Mustache Bash is a 21+ event; bring a valid ID. Mustaches and '70s outfits are encouraged. Everyone is subject to search on entry, and the show takes place rain or shine.</p>
+		<h4 class="section-subtitle">Tickets and Check In</h4><p class="section-copy">Tickets are non-refundable. Have your ID and live ticket confirmation ready at check-in. For transfers, contact <a href="mailto:contact@mustachebash.com">contact@mustachebash.com</a>.</p>
+		<a href="/info">More Info &amp; FAQs</a>
+	</PageContainer></section>
 </Layout>
 
 <style>
+	.photo-break img { display: block; width: 100%; height: auto; }
+	#venue img, #vip img { display: block; max-width: 100%; height: auto; }
+	#vip { background: #dfe3e6; }
+	#vip .vip-image { overflow: hidden; }
+	#vip .vip-image img { width: 100%; }
+	#event-faq { background: white; padding: 5em 0; }
+	#event-faq p { max-width: 48em; }
+	@media (max-width: 600px) { #vip .vip-image { margin: 2em -1.875em 0; } }
 	#hero {
-		background: #dfe3e6;
+		background: #e0e5e8;
 		box-sizing: border-box;
 	}
 	#hero .container-1230 {
@@ -128,7 +159,6 @@ const lineupImgMobile = await getImage({ src: lineupImgMobileImport, format: 'we
 	}
 	@media (max-width: 600px) {
 		#hero {
-			background: #dfe3e6;
 			height: auto;
 			padding-bottom: 3em;
 		}
@@ -137,28 +167,28 @@ const lineupImgMobile = await getImage({ src: lineupImgMobileImport, format: 'we
 		margin-left: -1.875em;
 		margin-right: -1.875em;
 	}
-	#hero .graphics img,
-	#hero .graphics picture {
-		max-width: 100%;
+	#hero .graphics img {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: auto var(--hero-desktop-ratio);
+		object-fit: contain;
 	}
 	#tagline-video {
-		background-color: #dfe3e6;
+		background-color: #e0e5e8;
 		padding-bottom: 2em;
+	}
+	@media (max-width: 679px) {
+		#hero .graphics img {
+			aspect-ratio: auto var(--hero-mobile-ratio);
+		}
+		#hero,
+		#tagline-video {
+			background-color: #dee2e5;
+		}
 	}
 	#tagline-video .tagline {
 		flex: 3 1;
-	}
-	@media (max-width: 390px) {
-		#tagline-video .tagline {
-			margin: 0 auto 1em;
-			width: 270px;
-		}
-	}
-	@media (min-width: 400px) and (max-width: 600px) {
-		#tagline-video .tagline {
-			padding: 0 3em;
-			margin-bottom: 3em;
-		}
 	}
 	@media (min-width: 770px) {
 		#tagline-video .tagline {
@@ -175,18 +205,70 @@ const lineupImgMobile = await getImage({ src: lineupImgMobileImport, format: 'we
 		line-height: 1em;
 		letter-spacing: -0.5px;
 	}
-	@media (max-width: 600px) {
-		#tagline-video .tagline h3 {
-			font-size: 2.5em;
-			margin-bottom: 0;
-			line-height: 1em;
-		}
-	}
 	#tagline-video .tagline h3.next-line {
 		margin: 0;
 	}
 	#tagline-video .video {
 		flex: 5 1;
+	}
+	#tagline-video .tagline h4 {
+		margin: 0.5em 0 1em;
+		color: #000;
+		font-size: 1.5rem;
+		text-transform: uppercase;
+	}
+	#tagline-video .watch-more {
+		display: inline-block;
+		border: 2px solid #000;
+		border-radius: 400px;
+		padding: 0.5em 1.75em;
+		color: #000;
+		font-weight: 700;
+		text-transform: uppercase;
+	}
+	#tagline-video .video img {
+		border-radius: 16px;
+	}
+	#tagline-video .mobile-watch { display: none; }
+	@media (max-width: 600px) {
+		#tagline-video {
+			padding-bottom: 3.75rem;
+		}
+		#tagline-video .flex-row {
+			margin-inline: calc(clamp(1.125rem, 5.56vw, 1.5rem) - 1.875rem);
+		}
+		#tagline-video .tagline {
+			width: auto;
+			padding: 0;
+			margin: 0 0 1.875rem;
+		}
+		#tagline-video .tagline h3,
+		#tagline-video .tagline h4 {
+			width: calc(100% / 0.936);
+			font-weight: 400;
+			line-height: 1;
+			transform: scaleX(0.936);
+			transform-origin: left center;
+		}
+		#tagline-video .tagline h3 {
+			font-size: clamp(3.25rem, 16.667vw, 4.5rem);
+			letter-spacing: normal;
+		}
+		#tagline-video .tagline h4 {
+			margin: 0.5rem 0 0;
+			font-size: clamp(1.5rem, 8.2vw, 2.125rem);
+			letter-spacing: 0.05em;
+		}
+		#tagline-video .desktop-watch {
+			display: none;
+		}
+		#tagline-video .video {
+			text-align: center;
+		}
+		#tagline-video .mobile-watch {
+			display: inline-block;
+			margin-top: 1.875rem;
+		}
 	}
 	#tagline-video .video p {
 		font-size: 24px;
@@ -195,7 +277,7 @@ const lineupImgMobile = await getImage({ src: lineupImgMobileImport, format: 'we
 		font-family: 'league-gothic', Helvetica, Arial, sans-serif;
 		text-align: center;
 		text-transform: uppercase;
-		color: #f00;
+		color: #000000;
 	}
 	#tagline-video .video p span {
 		position: relative;
@@ -209,64 +291,60 @@ const lineupImgMobile = await getImage({ src: lineupImgMobileImport, format: 'we
 		background-color: #000;
 	}
 	#intro .intro-text {
+		--type-scale-x: 0.936;
 		flex: 3 1;
+		padding: 3rem 0;
+		color: #e1e5e8;
 	}
 	@media (min-width: 770px) {
 		#intro .intro-text {
 			margin-left: 7em;
-			margin-top: 3em;
+			align-self: center;
 		}
 	}
 	#intro .intro-text h4 {
-		color: #ffffff;
-		line-height: 1em;
+		margin: 0 0 1rem;
+		font-size: clamp(2.5rem, 5.15vw, 4.5rem);
+		line-height: 1;
+		letter-spacing: normal;
 	}
-	@media (max-width: 769px) {
-		#intro .intro-text h4 {
-			text-align: center;
-		}
+	#intro .intro-text h4,
+	#intro .intro-text p {
+		width: calc(100% / var(--type-scale-x));
+		transform: scaleX(var(--type-scale-x));
+		transform-origin: left center;
 	}
 	#intro .intro-text p {
-		color: #ffffff;
-		font-size: 1.125em;
-		/* 18/16 */
-	}
-	@media (max-width: 769px) {
-		#intro .intro-text p {
-			margin-top: 0;
-			text-align: center;
-		}
+		max-width: calc(28rem / var(--type-scale-x));
+		margin: 0 0 1.125rem;
+		font-size: 1.125rem;
+		line-height: 1.5rem;
 	}
 	@media (max-width: 600px) {
-		#intro .intro-text p {
-			margin-bottom: 2.125rem;
+		#intro .intro-text {
+			margin-inline: -0.625rem;
+			padding: 3.25rem 0 4rem;
+		}
+		#intro .intro-text h4 {
+			font-size: min(3.75rem, 16.667vw);
 		}
 	}
-	#intro .intro-text p .white {
-		color: #ffffff;
-		font-weight: 700;
-	}
-	@media (max-width: 769px) {
-		#intro .intro-text .follow-button {
-			text-align: center;
-			margin-bottom: 2em;
-		}
+	#intro .intro-text p:last-of-type {
+		margin-bottom: 1.5rem;
 	}
 	#intro .intro-text .ghost-button {
-		width: 14.5em;
-		color: #ffffff;
-		border-color: #ffffff;
+		box-sizing: border-box;
+		width: 10.625rem;
+		color: inherit;
+		border: 2px solid currentColor;
 		border-radius: 400px;
+		line-height: 1;
+		letter-spacing: 0.05em;
 	}
 	#intro .intro-text .ghost-button:hover {
 		background: transparent;
 		color: #ffffff;
 		box-shadow: inset 0 0 12px -1px #dfe3e6;
-	}
-	@media (max-width: 769px) {
-		#intro .intro-text .ghost-button {
-			display: inline-block;
-		}
 	}
 	#intro .intro-image {
 		flex: 4 1;
@@ -394,12 +472,9 @@ const lineupImgMobile = await getImage({ src: lineupImgMobileImport, format: 'we
 		}
 	}
 	#venue {
-		background-color: #ffffff;
+		background-color: #e1e5e8;
 		padding-top: 4.5em;
 		padding-bottom: 7em;
-	}
-	#venue h3 {
-		margin-bottom: 0;
 	}
 	#venue h4 {
 		margin-top: 0;
@@ -435,7 +510,7 @@ const lineupImgMobile = await getImage({ src: lineupImgMobileImport, format: 'we
 		}
 		#venue .venue-description {
 			order: 1;
-			padding: 2em 0 0;
+			padding: 3rem 0 0;
 		}
 		#venue .venue-image {
 			order: 2;
@@ -598,19 +673,12 @@ const lineupImgMobile = await getImage({ src: lineupImgMobileImport, format: 'we
 			margin-right: 7em;
 		}
 	}
-	#vip .vip-description h3 {
-		color: #000000;
-		margin-top: 0;
-		margin-bottom: 0;
-		line-height: 1em;
-	}
 	#vip .vip-description h4 {
 		color: #000000;
 		margin-top: 0;
 	}
 	#vip .vip-description p {
 		color: #000000;
-		font-size: 1em;
 		margin-bottom: 1em;
 	}
 	#vip .vip-description p.vip-includes {
@@ -741,19 +809,79 @@ const lineupImgMobile = await getImage({ src: lineupImgMobileImport, format: 'we
 			max-width: 100%;
 		}
 	}
-	#gallery {
-		-webkit-user-select: none;
-		user-select: none;
-		position: relative;
+
+	.venue-mobile-break {
+		display: none;
 	}
-	#gallery .cover-wrapper {
-		text-align: center;
+	@media (max-width: 600px) {
+		#event-faq {
+			padding-top: 3rem;
+		}
+		#event-faq .section-title,
+		#event-faq .section-subtitle,
+		#event-faq .section-copy,
+		#event-faq a[href='/info'] {
+			margin-inline: -0.625rem;
+		}
+		.venue-mobile-break {
+			display: revert;
+		}
 	}
-	#gallery .cover-wrapper img {
-		max-width: 100%;
-		border: none;
-		margin: 0 auto;
-		padding: 0;
-		display: block;
+	@media (min-width: 601px) and (max-width: 1000px) {
+		#vip .vip-description {
+			--section-title-size: clamp(3.75rem, 10vw, 6.25rem);
+		}
+	}
+</style>
+
+<style is:global>
+	.san-diego {
+		--section-title-size: min(6.25rem, 27.78vw);
+		--section-subtitle-size: min(1.875rem, 8.33vw);
+		--section-type-width: 0.936;
+	}
+	.san-diego .section-title,
+	.san-diego .section-subtitle {
+		font-family: 'league-gothic', Helvetica, Arial, sans-serif;
+		font-weight: 400;
+		line-height: 1;
+		text-transform: uppercase;
+	}
+	.san-diego .section-title {
+		margin: 0 0 0.625rem;
+		font-size: var(--section-title-size);
+		letter-spacing: normal;
+		text-wrap: balance;
+		transform: scaleX(var(--section-type-width));
+		transform-origin: left center;
+	}
+	.san-diego .section-subtitle {
+		font-size: var(--section-subtitle-size);
+		letter-spacing: 0.05em;
+	}
+	.san-diego .section-copy {
+		font-size: 1.125rem;
+		line-height: 1.5rem;
+	}
+	.san-diego .gallery-content .section-title {
+		transform-origin: center;
+	}
+	@media (max-width: 600px) {
+		.san-diego .section-description {
+			margin-inline: -0.625rem;
+		}
+		.san-diego .section-description > :is(.section-subtitle, .section-copy) {
+			width: calc(100% / var(--section-type-width));
+			transform: scaleX(var(--section-type-width));
+			transform-origin: left center;
+		}
+		.san-diego .gallery-content .section-subtitle {
+			max-width: none;
+		}
+		.san-diego .newsletter-2027 .section-subtitle {
+			max-width: 17.5rem;
+			margin-inline: auto;
+			text-wrap: balance;
+		}
 	}
 </style>

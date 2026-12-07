@@ -109,6 +109,25 @@ select:disabled {
 .select-wrap select {
 	margin-bottom: 0;
 }
+#tickets .quantity-controls .ticket {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 1em;
+	margin-bottom: 1em;
+}
+#tickets .quantity-controls .ticket-name {
+	font-weight: 700;
+	min-width: 0;
+}
+#tickets .quantity-controls .select-wrap {
+	flex: 0 0 11em;
+	max-width: 55%;
+}
+#tickets .quantity-controls select {
+	width: 100%;
+	padding-right: 2em;
+}
 .select-wrap:after {
 	content: '';
 	position: absolute;
