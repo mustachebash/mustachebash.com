@@ -59,7 +59,10 @@ const mobileVideoId = 'sAiQslMPP7M';
 							<span>Watch on YouTube</span>
 						</a>
 					</div>
-					<button class="video-sound" type="button" aria-controls="home-video" disabled>Unmute video</button>
+					<fieldset class="video-controls" aria-label="Video controls" disabled>
+						<button class="video-playback" type="button" aria-controls="home-video">Play video</button>
+						<button class="video-sound" type="button" aria-controls="home-video">Unmute video</button>
+					</fieldset>
 				</div>
 				<a class="watch-more" href={recapUrl} target="_blank" rel="noopener noreferrer">Watch More</a>
 			</div>
@@ -137,24 +140,35 @@ const mobileVideoId = 'sAiQslMPP7M';
 		mute(): void;
 		unMute(): void;
 		playVideo(): void;
+		pauseVideo(): void;
+		getOptions(module: string): string[];
+		getOption(module: 'captions', option: 'track'): { languageCode?: string } | undefined;
+		setOption(module: 'captions', option: 'track', value: Record<string, never>): void;
 		destroy(): void;
 	}
 
 	interface YouTubePlayerOptions {
 		events: {
 			onReady(event: { target: YouTubePlayer }): void;
+			onStateChange(event: { target: YouTubePlayer; data: number }): void;
+			onApiChange(event: { target: YouTubePlayer }): void;
 			onError(): void;
 		};
 	}
 
 	const youtube = window as Window & {
-		YT?: { Player: new (iframe: HTMLIFrameElement, options: YouTubePlayerOptions) => YouTubePlayer };
+		YT?: {
+			Player: new (iframe: HTMLIFrameElement, options: YouTubePlayerOptions) => YouTubePlayer;
+			PlayerState: { PLAYING: number };
+		};
 		onYouTubeIframeAPIReady?: () => void;
 	};
 
 	const video = document.querySelector<HTMLElement>('#tagline-video .video')!;
 	const screen = video.querySelector<HTMLElement>('.video-screen')!;
 	const poster = video.querySelector<HTMLAnchorElement>('.video-poster')!;
+	const controls = video.querySelector<HTMLFieldSetElement>('.video-controls')!;
+	const playback = video.querySelector<HTMLButtonElement>('.video-playback')!;
 	const unmute = video.querySelector<HTMLButtonElement>('.video-sound')!;
 	const mobile = matchMedia('(width < 680px)');
 
@@ -163,9 +177,25 @@ const mobileVideoId = 'sAiQslMPP7M';
 		let videoId = '';
 		let player: YouTubePlayer | undefined;
 		let readyPlayer: YouTubePlayer | undefined;
+		let playing = false;
 		let autoplayPending = false;
 		let visible = false;
 		let loadingApi = false;
+
+		function clearCaptions(target: YouTubePlayer) {
+			if (target.getOptions('captions')?.includes('track') && target.getOption('captions', 'track')?.languageCode) {
+				target.setOption('captions', 'track', {});
+			}
+		}
+
+		function resetPlayer() {
+			player?.destroy();
+			player = readyPlayer = undefined;
+			playing = false;
+			controls.disabled = true;
+			playback.textContent = 'Play video';
+			poster.hidden = false;
+		}
 
 		function autoplay() {
 			if (visible && readyPlayer && autoplayPending) {
@@ -178,10 +208,7 @@ const mobileVideoId = 'sAiQslMPP7M';
 			const selectedId = mobile.matches ? mobileVideo : desktopVideo;
 			poster.href = `https://youtu.be/${selectedId}`;
 			if (selectedId !== videoId) {
-				player?.destroy();
-				player = readyPlayer = undefined;
-				unmute.disabled = true;
-				poster.hidden = false;
+				resetPlayer();
 				videoId = '';
 			}
 			if (!visible || selectedId === videoId) return;
@@ -200,7 +227,10 @@ const mobileVideoId = 'sAiQslMPP7M';
 			videoId = selectedId;
 			const url = new URL(`https://www.youtube.com/embed/${videoId}`);
 			url.search = new URLSearchParams({
+				controls: '0',
+				cc_load_policy: '3',
 				enablejsapi: '1',
+				iv_load_policy: '3',
 				origin: location.origin,
 				playsinline: '1',
 				rel: '0'
@@ -218,22 +248,32 @@ const mobileVideoId = 'sAiQslMPP7M';
 					onReady({ target }) {
 						if (!iframe.isConnected) return;
 						target.mute();
+						clearCaptions(target);
 						readyPlayer = target;
 						autoplayPending = true;
-						unmute.disabled = false;
+						controls.disabled = false;
 						autoplay();
 					},
-					onError() {
+					onStateChange({ data, target }) {
 						if (!iframe.isConnected) return;
-						player?.destroy();
-						player = readyPlayer = undefined;
-						unmute.disabled = true;
-						poster.hidden = false;
+						playing = data === youtube.YT?.PlayerState.PLAYING;
+						playback.textContent = playing ? 'Pause video' : 'Play video';
+						if (playing) clearCaptions(target);
+					},
+					onApiChange({ target }) {
+						if (iframe.isConnected) clearCaptions(target);
+					},
+					onError() {
+						if (iframe.isConnected) resetPlayer();
 					}
 				}
 			});
 		}
 
+		playback.addEventListener('click', () => {
+			if (playing) readyPlayer?.pauseVideo();
+			else readyPlayer?.playVideo();
+		});
 		unmute.addEventListener('click', () => {
 			readyPlayer?.unMute();
 			readyPlayer?.playVideo();
@@ -354,9 +394,17 @@ const mobileVideoId = 'sAiQslMPP7M';
 		height: 100%;
 		object-fit: cover;
 	}
-	.video-sound {
-		display: block;
-		margin: 0.5rem 0 0 auto;
+	.video-controls {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		gap: 0.5rem;
+		min-width: 0;
+		margin: 0;
+		padding: 0.5rem 0 0;
+		border: 0;
+	}
+	.video-controls button {
 		padding: 0.5rem 0.875rem;
 		border: 1px solid currentColor;
 		border-radius: 999px;
@@ -366,12 +414,18 @@ const mobileVideoId = 'sAiQslMPP7M';
 		font-size: 0.875rem;
 		font-weight: 700;
 	}
-	.video-sound:hover {
+	.video-controls button:hover {
 		background-color: #000;
 		color: #fff;
 	}
-	.video-sound:disabled {
+	.video-controls:disabled {
 		visibility: hidden;
+	}
+	@media (hover: hover) {
+		.video:not(:hover) .video-controls:not(:has(button:focus-visible)) {
+			opacity: 0;
+			pointer-events: none;
+		}
 	}
 	.watch-more {
 		grid-area: watch-more;
