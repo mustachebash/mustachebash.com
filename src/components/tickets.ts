@@ -2,7 +2,7 @@ import client from 'braintree-web/client';
 import hostedFields, { type HostedFields } from 'braintree-web/hosted-fields';
 import dataCollector from 'braintree-web/data-collector';
 import applePay, { ApplePaySession, type ApplePay } from 'braintree-web/apple-pay';
-import { API_HOST, BRAINTREE_TOKEN } from 'astro:env/client';
+import { API_HOST, BRAINTREE_TOKEN, STAGE_PREVIEW } from 'astro:env/client';
 
 import { format } from 'date-fns';
 
@@ -112,6 +112,8 @@ async function sha256(str: string) {
 
 const targetGuestId = new URLSearchParams(location.search).get('targetGuestId') ?? undefined;
 function completePurchase(nonce: string) {
+	if (STAGE_PREVIEW) return Promise.reject(new Error('Purchases are disabled on staging'));
+
 	return fetch(API_HOST + '/v1/orders', {
 		method: 'POST',
 		headers: {
@@ -752,7 +754,7 @@ function purchaseFlowInit({ hostedFieldsInstance, applePayInstance }: { hostedFi
 	let submitting = false;
 	document.querySelector<HTMLButtonElement>('#confirm-order')!.addEventListener('click', () => {
 		// Cool it, cowboy
-		if (submitting) return;
+		if (STAGE_PREVIEW || submitting) return;
 
 		submitting = true;
 		document.querySelector<HTMLButtonElement>('#confirm-order')!.innerText = 'Processing...';
@@ -860,7 +862,7 @@ function braintreeInit() {
 			}
 
 			let applePayPromise: Promise<null | ApplePay> = Promise.resolve(null);
-			if (applePaySupported) {
+			if (!STAGE_PREVIEW && applePaySupported) {
 				applePayPromise = applePay.create({ client: clientInstance }).catch(applePayErr => console.error('Error creating applePayInstance:', applePayErr)) as Promise<ApplePay>;
 			}
 

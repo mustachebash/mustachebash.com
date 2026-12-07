@@ -1,0 +1,22 @@
+name: mustachebash-stage
+domains:
+  - domain: stage.mustachebash.com
+    type: PRIMARY
+services:
+  - name: static-server
+    image:
+      registry_type: GHCR
+      registry: mustachebash
+      repository: public-staging
+      digest: ${STAGE_IMAGE_DIGEST}
+      registry_credentials: ${STAGE_GHCR_CREDENTIALS}
+    instance_count: 1
+    instance_size_slug: apps-s-1vcpu-0.5gb
+    http_port: 80
+    health_check:
+      port: 80
+    envs:
+      - key: STAGE_HTPASSWD_B64
+        value: ${STAGE_HTPASSWD_B64}
+        scope: RUN_TIME
+        type: SECRET

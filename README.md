@@ -9,3 +9,27 @@ Standalone development environment for the static site files for https://mustach
 ### Dev Environment setup:
 
 In order to do any meaningful development, you'll need to get the API up and running as well. Refer to https://github.com/mustachebash/dev for directions. Do not clone this repo directly
+
+## Deploy staging
+
+The **DigitalOcean staging** workflow builds the selected branch and deploys a separate
+App Platform app at `https://stage.mustachebash.com`. It uses the live API for ticket
+data and disables purchase submission, including Apple Pay, in the preview.
+
+Create a GitHub Actions environment named `staging` with these secrets.
+
+| Secret | Value |
+| --- | --- |
+| `STAGE_DIGITALOCEAN_PAT` | A DigitalOcean API token with permission to create and update App Platform apps. |
+| `STAGE_GHCR_CREDENTIALS` | `username:token` for a GitHub personal access token (classic) with `read:packages` and access to the private `mustachebash/public-staging` package. |
+| `STAGE_HTPASSWD_B64` | Base64-encoded bcrypt htpasswd entries. |
+
+To enter a password interactively and upload the encoded entry without printing it, run
+`htpasswd -nB preview | base64 | tr -d '\n' | gh secret set STAGE_HTPASSWD_B64 --env staging`.
+
+Once the workflow is on `main`, choose **Actions → DigitalOcean staging → Run workflow**
+and select the branch to preview. The first run creates `mustachebash-stage`.
+Use the DNS target shown in its App Platform settings to add the `stage` record, then
+wait for its TLS certificate. Confirm an unauthenticated request returns
+`401` and `X-Robots-Tag: noindex` on both the custom and DigitalOcean hostnames.
+After signing in on the custom hostname, check that the ticket selector loads live data.

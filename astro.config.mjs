@@ -18,7 +18,8 @@ export default defineConfig({
 	env: {
 		schema: {
 			API_HOST: envField.string({ context: 'client', access: 'public' }),
-			BRAINTREE_TOKEN: envField.string({ context: 'client', access: 'public' })
+			BRAINTREE_TOKEN: envField.string({ context: 'client', access: 'public' }),
+			STAGE_PREVIEW: envField.boolean({ context: 'client', access: 'public', default: false })
 		}
 	},
 
