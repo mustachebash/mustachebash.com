@@ -56,7 +56,7 @@ import ResponsiveImage from '@/components/ResponsiveImage.astro';
 			<div class="flex-row">
 				<div class="tagline">
 					<h3>Welcome to the<br />Mustache Bash</h3>
-					<h4>The Funkiest Disco Day on Earth!</h4>
+					<h4>The Funkiest Disco Day On Earth</h4>
 					<a class="watch-more desktop-watch" href="https://youtu.be/dAb-nCPd2rQ" target="_blank" rel="noopener noreferrer">Watch More</a>
 				</div>
 				<div class="video img-wrap">
@@ -82,9 +82,12 @@ import ResponsiveImage from '@/components/ResponsiveImage.astro';
 				<div class="intro-text">
 					<h4>Looking Back...<br />Bashing Forward</h4>
 					<p>
-						We’re still reeling from the 2026 Mustache Bash—and wow, did San Diego show up to shine. The sun was beaming, the vibes were pristine, and Bashers turned Mission Bay into a disco daydream. History was made with the first-ever Stache-N-Fashion Show where our community proved once again that style is a state of funk. And then there was that moment—Danilo Plessow closing out the night on the beach at the Fire Stage. A sweaty, shimmering, soul-lifting finale that reminded all of us why we Bash in the first place.
+						We’re still saddle-sore from the 2026 Mustache Bash—and wow, San Diego showed up to shine. The sun was beaming, the vibes were pristine, and Bashers turned
+						Mission Bay into a disco daydream. History was made with the first-ever Stache-N-Fashion Show where our community proved once again that style is the essence
+						of funk. And then there was that moment—Danilo Plessow closing out the night on the beach at the Fire Stage. A sweaty, shimmering, soul-lifting finale that
+						reminded all of us why we Bash in the first place.
 					</p>
-					<p>We’re gearing up to return on March 27, 2027—ready to funk harder and brighter than ever before. Lock in your tickets now and prepare for another wild ride.</p>
+					<p>We’re bringing it back around on March 27, 2027—ready to funk harder and brighter than ever before. Lock in your passes, partner. We’re in for another wild ride.</p>
 					<div class="follow-button"><a class="ghost-button" href="#tickets">Get&nbsp;Tickets</a></div>
 				</div>
 			</div>
@@ -119,22 +122,44 @@ import ResponsiveImage from '@/components/ResponsiveImage.astro';
 	</section>
 	<section class="photo-break"><img src={photoBreakImg.src} alt="Bashers dancing at the festival" /></section>
 
-	<GalleryPreview desktopLinkLabel="View Full Gallery" />
+	<GalleryPreview desktopLinkLabel="View the Archive" />
 
 	<section id="vip"><PageContainer><div class="flex-row">
 		<div class="vip-description section-description"><h3 class="section-title">VIP Experience</h3><h4 class="section-subtitle">Upgrade Your Ticket</h4>
-			<p class="section-copy">If you've ever Bashed, you know it's one big VIP experience—just getting through the gates makes you a VIP! But back again by popular demand, we present the Bash VIP experience for the funkiest among funky specimens.</p>
-			<p class="section-copy">VIP tickets include a private lounge with DJs, separate entrance, private bars, extra restrooms, and complimentary snacks and non-alcoholic beverages.</p>
+			<p class="section-copy">If you've ever Bashed, you know it's one big VIP experience! But back again by popular demand, we present the Bash VIP experience for those with a taste for extra space. There's only a handful of these bad mamajamas available so get 'em while the gettin's good! VIP Ticket includes:</p>
+			<p class="section-copy">Dedicated VIP Entry Lanes<br />
+				Exclusive VIP Viewing Area<br />
+				Shaded Lounge Space with Comfy Furniture<br />
+				Premium VIP-Only Bars<br />
+				Private VIP Restrooms</p>
 			<a class="ghost-button" href="#tickets">Get Tickets</a>
 		</div><div class="vip-image"><img src={vipImg.src} alt="A man in a white suit beside a white horse" /></div>
 	</div></PageContainer></section>
 	<NewsletterSignup design2027 />
-	<section id="event-faq"><PageContainer><h3 class="section-title">FAQ</h3><h4 class="section-subtitle">General Info</h4>
-		<p class="section-copy">The next Mustache Bash is March 27 at Mariner’s Point Park in Mission Beach, San Diego. Doors open and music starts at 2:00 PM. Lineup and set times are subject to change.</p>
-		<p class="section-copy">The Mustache Bash is a 21+ event; bring a valid ID. Mustaches and '70s outfits are encouraged. Everyone is subject to search on entry, and the show takes place rain or shine.</p>
-		<h4 class="section-subtitle">Tickets and Check In</h4><p class="section-copy">Tickets are non-refundable. Have your ID and live ticket confirmation ready at check-in. For transfers, contact <a href="mailto:contact@mustachebash.com">contact@mustachebash.com</a>.</p>
-		<a href="/info">More Info &amp; FAQs</a>
-	</PageContainer></section>
+	<section id="event-faq" aria-labelledby="event-faq-title">
+		<PageContainer>
+			<div class="faq-content">
+				<h3 class="section-title" id="event-faq-title">FAQ</h3>
+				<div class="faq-group">
+					<h4 class="section-subtitle">General Info</h4>
+					<p>The Next Mustache Bash is on <strong>March 27th at Mariner’s Point Park</strong> in Mission Beach, San Diego.</p>
+					<p>Doors open and music starts at <strong>2:00PM</strong>. Lineup and set times are subject to change.</p>
+					<p>The Mustache Bash is a <strong>21+</strong> Event. ID is required for wristband pickup and entry to the venue.</p>
+					<p>Mustaches and ‘70s outfits are not required, but are strongly encouraged!</p>
+					<p>Everyone is subject to search on entry to venue.</p>
+					<p>The show will take place rain or shine.</p>
+				</div>
+				<div class="faq-group">
+					<h4 class="section-subtitle">Tickets and Info</h4>
+					<p>Tickets are non-refundable.</p>
+					<p>Immediately after purchase you will receive an email with confirmation number and information for check in.</p>
+					<p>Have your ID and ticket confirmation page ready to display at the check-in booth at the entry gates.</p>
+					<p>Purchasing for multiple people? You will need to arrive together and show your live confirmation page at check in.</p>
+					<p>To transfer your order to someone else email us - <a href="mailto:contact@mustachebash.com">contact@mustachebash.com</a></p>
+				</div>
+			</div>
+		</PageContainer>
+	</section>
 </Layout>
 
 <style>
@@ -143,8 +168,38 @@ import ResponsiveImage from '@/components/ResponsiveImage.astro';
 	#vip { background: #dfe3e6; }
 	#vip .vip-image { overflow: hidden; }
 	#vip .vip-image img { width: 100%; }
-	#event-faq { background: white; padding: 5em 0; }
-	#event-faq p { max-width: 48em; }
+	#event-faq {
+		background: #fff;
+		padding: 5.625rem 0 7.25rem;
+		scroll-margin-top: 5.625rem;
+	}
+	.faq-content {
+		max-width: 48rem;
+	}
+	#event-faq .section-title {
+		margin: 0 0 0.75rem;
+	}
+	#event-faq .section-subtitle {
+		margin: 0 0 0.875rem;
+		transform: scaleX(var(--section-type-width));
+		transform-origin: left center;
+	}
+	.faq-group + .faq-group {
+		margin-top: 1.75rem;
+	}
+	.faq-group p {
+		font-size: 0.9375rem;
+		line-height: 1.125rem;
+		margin: 0;
+	}
+	.faq-group p + p {
+		margin-top: 0.875rem;
+	}
+	.faq-group a {
+		color: inherit;
+		text-decoration: underline;
+		overflow-wrap: anywhere;
+	}
 	@media (max-width: 600px) { #vip .vip-image { margin: 2em -1.875em 0; } }
 	#hero {
 		background: #e0e5e8;
@@ -811,13 +866,15 @@ import ResponsiveImage from '@/components/ResponsiveImage.astro';
 	}
 	@media (max-width: 600px) {
 		#event-faq {
-			padding-top: 3rem;
+			padding: 3.125rem 0 3.75rem;
+			scroll-margin-top: 4.8125rem;
 		}
-		#event-faq .section-title,
-		#event-faq .section-subtitle,
-		#event-faq .section-copy,
-		#event-faq a[href='/info'] {
+		.faq-content {
 			margin-inline: -0.625rem;
+		}
+		.faq-group p {
+			font-size: 0.9375rem;
+			line-height: 1.0625rem;
 		}
 		.venue-mobile-break {
 			display: revert;

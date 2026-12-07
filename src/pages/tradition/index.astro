@@ -5,625 +5,942 @@ import { Image } from 'astro:assets';
 
 import PageContainer from '@/components/PageContainer.astro';
 import NewsletterSignup from '@/components/NewsletterSignup.astro';
-import ResponsiveImage from '@/components/ResponsiveImage.astro';
+import { features, history } from './_copy';
 
 import opengraphImg from './_img/opengraph-image.jpg';
 
 import heroImg from './_img/hero.webp';
 import heroImgMobile from './_img/hero-mobile.webp';
-import introImg from './_img/intro.jpg';
+import dancer from './_img/sparkle-dancer.webp';
+import dancerMobile from './_img/sparkle-dancer-mobile.webp';
+import ribbon from './_img/what-makes-bash-special.webp';
 import polaroidsImg from './_img/polaroids.webp';
 import artistsStickerImg from './_img/artists-sticker.jpg';
 
-import bash1Img from './_img/bash-1.jpg';
-import bash2Img from './_img/bash-2.jpg';
-import bash3Img from './_img/bash-3.jpg';
-import bash4Img from './_img/bash-4.jpg';
-import bash5Img from './_img/bash-5.jpg';
-import bash6Img from './_img/bash-6.jpg';
-import bash7Img from './_img/bash-7.jpg';
-import bash8Img from './_img/bash-8.jpg';
-import bash9Img from './_img/bash-9.jpg';
-import bash10Img from './_img/bash-10.jpg';
-import bash11Img from './_img/bash-11.jpg';
-import bash12Img from './_img/bash-12.jpg';
-import bash13Img from './_img/bash-13.jpg';
-import bash14Img from './_img/bash-14.jpg';
-import bash15Img from './_img/bash-15.jpg';
+function orderedImages(modules: Record<string, { default: ImageMetadata }>) {
+	return Object.entries(modules)
+		.sort(([first], [second]) => first.localeCompare(second))
+		.map(([, image]) => image.default);
+}
+
+const historyPhotos = orderedImages(import.meta.glob('./_img/history/*.webp', { eager: true }));
+const timeline = history.map((entry, index) => {
+	const image = historyPhotos[index];
+	if (!image) throw new Error(`Missing timeline photo for ${entry.year} ${entry.title}`);
+	return { ...entry, image };
+});
+const lineupPhotos = orderedImages(import.meta.glob('./_img/lineups/*.webp', { eager: true }));
+const lineupTitles = [
+	'2026 San Diego', '2025 San Francisco', '2025 San Diego', '2024 San Diego', '2023 San Francisco',
+	'2023 San Diego', '2022 San Diego', '2019 San Diego', '2018 San Diego', '2017 San Diego',
+	'2016 San Diego', '2015 San Diego', '2009–2014 San Diego'
+];
+const placeholder = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.';
 ---
 
 <Layout
-	title="Mustache Bash Tradition"
+	title="The Bash | Mustache Bash"
+	bodyClass="tradition-page"
 	openGraphImage={opengraphImg}
-	openGraphTitle="Mustache Bash Tradition"
+	openGraphTitle="The Bash | Mustache Bash"
 	openGraphDescription="From humble beginnings as an SDSU house party to a celebration of free spirit loved across the land, Stache Bash has been funkin' up the system since 2008."
 >
 	<section id="hero">
-		<PageContainer>
-			<div class="graphics">
-				<picture>
-					<source media="(min-width: 680px)" srcset={heroImg.src} />
-					<source srcset={heroImgMobile.src} width={heroImgMobile.width} height={heroImgMobile.height} />
-					<img src={heroImg.src} width={heroImg.width} height={heroImg.height} alt="Mustache Bash Tradition" />
-				</picture>
-			</div>
-		</PageContainer>
+		<picture>
+			<source media="(max-width: 600px)" srcset={heroImgMobile.src} width={heroImgMobile.width} height={heroImgMobile.height} />
+			<img src={heroImg.src} width={heroImg.width} height={heroImg.height} alt="The Bash. 19 years of funkin’ and it’s only just begun." fetchpriority="high" />
+		</picture>
 	</section>
 
 	<section id="tagline">
 		<PageContainer>
-			<h3>From humble beginnings as an SDSU house party to a celebration of free spirit loved across the land, Stache Bash has been funkin’ up the system since 2008.</h3>
+			<h3>The Mustache Bash is the<wbr /> wildest disco dance party<wbr /> this side of ‘79</h3>
+			<p>
+				Thousands of Bashers hail from all corners to unleash a year’s worth of vibes into one immaculate day. It’s the best excuse to break out the bell-bottoms and
+				throw caution to the breeze. Come as you are, or better yet, come as you would have in the ‘70s. Sequins, platforms and thick staches are highly encouraged.
+			</p>
 		</PageContainer>
 	</section>
 
-	<section id="intro">
+	<section id="polaroids" aria-labelledby="polaroids-title">
 		<PageContainer>
-			<div class="flex-row">
-				<div class="intro-image">
-					<ResponsiveImage src={introImg} alt="Funky Tradition" />
-				</div>
-
-				<div class="intro-text">
-					<h4>‘70s to the Nines: Dress yo’self to express yo’self.</h4>
+			<div class="polaroids-layout">
+				<Image
+					src={polaroidsImg}
+					layout="constrained"
+					widths={[360, 540, 700, 900, polaroidsImg.width]}
+					sizes="(min-width: 1230px) 585px, (width > 600px) calc(50vw - 30px), calc(100vw - 60px)"
+					format="webp"
+					quality={76}
+					alt="A collage of Polaroids from past Mustache Bashes"
+				/>
+				<div class="polaroids-copy">
+					<h4 id="polaroids-title">What Is the Bash?</h4>
 					<p>
-						We don’t just celebrate ‘70s at the Bash—we live it—and that means dressing the part. Stepping into the Bash is like stepping back in time—a place where your game is only as
-						good as your getup. Fellas, that means packing heat above your upper lip. Gals, go for show-stopping ‘70s sex appeal. Whether you’re partial to bellbottoms, afros, goldfish
-						platforms or birthday suits—however you decide to express yourself—GO MASSIVE. It’s a time to Bash, not be bashful. Be the star of the show and shine on, you crazy diamonds.
+						It started in 2008 as a backyard house-party near SDSU. No venue, no stages, no artists or sponsors; just a group of best buds with a funky vision and
+						a pool. Mustaches were mandatory back then. Dudes and dames alike came clad in show-stopping '70s outfits. And by the time the cops arrived to shut us
+						down, a legendary holiday was born.
+					</p>
+					<p>
+						19 years later, it’s evolved into what it is today—California’s definitive funk-fest, a special day each year when friends get together to turn up and
+						get down like there's no tomorrow. Together, we unleash our funky auras and time-travel back to the era when love was free and soul reigned supreme.
+						Bell-bottomed booties shake beneath glimmering disco balls. Mustaches glow in the golden sun. Disco-dosed dance moves break free and we boogie. We
+						bust out. We Bash.
 					</p>
 				</div>
 			</div>
 		</PageContainer>
 	</section>
 
-	<section id="polaroids">
-		<div class="photo-wrapper">
-			<Image layout="full-width" src={polaroidsImg} format="webp" quality={70} alt="Gallery" />
+	<section id="roots" aria-labelledby="history-title">
+		<PageContainer>
+			<div class="history-heading">
+				<h2 id="history-title" class="display-title"><span class="history-desktop">Fabled Roots</span><span class="history-mobile">History</span></h2>
+				<p>From humble beginnings as an SDSU house party to a celebration of free spirit loved across the land, Stache Bash has been funkin’ up the system since 2008.</p>
+			</div>
+			<div class="timeline rail" tabindex="0" aria-label="History timeline, scroll horizontally">
+				{timeline.map(({ year, title, paragraphs, image }, index) => (
+					<article class="timeline-event">
+						<div class="timeline-copy">
+							<h3><span>{year}</span>{title}</h3>
+							{(paragraphs.length ? paragraphs : [placeholder]).map(paragraph => <p>{paragraph}</p>)}
+						</div>
+						{index === 0 ? (
+							<button class="archive-link" type="button" data-open-archive aria-haspopup="dialog" aria-controls="history-archive">
+								<Image src={image} alt="View the history photo archive, starting at the 2008 Countryside Bash" widths={[320, 480, 630]} sizes="(max-width: 600px) calc(100vw - 40px), 350px" />
+							</button>
+						) : (
+							<Image src={image} alt={`${year} Mustache Bash at ${title}`} widths={[320, 480, 630]} sizes="(max-width: 600px) calc(100vw - 40px), 350px" />
+						)}
+					</article>
+				))}
+			</div>
+			<dialog id="history-archive" aria-labelledby="history-archive-title">
+				<div class="archive-heading">
+					<h3 id="history-archive-title">History Photo Archive</h3>
+					<form method="dialog"><button type="submit" aria-label="Close history photo archive">Close</button></form>
+				</div>
+				<div class="archive-photos">
+					{timeline.map(({ year, title, image }) => (
+						<figure>
+							<a href={image.src}>
+								<Image src={image} alt={`${year} Mustache Bash at ${title}`} widths={[240, 480]} sizes="(max-width: 600px) 70vw, 240px" />
+							</a>
+							<figcaption>{year} · {title}</figcaption>
+						</figure>
+					))}
+				</div>
+			</dialog>
+		</PageContainer>
+	</section>
+
+	<section id="bash-special" aria-label="What makes Bash so special" data-features>
+		<div class="special-layout">
+			<div class="special-visual">
+				<picture>
+					<source media="(max-width: 600px)" srcset={dancerMobile.src} width={dancerMobile.width} height={dancerMobile.height} />
+					<img src={dancer.src} width={dancer.width} height={dancer.height} alt="Dancer in a gold sequined jumpsuit" loading="lazy" />
+				</picture>
+				<img class="special-ribbon" src={ribbon.src} width={ribbon.width} height={ribbon.height} alt="" loading="lazy" />
+			</div>
+			<div class="special-content">
+				<div class="feature-controls" aria-label="Choose a feature">
+					{features.map(({ title }, index) => (
+						<button class="feature-dot" type="button" data-feature-index={index} aria-label={title} aria-controls={`feature-${index}`} aria-pressed={index === 0}></button>
+					))}
+					<button class="arrow next" type="button" data-next-feature aria-label="Next feature"></button>
+				</div>
+				<div class="feature-panels" aria-live="polite">
+					{features.map(({ title, subtitle, description }, index) => (
+						<div id={`feature-${index}`} data-feature-panel hidden={index !== 0} inert={index !== 0}>
+							<h2 class="display-title">{title}</h2>
+							<h3>{subtitle}</h3>
+							<p>{description}</p>
+							{title === 'THE BAND' && <a class="ghost-button" href="mailto:contact@mustachebash.com?subject=Book%20the%20Mustache%20Bash%20Family%20Band">Book the Band</a>}
+						</div>
+					))}
+				</div>
+			</div>
 		</div>
 	</section>
 
-	<section id="roots">
+	<section id="past-lineups" aria-labelledby="past-lineups-title" data-lineups>
 		<PageContainer>
-			<h3 class="roots-headline">Fabled Roots</h3>
-			<h4 class="roots-tagline">The History of The Mustache Bash</h4>
-			<div class="timeline">
-				<div class="event">
-					<div class="year">
-						<h3>2008</h3>
-						<h4>Countryside</h4>
-					</div>
-					<div class="info">
-						<p>
-							Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum et dictum tortor. Pellentesque vestibulum, dolor eget eleifend ullamcorper, mi elit sagittis nisi, sed
-							rutrum ante lectus in mauris. Suspendisse potenti. Ut molestie id metus eget ullamcorper. Vestibulum ipsum elit, sagittis eu gravida eget, pharetra nec ante. In libero
-							massa, consequat nec pulvinar eget, lobortis in sapien.
-						</p>
-						<img src={bash1Img.src} alt="2008 Bash" />
-					</div>
+			<h2 id="past-lineups-title" class="display-title">Past Lineups</h2>
+			<div class="lineup-carousel">
+				<button class="arrow previous" type="button" data-lineup-prev aria-controls="lineup-rail" aria-label="Previous lineup"></button>
+				<div class="lineup-rail rail" id="lineup-rail" tabindex="0" aria-label="Past lineups, scroll horizontally">
+					{lineupPhotos.map((image, index) => (
+						<figure>
+							<figcaption>{lineupTitles[index]}</figcaption>
+							<a href={image.src} aria-label={`View the ${lineupTitles[index]} lineup poster`}>
+								<Image src={image} alt={`Mustache Bash lineup poster, ${lineupTitles[index]}`} widths={[360, 540, 780]} sizes="(max-width: 600px) calc(100vw - 40px), 370px" />
+							</a>
+						</figure>
+					))}
 				</div>
-				<div class="event">
-					<div class="year">
-						<h3>2009</h3>
-						<h4>La Dorna</h4>
-					</div>
-					<div class="info">
-						<p>
-							Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum et dictum tortor. Pellentesque vestibulum, dolor eget eleifend ullamcorper, mi elit sagittis nisi, sed
-							rutrum ante lectus in mauris. Suspendisse potenti. Ut molestie id metus eget ullamcorper. Vestibulum ipsum elit, sagittis eu gravida eget, pharetra nec ante. In libero
-							massa, consequat nec pulvinar eget, lobortis in sapien.
-						</p>
-						<img src={bash2Img.src} alt="2009 Bash" />
-					</div>
-				</div>
-				<div class="event">
-					<div class="year">
-						<h3>2010</h3>
-						<h4>Gresham House</h4>
-					</div>
-					<div class="info">
-						<p>
-							Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum et dictum tortor. Pellentesque vestibulum, dolor eget eleifend ullamcorper, mi elit sagittis nisi, sed
-							rutrum ante lectus in mauris. Suspendisse potenti. Ut molestie id metus eget ullamcorper. Vestibulum ipsum elit, sagittis eu gravida eget, pharetra nec ante. In libero
-							massa, consequat nec pulvinar eget, lobortis in sapien.
-						</p>
-						<img src={bash3Img.src} alt="2010 Bash" />
-					</div>
-				</div>
-				<div class="event">
-					<div class="year">
-						<h3>2011</h3>
-						<h4>Soledad Club</h4>
-					</div>
-					<div class="info">
-						<p>
-							Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum et dictum tortor. Pellentesque vestibulum, dolor eget eleifend ullamcorper, mi elit sagittis nisi, sed
-							rutrum ante lectus in mauris. Suspendisse potenti. Ut molestie id metus eget ullamcorper. Vestibulum ipsum elit, sagittis eu gravida eget, pharetra nec ante. In libero
-							massa, consequat nec pulvinar eget, lobortis in sapien.
-						</p>
-						<img src={bash4Img.src} alt="2011 Bash" />
-					</div>
-				</div>
-				<div class="event">
-					<div class="year">
-						<h3>2012</h3>
-						<h4>Marina Village</h4>
-					</div>
-					<div class="info">
-						<p>
-							Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum et dictum tortor. Pellentesque vestibulum, dolor eget eleifend ullamcorper, mi elit sagittis nisi, sed
-							rutrum ante lectus in mauris. Suspendisse potenti. Ut molestie id metus eget ullamcorper. Vestibulum ipsum elit, sagittis eu gravida eget, pharetra nec ante. In libero
-							massa, consequat nec pulvinar eget, lobortis in sapien.
-						</p>
-						<img src={bash5Img.src} alt="2012 Bash" />
-					</div>
-				</div>
-				<div class="event">
-					<div class="year">
-						<h3>2013</h3>
-						<h4>SD Rowing Club</h4>
-					</div>
-					<div class="info">
-						<p>
-							Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum et dictum tortor. Pellentesque vestibulum, dolor eget eleifend ullamcorper, mi elit sagittis nisi, sed
-							rutrum ante lectus in mauris. Suspendisse potenti. Ut molestie id metus eget ullamcorper. Vestibulum ipsum elit, sagittis eu gravida eget, pharetra nec ante. In libero
-							massa, consequat nec pulvinar eget, lobortis in sapien.
-						</p>
-						<img src={bash6Img.src} alt="2013 Bash" />
-					</div>
-				</div>
-				<div class="event">
-					<div class="year">
-						<h3>2014</h3>
-						<h4>Horton Grand Hotel</h4>
-					</div>
-					<div class="info">
-						<p>
-							Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum et dictum tortor. Pellentesque vestibulum, dolor eget eleifend ullamcorper, mi elit sagittis nisi, sed
-							rutrum ante lectus in mauris. Suspendisse potenti. Ut molestie id metus eget ullamcorper. Vestibulum ipsum elit, sagittis eu gravida eget, pharetra nec ante. In libero
-							massa, consequat nec pulvinar eget, lobortis in sapien.
-						</p>
-						<img src={bash7Img.src} alt="20014 Bash" />
-					</div>
-				</div>
-				<div class="event">
-					<div class="year">
-						<h3>2015</h3>
-						<h4>Broadway Pier</h4>
-					</div>
-					<div class="info">
-						<p>
-							Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum et dictum tortor. Pellentesque vestibulum, dolor eget eleifend ullamcorper, mi elit sagittis nisi, sed
-							rutrum ante lectus in mauris. Suspendisse potenti. Ut molestie id metus eget ullamcorper. Vestibulum ipsum elit, sagittis eu gravida eget, pharetra nec ante. In libero
-							massa, consequat nec pulvinar eget, lobortis in sapien.
-						</p>
-						<img src={bash8Img.src} alt="2015 Bash" />
-					</div>
-				</div>
-				<div class="event">
-					<div class="year">
-						<h3>2016</h3>
-						<h4>Broadway Pier</h4>
-					</div>
-					<div class="info">
-						<p>
-							Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum et dictum tortor. Pellentesque vestibulum, dolor eget eleifend ullamcorper, mi elit sagittis nisi, sed
-							rutrum ante lectus in mauris. Suspendisse potenti. Ut molestie id metus eget ullamcorper. Vestibulum ipsum elit, sagittis eu gravida eget, pharetra nec ante. In libero
-							massa, consequat nec pulvinar eget, lobortis in sapien.
-						</p>
-						<img src={bash9Img.src} alt="2016 Bash" />
-					</div>
-				</div>
-				<div class="event">
-					<div class="year">
-						<h3>2017</h3>
-						<h4>Broadway Pier</h4>
-					</div>
-					<div class="info">
-						<p>
-							Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum et dictum tortor. Pellentesque vestibulum, dolor eget eleifend ullamcorper, mi elit sagittis nisi, sed
-							rutrum ante lectus in mauris. Suspendisse potenti. Ut molestie id metus eget ullamcorper. Vestibulum ipsum elit, sagittis eu gravida eget, pharetra nec ante. In libero
-							massa, consequat nec pulvinar eget, lobortis in sapien.
-						</p>
-						<img src={bash10Img.src} alt="2017 Bash" />
-					</div>
-				</div>
-				<div class="event">
-					<div class="year">
-						<h3>2018</h3>
-						<h4>Broadway Pier</h4>
-					</div>
-					<div class="info">
-						<p>
-							Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum et dictum tortor. Pellentesque vestibulum, dolor eget eleifend ullamcorper, mi elit sagittis nisi, sed
-							rutrum ante lectus in mauris. Suspendisse potenti. Ut molestie id metus eget ullamcorper. Vestibulum ipsum elit, sagittis eu gravida eget, pharetra nec ante. In libero
-							massa, consequat nec pulvinar eget, lobortis in sapien.
-						</p>
-						<img src={bash11Img.src} alt="2018 Bash" />
-					</div>
-				</div>
-				<div class="event">
-					<div class="year">
-						<h3>2019</h3>
-						<h4>Broadway Pier</h4>
-					</div>
-					<div class="info">
-						<p>
-							Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum et dictum tortor. Pellentesque vestibulum, dolor eget eleifend ullamcorper, mi elit sagittis nisi, sed
-							rutrum ante lectus in mauris. Suspendisse potenti. Ut molestie id metus eget ullamcorper. Vestibulum ipsum elit, sagittis eu gravida eget, pharetra nec ante. In libero
-							massa, consequat nec pulvinar eget, lobortis in sapien.
-						</p>
-						<img src={bash12Img.src} alt="2019 Bash" />
-					</div>
-				</div>
-				<div class="event">
-					<div class="year">
-						<h3>2022</h3>
-						<h4>Broadway Pier</h4>
-					</div>
-					<div class="info">
-						<p>
-							Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum et dictum tortor. Pellentesque vestibulum, dolor eget eleifend ullamcorper, mi elit sagittis nisi, sed
-							rutrum ante lectus in mauris. Suspendisse potenti. Ut molestie id metus eget ullamcorper. Vestibulum ipsum elit, sagittis eu gravida eget, pharetra nec ante. In libero
-							massa, consequat nec pulvinar eget, lobortis in sapien.
-						</p>
-						<img src={bash13Img.src} alt="2022 Bash" />
-					</div>
-				</div>
-				<div class="event">
-					<div class="year">
-						<h3>2023</h3>
-						<h4>Broadway Pier</h4>
-					</div>
-					<div class="info">
-						<p>
-							Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum et dictum tortor. Pellentesque vestibulum, dolor eget eleifend ullamcorper, mi elit sagittis nisi, sed
-							rutrum ante lectus in mauris. Suspendisse potenti. Ut molestie id metus eget ullamcorper. Vestibulum ipsum elit, sagittis eu gravida eget, pharetra nec ante. In libero
-							massa, consequat nec pulvinar eget, lobortis in sapien.
-						</p>
-						<img src={bash14Img.src} alt="2023 Bash" />
-					</div>
-				</div>
-				<div class="event">
-					<div class="year">
-						<h3>2024</h3>
-						<h4>Broadway Pier</h4>
-					</div>
-					<div class="info">
-						<p>
-							Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum et dictum tortor. Pellentesque vestibulum, dolor eget eleifend ullamcorper, mi elit sagittis nisi, sed
-							rutrum ante lectus in mauris. Suspendisse potenti. Ut molestie id metus eget ullamcorper. Vestibulum ipsum elit, sagittis eu gravida eget, pharetra nec ante. In libero
-							massa, consequat nec pulvinar eget, lobortis in sapien.
-						</p>
-						<img src={bash15Img.src} alt="2024 Bash" />
-					</div>
-				</div>
+				<button class="arrow next" type="button" data-lineup-next aria-controls="lineup-rail" aria-label="Next lineup"></button>
 			</div>
 		</PageContainer>
 	</section>
+
+	<section id="past-artists">
+		<PageContainer>
+			<h2 class="display-title">Artists that have played the Bash</h2>
+			<img class="artists-sticker" src={artistsStickerImg.src} alt="Listed in alphabetical order" width="150" height="150" loading="lazy" />
+			<ul class="artists-list">
+				<li>ABBY NORMAL</li>
+				<li>Angry Baby</li>
+				<li>Armand Van Helden</li>
+				<li>THE B SECTIONS</li>
+				<li>BLU DeTIGER</li>
+				<li>BOMBARGO</li>
+				<li>BOOMSNAP</li>
+				<li>BREAKBOT &amp; IRFANE</li>
+				<li>CHRIS DIAZ</li>
+				<li>Chromeo</li>
+				<li>CHUCKY MOTION</li>
+				<li>Classixx</li>
+				<li>COMBOVER</li>
+				<li>CON BRIO</li>
+				<li>Cool Sexy DJ</li>
+				<li>CORY HENRY</li>
+				<li>Crazy P</li>
+				<li>Danilo Plessow</li>
+				<li>DANNY KRIVIT</li>
+				<li>Dam Swindle</li>
+				<li>DERRICK CARTER</li>
+				<li>DISCOTOSHI</li>
+				<li>DJ DIALS</li>
+				<li>DJ KOCO</li>
+				<li>DJ M3</li>
+				<li>Dumpstaphunk</li>
+				<li>Dylan C. Greene</li>
+				<li>ESCORT</li>
+				<li>FEELAXX</li>
+				<li>FLAMINGOSIS</li>
+				<li>THE FLOOZIES</li>
+				<li>Flying Mojito Bros</li>
+				<li>Franc Moody</li>
+				<li>FULL BLOWN STONE</li>
+				<li>Futuresexuals</li>
+				<li>Gavin Turek</li>
+				<li>GREG WILSON</li>
+				<li>THE GREYBOY ALLSTARS</li>
+				<li>Groovewell</li>
+				<li>Harvey Sutherland</li>
+				<li>HE2SHE</li>
+				<li>High Fade</li>
+				<li>HORSE MEAT DISCO</li>
+				<li>jimbo james</li>
+				<li>Late riser</li>
+				<li>Lee Fields &amp; The Expressions</li>
+				<li>LOUIV</li>
+				<li>Mae Powell &amp; The Local Honeys</li>
+				<li>Marc Rebillet</li>
+				<li>MAX HEEGARD</li>
+				<li>MIDTOWN SOCIAL</li>
+				<li>Mighty Mouse</li>
+				<li>Mntra</li>
+				<li>Moodymann</li>
+				<li>The Motet</li>
+				<li>THE MUSTACHE BASH FAMILY BAND</li>
+				<li>Natasha Diggs</li>
+				<li>NEAL FRANCIS</li>
+				<li>Neil Frances</li>
+				<li>Never Dull</li>
+				<li>ORGONE</li>
+				<li>Paco Versailles</li>
+				<li>PEANUT BUTTER WOLF</li>
+				<li>Peatsbeats</li>
+				<li>PHUNKIFY</li>
+				<li>PIMPS OF JOYTIME</li>
+				<li>Porcelain</li>
+				<li>The Puscie Jones Revue</li>
+				<li>RAMBO</li>
+				<li>Razor-N-Tape</li>
+				<li>Ricky G</li>
+				<li>THE ROUTINE</li>
+				<li>Rumi</li>
+				<li>RUSTY MIDWAY</li>
+				<li>SiMPLE</li>
+				<li>STARFARI</li>
+				<li>Superprince</li>
+				<li>Supertaste</li>
+				<li>TCHiLT</li>
+				<li>TUXEDO</li>
+				<li>Underdog Edits</li>
+				<li>VOSS &amp; THINGS</li>
+				<li>Yo Mama's Big Fat Booty Band</li>
+				<li>Young Franco</li>
+				<li>YUKSEK</li>
+				<li>YUNG BAE</li>
+				<li>3kelves</li>
+			</ul>
+		</PageContainer>
+	</section>
+
+	<NewsletterSignup design2027 />
 </Layout>
 
-<section id="past-artists">
-	<PageContainer>
-		<h3>
-			Artists that have played The Bash
-			<img class="artists-sticker" src={artistsStickerImg.src} alt="Alphabetical Order" width="150" height="150" />
-		</h3>
-		<ul class="artists-list">
-			<li>Abby Normal</li>
-			<li>The B Sections</li>
-			<li>Blu Detiger</li>
-			<li>Bombargo</li>
-			<li>Boomsnap</li>
-			<li>Breakbot & Irfane</li>
-			<li>Chris Diaz</li>
-			<li>Chucky Motion</li>
-			<li>Combover</li>
-			<li>Con Brio</li>
-			<li>Cool Sexy Dj</li>
-			<li>Cory Henry</li>
-			<li>Danny Krivit</li>
-			<li>Derrick Carter</li>
-			<li>Discotoshi</li>
-			<li>Dj Dials</li>
-			<li>Dj M3</li>
-			<li>Dumpstafunk</li>
-			<li>Dylan C. Greene</li>
-			<li>Escort</li>
-			<li>Flamingosis</li>
-			<li>The Floozies</li>
-			<li>Franc Moody</li>
-			<li>Full Blown Stone</li>
-			<li>Greg Wilson</li>
-			<li>The Greyboy Allstars</li>
-			<li>Groove Session</li>
-			<li>Groovewell</li>
-			<li>He2She</li>
-			<li>High Fade</li>
-			<li>Horse Meat Disco</li>
-			<li>Jimbo James</li>
-			<li>Lee Fields</li>
-			<li>Max Heegard</li>
-			<li>Midtown Social</li>
-			<li>Mighty Mouse</li>
-			<li>Moodymann</li>
-			<li>The Motet</li>
-			<li>The Mustache Bash Family Band</li>
-			<li>Natasha Diggs</li>
-			<li>Neal Francis</li>
-			<li>Neil Frances</li>
-			<li>Never Dull</li>
-			<li>Orgone</li>
-			<li>Peanut Butter Wolf</li>
-			<li>Phunkify</li>
-			<li>Pimps Of Joytime</li>
-			<li>The Puscie Jones Review</li>
-			<li>Rambo</li>
-			<li>Razor N Tape</li>
-			<li>The Routine</li>
-			<li>Rusty Midway</li>
-			<li>Simple</li>
-			<li>Starfari</li>
-			<li>Superprince</li>
-			<li>Tuxedo</li>
-			<li>Underdog Edits</li>
-			<li>Voss & Things</li>
-			<li>Yo Mamma'S Big Fat Booty Band</li>
-			<li>Young Franco</li>
-			<li>Yuksek</li>
-			<li>Yung Bae</li>
-			<li>3Kelves</li>
-		</ul>
-	</PageContainer>
-</section>
-
-<NewsletterSignup design2027 />
-
 <style>
-	#hero {
+	#hero,
+	#tagline,
+	#roots {
 		background: #e1e5e8;
-		box-sizing: border-box;
+	}
+	#hero picture {
+		display: block;
+		max-width: 1400px;
+		margin-inline: auto;
+	}
+	#hero img,
+	#polaroids img,
+	.special-visual picture img {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+	#tagline {
+		padding: clamp(3.25rem, 5vw, 5rem) 0 clamp(3.5rem, 7vw, 6.75rem);
+		text-align: center;
+	}
+	#tagline h3 {
+		max-width: 50rem;
+		margin: 0 auto 1.25rem;
+		font-size: clamp(2rem, 3vw, 2.375rem);
+		font-weight: 400;
+		line-height: 1.05;
+		letter-spacing: .04em;
+		text-wrap: balance;
+	}
+	#tagline p {
+		max-width: 47rem;
+		margin: 0 auto;
+		font-size: 1rem;
+		line-height: 1.5;
+	}
+	#polaroids {
+		background: #000;
+		color: #fff;
+	}
+	.polaroids-layout {
+		display: grid;
+		align-items: center;
+	}
+	.polaroids-copy {
+		max-width: 29.375rem;
+		margin-inline: auto;
+		padding: 3.75rem 0 4.25rem;
+	}
+	.polaroids-copy h4 {
+		margin: 0 0 1.125rem;
+		font-size: 2rem;
+		line-height: 1.1;
+	}
+	.polaroids-copy p,
+	.special-content p {
+		margin: 0;
+		font-size: 1rem;
+		line-height: 1.5;
+	}
+	.polaroids-copy p + p {
+		margin-top: 1rem;
+	}
+	.display-title {
+		margin: 0;
+		font: 400 clamp(4.25rem, 7.15vw, 6.25rem)/1 'league-gothic', Helvetica, Arial, sans-serif;
+		text-transform: uppercase;
 	}
 
-	#hero .container-1230 {
+	#roots {
+		overflow: hidden;
+		padding: clamp(3.5rem, 7vw, 6rem) 0 clamp(3.5rem, 6vw, 5rem);
+	}
+	.history-heading {
+		max-width: 39rem;
+		margin-bottom: 2.625rem;
+	}
+	.history-heading p {
+		margin: 1rem 0 0;
+		font-size: 1rem;
+		line-height: 1.5;
+		letter-spacing: .03em;
+	}
+	.history-mobile {
+		display: none;
+	}
+	.rail {
+		overflow-x: auto;
+		overscroll-behavior-inline: contain;
+		scroll-snap-type: x mandatory;
+		scrollbar-width: thin;
+	}
+	.timeline {
+		display: grid;
+		grid-auto-flow: column;
+		grid-auto-columns: min(59rem, 92vw);
+		gap: clamp(2rem, 4vw, 3.25rem);
+		margin-inline-end: calc(-1.875rem - max(0px, (100vw - 1230px) / 2));
+		padding: 0 1.875rem 1rem 0;
+		scroll-snap-type: x proximity;
+	}
+	.timeline-event {
+		position: relative;
+		display: grid;
+		grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+		align-items: start;
+		gap: clamp(1.75rem, 4vw, 4.5rem);
+		scroll-snap-align: start;
+	}
+	.timeline-event:not(:last-child)::before {
+		content: '';
+		position: absolute;
+		top: 2.15rem;
+		left: 0;
+		right: calc(-1 * clamp(2rem, 4vw, 3.25rem));
+		border-top: 2px solid #000;
+	}
+	.timeline-copy,
+	.timeline-event img {
 		position: relative;
 	}
-
-	@media (max-width: 600px) {
-		#hero {
-			height: auto;
-			padding-bottom: 3em;
+	.timeline-copy h3 {
+		display: flex;
+		align-items: baseline;
+		gap: .625rem;
+		width: fit-content;
+		margin: 0 0 .5rem;
+		padding-right: .75rem;
+		background: #e1e5e8;
+		font-size: clamp(1.375rem, 2vw, 1.625rem);
+		font-weight: 400;
+		line-height: 1;
+		letter-spacing: .1em;
+	}
+	.timeline-copy h3 span {
+		font-size: clamp(3.375rem, 4.3vw, 4.25rem);
+		letter-spacing: 0;
+	}
+	.timeline-copy p {
+		margin: 0 0 1rem;
+		font-size: 1rem;
+		line-height: 1.5;
+	}
+	.timeline-event img,
+	.archive-link img {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+	@media (width > 600px) {
+		.timeline-event > :is(img, .archive-link) {
+			max-width: 23rem;
 		}
 	}
-
-	#hero .graphics {
-		margin-left: -1.875em;
-		margin-right: -1.875em;
+	.archive-link {
+		display: block;
+		width: 100%;
+		padding: 0;
+		background: none;
+	}
+	.archive-link:hover {
+		background: none;
+	}
+	#history-archive {
+		width: min(56rem, calc(100% - 3rem));
+		max-height: calc(100% - 4rem);
+		padding: 1.5rem;
+		border: 0;
+		background: #e1e5e8;
+	}
+	#history-archive::backdrop {
+		background: rgb(0 0 0 / .75);
+	}
+	.archive-heading {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		margin-bottom: 1.25rem;
+	}
+	.archive-heading h3 {
+		margin: 0;
+		font-size: 2rem;
+	}
+	.archive-heading button {
+		width: auto;
+		padding-inline: 1rem;
+	}
+	.archive-photos {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+		gap: 1rem;
+	}
+	.archive-photos figure,
+	.lineup-rail figure {
+		margin: 0;
+	}
+	.archive-photos img {
+		width: 100%;
+		height: auto;
 	}
 
-	#hero .graphics img {
+	#bash-special,
+	#past-artists {
+		background: #000;
+		color: #fff;
+	}
+	.special-layout {
+		display: grid;
+		grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
+		align-items: center;
+		max-width: 1400px;
+		margin-inline: auto;
+	}
+	.special-visual {
+		position: relative;
+	}
+	.special-ribbon {
+		position: absolute;
+		top: 10%;
+		right: 1%;
+		display: block;
+		width: 27%;
+		height: auto;
+	}
+	.special-content {
+		max-width: 26rem;
+		padding: 3.25rem 2rem 3.5rem 3.75rem;
+	}
+	.feature-controls {
+		display: flex;
+		align-items: center;
+		gap: .75rem;
+		margin-bottom: 1.25rem;
+	}
+	.feature-dot {
+		display: grid;
+		place-items: center;
+		flex: 0 0 1.5rem;
+		width: 1.5rem;
+		height: 1.75rem;
+		padding: 0;
+		background: none;
+	}
+	.feature-dot:hover {
+		background: none;
+	}
+	.feature-dot::after {
+		content: '';
+		width: .875rem;
+		aspect-ratio: 1;
+		border-radius: 50%;
+		background: #606060;
+	}
+	.feature-dot[aria-pressed='true']::after {
+		background: #fff;
+	}
+	.special-content h3 {
+		margin: .5rem 0 1.25rem;
+		color: inherit;
+		font: 400 1.875rem/1.1 'league-gothic', Helvetica, Arial, sans-serif;
+		letter-spacing: .1em;
+		text-transform: uppercase;
+	}
+	.special-content .display-title {
+		font-size: clamp(3.5rem, 7vw, 6.25rem);
+	}
+	.special-content .ghost-button {
+		display: inline-block;
+		margin-top: 1rem;
+		color: #fff;
+		border-color: #fff;
+	}
+	.arrow {
+		display: grid;
+		place-items: center;
+		width: 1.75rem;
+		height: 2.25rem;
+		padding: 0;
+		color: inherit;
+		background: none;
+	}
+	.arrow:hover {
+		background: none;
+	}
+	.arrow::after {
+		content: '';
+		border-block: .65rem solid transparent;
+		border-left: .65rem solid currentColor;
+	}
+	.arrow.previous::after {
+		transform: rotate(180deg);
+	}
+	.arrow:disabled {
+		visibility: hidden;
+	}
+
+	#past-lineups {
+		padding: clamp(3.5rem, 7vw, 7rem) 0;
+		text-align: center;
+	}
+	.lineup-carousel {
+		position: relative;
+	}
+	.lineup-carousel .arrow {
+		position: absolute;
+		top: 50%;
+		z-index: 1;
+	}
+	.lineup-carousel .previous {
+		right: 100%;
+	}
+	.lineup-carousel .next {
+		left: 100%;
+	}
+	.lineup-rail {
+		display: grid;
+		grid-auto-flow: column;
+		grid-auto-columns: calc((100% - 4rem) / 3);
+		gap: 2rem;
+		scrollbar-width: none;
+	}
+	.lineup-rail figure {
+		scroll-snap-align: start;
+	}
+	.lineup-rail figcaption {
+		margin: 1rem 0 .5rem;
+		font: 400 1.625rem/1 'league-gothic', Helvetica, Arial, sans-serif;
+		text-transform: uppercase;
+	}
+	.lineup-rail img {
 		display: block;
 		width: 100%;
 		height: auto;
 	}
 
-	#tagline {
-		background-color: #e1e5e8;
-		padding-bottom: 2em;
-	}
-
-	#tagline h3 {
-		font-weight: 500;
-		font-size: 4.25rem;
-		color: #000000;
-		text-transform: uppercase;
-		margin: 0;
-		padding: 0;
-		line-height: 1.1em;
-		letter-spacing: -0.5px;
-	}
-	@media (max-width: 600px) {
-		#tagline h3 {
-			font-size: 2.5em;
-			margin-bottom: 0;
-			line-height: 1em;
-		}
-	}
-	#tagline h3.next-line {
-		margin: 0;
-	}
-
-	#intro {
-		overflow: hidden;
-		background-color: #000;
-	}
-	#intro .intro-text {
-		flex: 3 1;
-	}
-	@media (min-width: 770px) {
-		#intro .intro-text {
-			margin-left: 7em;
-			margin-top: 7em;
-		}
-	}
-	#intro .intro-text h4 {
-		color: #ffffff;
-		line-height: 1em;
-	}
-	@media (max-width: 769px) {
-		#intro .intro-text h4 {
-			text-align: center;
-		}
-	}
-	#intro .intro-text p {
-		color: #ffffff;
-		font-size: 1.125em;
-		/* 18/16 */
-	}
-	@media (max-width: 769px) {
-		#intro .intro-text p {
-			margin-top: 0;
-			text-align: center;
-		}
-	}
-	@media (max-width: 600px) {
-		#intro .intro-text p {
-			margin-bottom: 2.125rem;
-		}
-	}
-	#intro .intro-text p .white {
-		color: #ffffff;
-		font-weight: 700;
-	}
-	#intro .intro-image {
-		flex: 4 1;
-		margin: 0 -2em;
-	}
-
-	#polaroids {
-		-webkit-user-select: none;
-		user-select: none;
-		position: relative;
-	}
-	#polaroids .photo-wrapper {
-		text-align: center;
-	}
-	#polaroids .photo-wrapper img {
-		max-width: 100%;
-	}
-
-	#roots {
-		padding-top: 2em;
-	}
-
-	.roots-headline,
-	.roots-tagline {
-		text-align: center;
-	}
-
-	.roots-headline {
-		margin-bottom: 0;
-		line-height: 1em;
-	}
-
-	.roots-tagline {
-		margin-top: 0;
-		margin-bottom: 2em;
-	}
-
-	.roots-tagline:after {
-		content: '';
-		display: block;
-		height: 4em;
-		top: 2em;
-		background: linear-gradient(to bottom, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0) 100%);
-		margin-bottom: -4em;
-		position: relative;
-		z-index: 300;
-	}
-
-	.event {
-		display: flex;
-	}
-
-	.event:first-child .year,
-	.event:first-child .info {
-		padding-top: 8rem;
-	}
-
-	.year {
-		position: relative;
-		flex: 1 1 50%;
-		border-right: 2px solid #000;
-	}
-
-	.year:after {
-		content: '';
-		display: block;
-		position: absolute;
-		right: -16px;
-		top: 1em;
-		width: 30px;
-		height: 30px;
-		background-image: url('./_img/bullet.png');
-		background-size: cover;
-	}
-
-	.event:first-child .year:after {
-		top: 9rem;
-	}
-
-	@media (max-width: 600px) {
-		.year:after {
-			width: 15px;
-			height: 15px;
-			right: -9px;
-		}
-	}
-
-	.info {
-		flex: 1 3 50%;
-		border-left: 2px solid #000;
-		padding-left: 6em;
-		padding-right: 1em;
-		padding-bottom: 6em;
-	}
-
-	@media (max-width: 600px) {
-		.info {
-			padding-left: 2em;
-			padding-right: 0;
-		}
-	}
-
-	.info p {
-		display: none;
-	}
-
-	.info img {
-		max-width: 100%;
-	}
-
-	.year h3 {
-		margin-bottom: 0;
-		line-height: 1em;
-	}
-
-	.year h4 {
-		margin-top: 0;
-	}
-
 	#past-artists {
-		padding-top: 6rem;
-		padding-bottom: 6rem;
-		background-color: #000;
-		color: #fff;
-	}
-
-	#past-artists h3 {
-		position: relative;
-		color: #fff;
+		padding: clamp(3.5rem, 6vw, 6rem) 0;
 		text-align: center;
 	}
-
-	@media (min-width: 768px) {
-		.artists-sticker {
+	#past-artists .container {
+		position: relative;
+	}
+	#past-artists h2 {
+		font-size: clamp(3.75rem, 5.25vw, 4.875rem);
+	}
+	.artists-sticker {
+		display: block;
+		margin: 1.75rem auto 1.5rem;
+	}
+	.artists-list {
+		list-style: none;
+		margin: 1.625rem auto 0;
+		padding: 0;
+		font: 700 1.375rem/1.1 'Times New Roman', Georgia, serif;
+		text-transform: uppercase;
+	}
+	@media (width > 600px) {
+		.polaroids-layout {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.polaroids-copy {
+			padding: 1.5rem;
+		}
+		.feature-panels {
+			display: grid;
+		}
+		.feature-panels > div {
+			grid-area: 1 / 1;
+		}
+		/* Reserve the tallest slide's space so the controls and heading stay anchored. */
+		.feature-panels > [hidden] {
 			display: block;
-			position: absolute;
-			top: 1.85em;
-			left: 2.25em;
+			opacity: 0;
 		}
 	}
-
-	.artists-list {
-		list-style-type: none;
-		padding: 0;
-		margin: 0;
-		text-align: center;
+	@media (min-width: 950px) {
+		.artists-sticker {
+			position: absolute;
+			top: 5rem;
+			left: 12%;
+			margin: 0;
+		}
 	}
-
-	.artists-list li {
-		text-transform: uppercase;
-		font-family: 'brandon-grotesque', Helvetica, Arial, sans-serif;
-		font-size: 1.5rem;
-		line-height: 1.1em;
+	@media (600px < width < 950px) {
+		.special-content {
+			padding-inline: 1.25rem;
+		}
+		.feature-controls {
+			gap: .25rem;
+		}
+	}
+	@media (max-width: 600px) {
+		#tagline :global(.container) {
+			padding-inline: 1.25rem;
+		}
+		#tagline h3 {
+			font-size: clamp(1.75rem, 8.89vw, 2.25rem);
+		}
+		#tagline p {
+			font-size: 1.0625rem;
+			line-height: 1.42;
+		}
+		.history-heading {
+			margin-inline: -.625rem;
+		}
+		.polaroids-layout,
+		.lineup-carousel {
+			margin-inline: -.625rem;
+		}
+		#polaroids img {
+			width: calc(100% + 2.5rem);
+			max-width: none;
+			margin-inline: -1.25rem;
+		}
+		.history-desktop {
+			display: none;
+		}
+		.history-mobile {
+			display: inline;
+		}
+		#history-title,
+		.special-content .display-title {
+			font-size: clamp(4.75rem, 27.78vw, 6.25rem);
+		}
+		.timeline {
+			grid-auto-columns: 100%;
+			gap: 1.25rem;
+			margin-inline-start: -.625rem;
+			padding-inline-end: 1.25rem;
+		}
+		.timeline-event {
+			grid-template-columns: minmax(0, 1fr);
+			align-content: start;
+			gap: 0;
+		}
+		.timeline-event:not(:last-child)::before {
+			top: 1.7rem;
+			right: -1.25rem;
+		}
+		.timeline-copy h3 {
+			font-size: 1.625rem;
+		}
+		.special-layout {
+			grid-template-columns: minmax(0, 1fr);
+			touch-action: pan-y pinch-zoom;
+		}
+		.special-ribbon {
+			position: relative;
+			inset: auto;
+			width: min(61%, 14rem);
+			margin: -8rem 0 0 1.25rem;
+		}
+		.special-content {
+			max-width: none;
+			padding: 1.25rem 1.25rem 3.5rem;
+		}
+		.special-content h3 {
+			font-size: 1.5rem;
+		}
+		.feature-controls {
+			gap: .72rem;
+		}
+		.lineup-rail {
+			grid-auto-columns: 100%;
+			gap: 1rem;
+		}
+		.lineup-carousel .arrow {
+			width: 1.25rem;
+		}
+		#past-artists h2 {
+			max-width: 19rem;
+			margin-inline: auto;
+			text-wrap: balance;
+		}
 	}
 </style>
+
+<style is:global>
+	.tradition-page footer .svg-froman {
+		fill: #231917;
+	}
+	.tradition-page footer #froman {
+		margin-bottom: 2rem;
+	}
+	.tradition-page footer .social {
+		display: flex;
+		justify-content: center;
+		gap: .75rem;
+	}
+	.tradition-page footer .social a {
+		display: grid;
+		place-items: center;
+		width: 2.125rem;
+		height: 2.125rem;
+		border-radius: 50%;
+		background: #231917;
+	}
+	.tradition-page footer .social a[href*='facebook.com'] {
+		order: 1;
+	}
+	.tradition-page footer .social svg,
+	.tradition-page footer .social svg path {
+		width: 1.25rem;
+		margin: 0;
+		fill: #fff;
+	}
+	.tradition-page .newsletter-2027 {
+		padding: 6.25rem 0 4.5rem;
+	}
+	.tradition-page .newsletter-2027 .section-subtitle {
+		margin: 0 0 1rem;
+	}
+	.tradition-page .newsletter-2027 form {
+		max-width: 43rem;
+	}
+	@media (max-width: 600px) {
+		body.tradition-page {
+			padding-top: 4.25rem;
+		}
+		.tradition-page header {
+			height: 4.25rem;
+			padding-top: .875rem;
+		}
+		.tradition-page header > .container {
+			padding-inline: 1.25rem;
+		}
+		.tradition-page header .logo {
+			top: 0;
+			width: 5.375rem;
+		}
+		.tradition-page header .tickets-nav-mobile {
+			top: .25rem;
+			left: 7.875rem;
+			padding: .25rem 1.25rem;
+		}
+		.tradition-page header #menu-icon {
+			top: .875rem;
+			right: 1.25rem;
+			width: 1.125rem;
+		}
+		.tradition-page header #menu-icon:not(.open) div {
+			height: 2px;
+			margin-bottom: 3px;
+		}
+		.tradition-page footer #froman {
+			width: min(17.3125rem, calc(100% - 2.5rem));
+		}
+		.tradition-page .newsletter-2027 {
+			padding: 4.75rem 0 3.75rem;
+		}
+		.tradition-page .newsletter-2027 .container {
+			padding-inline: 1.25rem;
+		}
+		.tradition-page .newsletter-2027 .section-subtitle {
+			max-width: 17rem;
+			margin: 0 auto 1.75rem;
+			font-size: 1.75rem;
+			text-transform: uppercase;
+		}
+		.tradition-page .newsletter-2027 fieldset {
+			margin-inline: 0;
+		}
+		.tradition-page .newsletter-2027 fieldset + fieldset {
+			margin-top: .85rem;
+		}
+		.tradition-page .newsletter-2027 fieldset.submit {
+			width: 10.875rem;
+			margin: 2.5rem auto 0;
+		}
+	}
+</style>
+
+<script>
+	const archive = document.querySelector<HTMLDialogElement>('#history-archive');
+	document.querySelector('[data-open-archive]')?.addEventListener('click', () => archive?.showModal());
+
+	const mobile = matchMedia('(max-width: 600px)');
+	const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+	const features = document.querySelector<HTMLElement>('[data-features]');
+	if (features) {
+		const dots = Array.from(features.querySelectorAll<HTMLButtonElement>('[data-feature-index]'));
+		const panels = Array.from(features.querySelectorAll<HTMLElement>('[data-feature-panel]'));
+		const titles = panels.map(panel => panel.querySelector('h2')?.textContent ?? '');
+		let active = 0;
+		let swipeStart: { id: number; x: number; y: number } | undefined;
+
+		function selectFeature(index: number) {
+			active = index;
+			const first = mobile.matches ? 4 : 0;
+			const panelIndex = (first + active) % panels.length;
+			dots.forEach((dot, position) => {
+				const target = (first + position) % panels.length;
+				dot.setAttribute('aria-pressed', String(position === active));
+				dot.setAttribute('aria-controls', panels[target]?.id ?? '');
+				dot.setAttribute('aria-label', titles[target] ?? '');
+			});
+			panels.forEach((panel, position) => {
+				panel.hidden = position !== panelIndex;
+				panel.inert = panel.hidden;
+			});
+		}
+
+		function moveFeature(direction: number) {
+			selectFeature((active + direction + panels.length) % panels.length);
+		}
+
+		dots.forEach((dot, index) => dot.addEventListener('click', () => selectFeature(index)));
+		features.querySelector('[data-next-feature]')?.addEventListener('click', () => moveFeature(1));
+		features.addEventListener('pointerdown', event => {
+			if (!mobile.matches || event.pointerType !== 'touch' || !event.isPrimary) return;
+			if (event.target instanceof Element && event.target.closest('a, button')) return;
+			swipeStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
+		});
+		features.addEventListener('pointerup', event => {
+			if (swipeStart?.id !== event.pointerId) return;
+			const horizontal = event.clientX - swipeStart.x;
+			const vertical = event.clientY - swipeStart.y;
+			swipeStart = undefined;
+			if (Math.abs(horizontal) >= 48 && Math.abs(horizontal) > Math.abs(vertical) * 1.2) {
+				moveFeature(horizontal < 0 ? 1 : -1);
+			}
+		});
+		features.addEventListener('pointercancel', event => {
+			if (swipeStart?.id === event.pointerId) swipeStart = undefined;
+		});
+		mobile.addEventListener('change', () => selectFeature(0));
+		selectFeature(active);
+	}
+
+	const lineups = document.querySelector('[data-lineups]');
+	const rail = lineups?.querySelector<HTMLElement>('#lineup-rail');
+	const previous = lineups?.querySelector<HTMLButtonElement>('[data-lineup-prev]');
+	const next = lineups?.querySelector<HTMLButtonElement>('[data-lineup-next]');
+	if (rail && previous && next) {
+		const cards = Array.from(rail.querySelectorAll('figure'));
+		const offset = (card?: HTMLElement) => (card?.offsetLeft ?? 0) - (cards[0]?.offsetLeft ?? 0);
+		const move = (direction: number) => {
+			const current = cards.reduce((nearest, card, index) =>
+				Math.abs(offset(card) - rail.scrollLeft) < Math.abs(offset(cards[nearest]) - rail.scrollLeft) ? index : nearest, 0);
+			const target = cards[Math.max(0, Math.min(cards.length - 1, current + direction))];
+			rail.scrollTo({ left: offset(target), behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+		};
+		const syncButtons = () => {
+			previous.disabled = rail.scrollLeft <= 1;
+			next.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 1;
+		};
+		previous.addEventListener('click', () => move(-1));
+		next.addEventListener('click', () => move(1));
+		rail.addEventListener('scroll', syncButtons, { passive: true });
+		new ResizeObserver(syncButtons).observe(rail);
+
+		const setInitialLineup = () => {
+			rail.scrollLeft = offset(cards[mobile.matches ? 1 : 0]);
+			syncButtons();
+		};
+		mobile.addEventListener('change', setInitialLineup);
+		setInitialLineup();
+	}
+</script>

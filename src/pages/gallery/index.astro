@@ -4,28 +4,35 @@ import Layout from '@/layouts/Layout.astro';
 import PageContainer from '@/components/PageContainer.astro';
 import NewsletterSignup from '@/components/NewsletterSignup.astro';
 
-import opengraphImg from './_img/opengraph-image.jpg';
 import { Image } from 'astro:assets';
 
-const imageFiles = await Astro.glob('./_gallery-images/*');
+const imageFiles = Object.entries(import.meta.glob<{ default: ImageMetadata }>('./_gallery-images/*.webp', { eager: true }))
+	.sort(([first], [second]) => first.localeCompare(second))
+	.map(([, image]) => image.default);
 ---
 
 <Layout
 	title="The Mustache Bash"
-	openGraphImage={opengraphImg}
-	openGraphTitle="Mustache Bash Photo Gallery"
+	{...(imageFiles[0] && { openGraphImage: imageFiles[0] })}
+	openGraphTitle="2026 Mustache Bash Photo Gallery"
 	openGraphDescription="Funky fresh and hot off the press - find your friends in the official Mustache Bash photo gallery"
 >
 	<section id="gallery">
 		<PageContainer>
-			<h3>2025 San Diego Mustache Bash Photo Gallery</h3>
+			<h3>2026 San Diego Mustache Bash Photo Gallery</h3>
 		</PageContainer>
 
 		<div class="gallery-wrapper">
 			{
-				imageFiles.map(img => (
+				imageFiles.map(image => (
 					<div class="gallery-item">
-						<Image src={img.default} layout="full-width" alt="Mustache Bash Photo" />
+						<Image
+							src={image}
+							layout="constrained"
+							widths={[480, 840, 1200, image.width]}
+							sizes="(min-width: 1230px) 1198px, (min-width: 600px) calc(100vw - 32px), 100vw"
+							alt="2026 San Diego Mustache Bash photo"
+						/>
 					</div>
 				))
 			}
