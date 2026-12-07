@@ -36,12 +36,12 @@ jobs:
     steps:
       - name: Check deployment secrets
         env:
-          DIGITALOCEAN_PAT: ${{ secrets.STAGE_DIGITALOCEAN_PAT }}
-          GHCR_CREDENTIALS: ${{ secrets.STAGE_GHCR_CREDENTIALS }}
+          DIGITALOCEAN_PAT: ${{ secrets.DIGITALOCEAN_PAT }}
+          GHCR_CREDENTIALS: ${{ secrets.GHCR_CREDENTIALS }}
           HTPASSWD: ${{ secrets.STAGE_HTPASSWD_B64 }}
         run: |
           if [[ -z "$DIGITALOCEAN_PAT" || -z "$GHCR_CREDENTIALS" || -z "$HTPASSWD" ]]; then
-            echo 'Configure STAGE_DIGITALOCEAN_PAT, STAGE_GHCR_CREDENTIALS and STAGE_HTPASSWD_B64 in the staging environment.' >&2
+            echo 'Staging needs access to DIGITALOCEAN_PAT, GHCR_CREDENTIALS and STAGE_HTPASSWD_B64.' >&2
             exit 1
           fi
       - uses: actions/checkout@v4
@@ -63,8 +63,8 @@ jobs:
         uses: digitalocean/app_action/deploy@v2
         with:
           app_spec_location: .do/staging.yaml
-          token: ${{ secrets.STAGE_DIGITALOCEAN_PAT }}
+          token: ${{ secrets.DIGITALOCEAN_PAT }}
         env:
           STAGE_IMAGE_DIGEST: ${{ steps.image.outputs.digest }}
-          STAGE_GHCR_CREDENTIALS: ${{ secrets.STAGE_GHCR_CREDENTIALS }}
+          GHCR_CREDENTIALS: ${{ secrets.GHCR_CREDENTIALS }}
           STAGE_HTPASSWD_B64: ${{ secrets.STAGE_HTPASSWD_B64 }}

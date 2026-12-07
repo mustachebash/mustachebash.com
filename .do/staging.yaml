@@ -9,7 +9,7 @@ services:
       registry: mustachebash
       repository: public-staging
       digest: ${STAGE_IMAGE_DIGEST}
-      registry_credentials: ${STAGE_GHCR_CREDENTIALS}
+      registry_credentials: ${GHCR_CREDENTIALS}
     instance_count: 1
     instance_size_slug: apps-s-1vcpu-0.5gb
     http_port: 80
