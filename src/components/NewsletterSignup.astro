@@ -11,11 +11,11 @@ const { id, design2027 = false } = Astro.props;
 		<form method="post" action="/" name="newsletter" class="flex-row">
 			<fieldset class="newsletter-name">
 				<label data-error-message="Please enter your first and last name">Full Name</label>
-				<input type="text" name="newsletter-name" placeholder="Your Name" maxlength="75" />
+				<input type="text" name="newsletter-name" placeholder={design2027 ? 'Enter Your Name' : 'Your Name'} maxlength="75" />
 			</fieldset>
 			<fieldset class="newsletter-email">
 				<label data-error-message="Please enter your email">Email</label>
-				<input type="email" name="newsletter-email" placeholder="Enter your email" maxlength="75" />
+				<input type="email" name="newsletter-email" placeholder={design2027 ? 'Enter Your Email' : 'Enter your email'} maxlength="75" />
 			</fieldset>
 			<fieldset class="submit">
 				<button type="submit" id="newsletter-submit" class:list={[design2027 ? 'newsletter-outline' : 'yellow rounded']}>{design2027 ? 'Get Updates' : 'Sign Up'}</button>

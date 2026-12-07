@@ -15,9 +15,10 @@ import crowdUnderTheTent from './img/gallery/crowd-under-the-tent.webp';
 
 interface Props {
 	desktopLinkLabel?: string;
+	subtitleEnding?: string;
 }
 
-const { desktopLinkLabel } = Astro.props;
+const { desktopLinkLabel, subtitleEnding = 'From Years Past' } = Astro.props;
 const columns = [
 	[
 		{ src: redFringePerformer, alt: 'A singer in red fringe performs at the mic' },
@@ -42,7 +43,7 @@ const columns = [
 <section id="gallery" aria-labelledby="gallery-heading">
 	<div class="gallery-content">
 		<h3 id="gallery-heading" class="section-title">Gallery</h3>
-		<p class="gallery-subtitle section-subtitle">A Few Choice Memories<br class="mobile-break" /> from Years Past</p>
+		<p class="gallery-subtitle section-subtitle">A Few Choice Memories<br class="mobile-break" /> {subtitleEnding}</p>
 		<div class="gallery-photos">
 			{
 				columns.map(column => (
