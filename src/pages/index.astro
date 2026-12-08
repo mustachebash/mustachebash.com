@@ -115,23 +115,25 @@ const mobileVideoId = 'sAiQslMPP7M';
 	<GalleryPreview />
 
 	<section id="intro" aria-labelledby="bash-title">
-		<Image
-			class="intro-image"
-			src={introImg}
-			layout="constrained"
-			widths={[360, 600, 700, 960, introImg.width]}
-			sizes="(min-width: 1230px) 585px, (min-width: 680px) calc(50vw - 30px), 100vw"
-			quality={74}
-			alt="Disco collage with a sign reading The Bash returns 03.27.27"
-		/>
-		<div class="intro-text">
-			<h2 id="bash-title">The Bash</h2>
-			<p class="intro-subtitle">Enter an Otherworldly<br />Phenomenon of Funk</p>
-			<p class="intro-copy">
-				Welcome, one and all, to an immersive ’70s experience like nothing else on earth. Some call it a music festival. Others call it a costume party. Many call it a family and anyone
-				who’s ever been calls it the best day of the year. Truth be told, Stache Bash is all those things and more.
-			</p>
-			<a class="ghost-button intro-link" href="/tradition">Explore the Bash</a>
+		<div class="intro-layout">
+			<Image
+				class="intro-image"
+				src={introImg}
+				layout="constrained"
+				widths={[360, 600, 700, 960, introImg.width]}
+				sizes="(min-width: 1230px) 585px, (min-width: 680px) calc(50vw - 30px), 100vw"
+				quality={74}
+				alt="Disco collage with a sign reading The Bash returns 03.27.27"
+			/>
+			<div class="intro-text">
+				<h2 id="bash-title">The Bash</h2>
+				<p class="intro-subtitle">Enter an Otherworldly<br />Phenomenon of Funk</p>
+				<p class="intro-copy">
+					Welcome, one and all, to an immersive ’70s experience like nothing else on earth. Some call it a music festival. Others call it a costume party. Many call it a family and
+					anyone who’s ever been calls it the best day of the year. Truth be told, Stache Bash is all those things and more.
+				</p>
+				<a class="ghost-button intro-link" href="/tradition">Explore the Bash</a>
+			</div>
 		</div>
 	</section>
 </Layout>
@@ -477,9 +479,11 @@ const mobileVideoId = 'sAiQslMPP7M';
 		}
 	}
 	#intro {
-		display: grid;
 		background-color: #000;
 		color: #e1e5e8;
+	}
+	.intro-layout {
+		display: grid;
 	}
 	#intro .intro-image {
 		display: block;
@@ -536,11 +540,11 @@ const mobileVideoId = 'sAiQslMPP7M';
 	}
 	@media (min-width: 680px) {
 		#photo-break .photo-wrapper,
-		#intro {
+		.intro-layout {
 			width: min(calc(100% - 3.75rem), 1170px);
 			margin-inline: auto;
 		}
-		#intro {
+		.intro-layout {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 			align-items: center;
 		}
