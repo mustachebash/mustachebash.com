@@ -53,10 +53,7 @@ const mobileVideoId = 'sAiQslMPP7M';
 							<span>Watch on YouTube</span>
 						</a>
 					</div>
-					<fieldset class="video-controls" aria-label="Video controls" disabled>
-						<button class="video-playback" type="button" aria-controls="home-video">Play video</button>
-						<button class="video-sound" type="button" aria-controls="home-video">Unmute video</button>
-					</fieldset>
+					<button class="video-sound" type="button" aria-controls="home-video" disabled>Unmute video</button>
 				</div>
 				<a class="watch-more" href={recapUrl} target="_blank" rel="noopener noreferrer">Watch More</a>
 			</div>
@@ -143,7 +140,6 @@ const mobileVideoId = 'sAiQslMPP7M';
 		mute(): void;
 		unMute(): void;
 		playVideo(): void;
-		pauseVideo(): void;
 		getOptions(module: string): string[];
 		getOption(module: 'captions', option: 'track'): { languageCode?: string } | undefined;
 		setOption(module: 'captions', option: 'track', value: Record<string, never>): void;
@@ -170,8 +166,6 @@ const mobileVideoId = 'sAiQslMPP7M';
 	const video = document.querySelector<HTMLElement>('#tagline-video .video')!;
 	const screen = video.querySelector<HTMLElement>('.video-screen')!;
 	const poster = video.querySelector<HTMLAnchorElement>('.video-poster')!;
-	const controls = video.querySelector<HTMLFieldSetElement>('.video-controls')!;
-	const playback = video.querySelector<HTMLButtonElement>('.video-playback')!;
 	const unmute = video.querySelector<HTMLButtonElement>('.video-sound')!;
 	const mobile = matchMedia('(width < 680px)');
 
@@ -180,7 +174,6 @@ const mobileVideoId = 'sAiQslMPP7M';
 		let videoId = '';
 		let player: YouTubePlayer | undefined;
 		let readyPlayer: YouTubePlayer | undefined;
-		let playing = false;
 		let autoplayPending = false;
 		let visible = false;
 		let loadingApi = false;
@@ -194,9 +187,7 @@ const mobileVideoId = 'sAiQslMPP7M';
 		function resetPlayer() {
 			player?.destroy();
 			player = readyPlayer = undefined;
-			playing = false;
-			controls.disabled = true;
-			playback.textContent = 'Play video';
+			unmute.disabled = true;
 			poster.hidden = false;
 		}
 
@@ -238,6 +229,10 @@ const mobileVideoId = 'sAiQslMPP7M';
 				playsinline: '1',
 				rel: '0'
 			}).toString();
+			if (mobile.matches) {
+				url.searchParams.set('loop', '1');
+				url.searchParams.set('playlist', videoId);
+			}
 
 			const iframe = document.createElement('iframe');
 			iframe.src = url.href;
@@ -254,14 +249,11 @@ const mobileVideoId = 'sAiQslMPP7M';
 						clearCaptions(target);
 						readyPlayer = target;
 						autoplayPending = true;
-						controls.disabled = false;
+						unmute.disabled = false;
 						autoplay();
 					},
 					onStateChange({ data, target }) {
-						if (!iframe.isConnected) return;
-						playing = data === youtube.YT?.PlayerState.PLAYING;
-						playback.textContent = playing ? 'Pause video' : 'Play video';
-						if (playing) clearCaptions(target);
+						if (iframe.isConnected && data === youtube.YT?.PlayerState.PLAYING) clearCaptions(target);
 					},
 					onApiChange({ target }) {
 						if (iframe.isConnected) clearCaptions(target);
@@ -273,10 +265,6 @@ const mobileVideoId = 'sAiQslMPP7M';
 			});
 		}
 
-		playback.addEventListener('click', () => {
-			if (playing) readyPlayer?.pauseVideo();
-			else readyPlayer?.playVideo();
-		});
 		unmute.addEventListener('click', () => {
 			readyPlayer?.unMute();
 			readyPlayer?.playVideo();
@@ -385,17 +373,9 @@ const mobileVideoId = 'sAiQslMPP7M';
 		height: 100%;
 		object-fit: cover;
 	}
-	.video-controls {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: flex-end;
-		gap: 0.5rem;
-		min-width: 0;
-		margin: 0;
-		padding: 0.5rem 0 0;
-		border: 0;
-	}
-	.video-controls button {
+	.video-sound {
+		display: block;
+		margin: 0.5rem 0 0 auto;
 		padding: 0.5rem 0.875rem;
 		border: 1px solid currentColor;
 		border-radius: 999px;
@@ -405,15 +385,15 @@ const mobileVideoId = 'sAiQslMPP7M';
 		font-size: 0.875rem;
 		font-weight: 700;
 	}
-	.video-controls button:hover {
+	.video-sound:hover {
 		background-color: #000;
 		color: #fff;
 	}
-	.video-controls:disabled {
+	.video-sound:disabled {
 		visibility: hidden;
 	}
 	@media (hover: hover) {
-		.video:not(:hover) .video-controls:not(:has(button:focus-visible)) {
+		.video:not(:hover) .video-sound:not(:focus-visible) {
 			opacity: 0;
 			pointer-events: none;
 		}
