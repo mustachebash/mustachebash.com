@@ -1,4 +1,5 @@
 ---
+import HeroBanner from '@/components/HeroBanner.astro';
 import Layout from '@/layouts/Layout.astro';
 
 import { Image } from 'astro:assets';
@@ -10,6 +11,7 @@ import { features, history } from './_copy';
 import opengraphImg from './_img/opengraph-image.jpg';
 
 import heroImg from './_img/hero.webp';
+import heroAvif from './_img/hero.avif';
 import heroImgMobile from './_img/hero-mobile.webp';
 import dancer from './_img/sparkle-dancer.webp';
 import dancerMobile from './_img/sparkle-dancer-mobile.webp';
@@ -46,10 +48,7 @@ const placeholder = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, se
 	openGraphDescription="From humble beginnings as an SDSU house party to a celebration of free spirit loved across the land, Stache Bash has been funkin' up the system since 2008."
 >
 	<section id="hero">
-		<picture>
-			<source media="(max-width: 600px)" srcset={heroImgMobile.src} width={heroImgMobile.width} height={heroImgMobile.height} />
-			<img src={heroImg.src} width={heroImg.width} height={heroImg.height} alt="The Bash. 19 years of funkin’ and it’s only just begun." fetchpriority="high" />
-		</picture>
+		<HeroBanner desktop={heroImg} desktopAvif={heroAvif} mobile={heroImgMobile} alt="The Bash. 19 years of funkin’ and it’s only just begun." />
 	</section>
 
 	<section id="tagline">
@@ -63,74 +62,52 @@ const placeholder = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, se
 	</section>
 
 	<section id="polaroids" aria-labelledby="polaroids-title">
-		<PageContainer>
-			<div class="polaroids-layout">
+		<div class="polaroids-layout">
+			<div class="polaroids-visual">
 				<Image
 					src={polaroidsImg}
 					layout="constrained"
 					widths={[360, 540, 700, 900, polaroidsImg.width]}
-					sizes="(min-width: 1230px) 585px, (width > 600px) calc(50vw - 30px), calc(100vw - 60px)"
+					sizes="(width > 600px) max(400px, 50vw), 100vw"
 					format="webp"
-					quality={76}
+					quality={74}
 					alt="A collage of Polaroids from past Mustache Bashes"
 				/>
-				<div class="polaroids-copy">
-					<h4 id="polaroids-title">What Is the Bash?</h4>
-					<p>
-						It started in 2008 as a backyard house-party near SDSU. No venue, no stages, no artists or sponsors; just a group of best buds with a funky vision and
-						a pool. Mustaches were mandatory back then. Dudes and dames alike came clad in show-stopping '70s outfits. And by the time the cops arrived to shut us
-						down, a legendary holiday was born.
-					</p>
-					<p>
-						19 years later, it’s evolved into what it is today—California’s definitive funk-fest, a special day each year when friends get together to turn up and
-						get down like there's no tomorrow. Together, we unleash our funky auras and time-travel back to the era when love was free and soul reigned supreme.
-						Bell-bottomed booties shake beneath glimmering disco balls. Mustaches glow in the golden sun. Disco-dosed dance moves break free and we boogie. We
-						bust out. We Bash.
-					</p>
-				</div>
 			</div>
-		</PageContainer>
+			<div class="polaroids-copy">
+				<h4 id="polaroids-title">What Is the Bash?</h4>
+				<p>
+					It started in 2008 as a backyard house-party near SDSU. No venue, no stages, no artists or sponsors; just a group of best buds with a funky vision and
+					a pool. Mustaches were mandatory back then. Dudes and dames alike came clad in show-stopping '70s outfits. And by the time the cops arrived to shut us
+					down, a legendary holiday was born.
+				</p>
+				<p>
+					19 years later, it’s evolved into what it is today—California’s definitive funk-fest, a special day each year when friends get together to turn up and
+					get down like there's no tomorrow. Together, we unleash our funky auras and time-travel back to the era when love was free and soul reigned supreme.
+					Bell-bottomed booties shake beneath glimmering disco balls. Mustaches glow in the golden sun. Disco-dosed dance moves break free and we boogie. We
+					bust out. We Bash.
+				</p>
+			</div>
+		</div>
 	</section>
 
 	<section id="roots" aria-labelledby="history-title">
 		<PageContainer>
 			<div class="history-heading">
-				<h2 id="history-title" class="display-title"><span class="history-desktop">Fabled Roots</span><span class="history-mobile">History</span></h2>
+				<h2 id="history-title" class="display-title">History</h2>
 				<p>From humble beginnings as an SDSU house party to a celebration of free spirit loved across the land, Stache Bash has been funkin’ up the system since 2008.</p>
 			</div>
 			<div class="timeline rail" tabindex="0" aria-label="History timeline, scroll horizontally">
-				{timeline.map(({ year, title, paragraphs, image }, index) => (
+				{timeline.map(({ year, title, paragraphs, image }) => (
 					<article class="timeline-event">
 						<div class="timeline-copy">
 							<h3><span>{year}</span>{title}</h3>
 							{(paragraphs.length ? paragraphs : [placeholder]).map(paragraph => <p>{paragraph}</p>)}
 						</div>
-						{index === 0 ? (
-							<button class="archive-link" type="button" data-open-archive aria-haspopup="dialog" aria-controls="history-archive">
-								<Image src={image} alt="View the history photo archive, starting at the 2008 Countryside Bash" widths={[320, 480, 630]} sizes="(max-width: 600px) calc(100vw - 40px), 350px" />
-							</button>
-						) : (
-							<Image src={image} alt={`${year} Mustache Bash at ${title}`} widths={[320, 480, 630]} sizes="(max-width: 600px) calc(100vw - 40px), 350px" />
-						)}
+						<Image src={image} alt={`${year} Mustache Bash at ${title}`} widths={[320, 480, 630]} sizes="(max-width: 600px) calc(100vw - 40px), 350px" />
 					</article>
 				))}
 			</div>
-			<dialog id="history-archive" aria-labelledby="history-archive-title">
-				<div class="archive-heading">
-					<h3 id="history-archive-title">History Photo Archive</h3>
-					<form method="dialog"><button type="submit" aria-label="Close history photo archive">Close</button></form>
-				</div>
-				<div class="archive-photos">
-					{timeline.map(({ year, title, image }) => (
-						<figure>
-							<a href={image.src}>
-								<Image src={image} alt={`${year} Mustache Bash at ${title}`} widths={[240, 480]} sizes="(max-width: 600px) 70vw, 240px" />
-							</a>
-							<figcaption>{year} · {title}</figcaption>
-						</figure>
-					))}
-				</div>
-			</dialog>
 		</PageContainer>
 	</section>
 
@@ -289,12 +266,6 @@ const placeholder = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, se
 	#roots {
 		background: #e1e5e8;
 	}
-	#hero picture {
-		display: block;
-		max-width: 1400px;
-		margin-inline: auto;
-	}
-	#hero img,
 	#polaroids img,
 	.special-visual picture img {
 		display: block;
@@ -313,6 +284,12 @@ const placeholder = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, se
 		line-height: 1.05;
 		letter-spacing: .04em;
 		text-wrap: balance;
+	}
+	@media (min-width: 1175px) {
+		#tagline h3 {
+			max-width: none;
+			white-space: nowrap;
+		}
 	}
 	#tagline p {
 		max-width: 47rem;
@@ -367,9 +344,7 @@ const placeholder = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, se
 		line-height: 1.5;
 		letter-spacing: .03em;
 	}
-	.history-mobile {
-		display: none;
-	}
+
 	.rail {
 		overflow-x: auto;
 		overscroll-behavior-inline: contain;
@@ -427,63 +402,18 @@ const placeholder = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, se
 		font-size: 1rem;
 		line-height: 1.5;
 	}
-	.timeline-event img,
-	.archive-link img {
+	.timeline-event img {
 		display: block;
 		width: 100%;
 		height: auto;
 	}
 	@media (width > 600px) {
-		.timeline-event > :is(img, .archive-link) {
+		.timeline-event > img {
 			max-width: 23rem;
 		}
 	}
-	.archive-link {
-		display: block;
-		width: 100%;
-		padding: 0;
-		background: none;
-	}
-	.archive-link:hover {
-		background: none;
-	}
-	#history-archive {
-		width: min(56rem, calc(100% - 3rem));
-		max-height: calc(100% - 4rem);
-		padding: 1.5rem;
-		border: 0;
-		background: #e1e5e8;
-	}
-	#history-archive::backdrop {
-		background: rgb(0 0 0 / .75);
-	}
-	.archive-heading {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 1rem;
-		margin-bottom: 1.25rem;
-	}
-	.archive-heading h3 {
-		margin: 0;
-		font-size: 2rem;
-	}
-	.archive-heading button {
-		width: auto;
-		padding-inline: 1rem;
-	}
-	.archive-photos {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
-		gap: 1rem;
-	}
-	.archive-photos figure,
 	.lineup-rail figure {
 		margin: 0;
-	}
-	.archive-photos img {
-		width: 100%;
-		height: auto;
 	}
 
 	#bash-special,
@@ -493,10 +423,8 @@ const placeholder = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, se
 	}
 	.special-layout {
 		display: grid;
-		grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 		align-items: center;
-		max-width: 1400px;
-		margin-inline: auto;
 	}
 	.special-visual {
 		position: relative;
@@ -556,6 +484,10 @@ const placeholder = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, se
 		margin-top: 1rem;
 		color: #fff;
 		border-color: #fff;
+	}
+	.special-content .ghost-button:hover {
+		background: #fff;
+		color: #000;
 	}
 	.arrow {
 		display: grid;
@@ -638,15 +570,28 @@ const placeholder = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, se
 		list-style: none;
 		margin: 1.625rem auto 0;
 		padding: 0;
-		font: 700 1.375rem/1.1 'Times New Roman', Georgia, serif;
+		font: 700 1.375rem/1.1 'brandon-grotesque', Helvetica, Arial, sans-serif;
 		text-transform: uppercase;
 	}
 	@media (width > 600px) {
 		.polaroids-layout {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
+		.polaroids-visual {
+			height: max(25rem, 50vw);
+		}
+		#polaroids img {
+			height: 100%;
+			object-fit: cover;
+			object-position: right center;
+		}
 		.polaroids-copy {
 			padding: 1.5rem;
+		}
+		.special-visual picture img {
+			height: max(25rem, 43vw);
+			object-fit: cover;
+			object-position: right center;
 		}
 		.feature-panels {
 			display: grid;
@@ -690,21 +635,14 @@ const placeholder = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, se
 		.history-heading {
 			margin-inline: -.625rem;
 		}
-		.polaroids-layout,
 		.lineup-carousel {
 			margin-inline: -.625rem;
 		}
-		#polaroids img {
-			width: calc(100% + 2.5rem);
-			max-width: none;
-			margin-inline: -1.25rem;
+		.polaroids-copy {
+			padding-inline: 1.25rem;
 		}
-		.history-desktop {
-			display: none;
-		}
-		.history-mobile {
-			display: inline;
-		}
+
+
 		#history-title,
 		.special-content .display-title {
 			font-size: clamp(4.75rem, 27.78vw, 6.25rem);
@@ -763,34 +701,6 @@ const placeholder = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, se
 </style>
 
 <style is:global>
-	.tradition-page footer .svg-froman {
-		fill: #231917;
-	}
-	.tradition-page footer #froman {
-		margin-bottom: 2rem;
-	}
-	.tradition-page footer .social {
-		display: flex;
-		justify-content: center;
-		gap: .75rem;
-	}
-	.tradition-page footer .social a {
-		display: grid;
-		place-items: center;
-		width: 2.125rem;
-		height: 2.125rem;
-		border-radius: 50%;
-		background: #231917;
-	}
-	.tradition-page footer .social a[href*='facebook.com'] {
-		order: 1;
-	}
-	.tradition-page footer .social svg,
-	.tradition-page footer .social svg path {
-		width: 1.25rem;
-		margin: 0;
-		fill: #fff;
-	}
 	.tradition-page .newsletter-2027 {
 		padding: 6.25rem 0 4.5rem;
 	}
@@ -801,37 +711,6 @@ const placeholder = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, se
 		max-width: 43rem;
 	}
 	@media (max-width: 600px) {
-		body.tradition-page {
-			padding-top: 4.25rem;
-		}
-		.tradition-page header {
-			height: 4.25rem;
-			padding-top: .875rem;
-		}
-		.tradition-page header > .container {
-			padding-inline: 1.25rem;
-		}
-		.tradition-page header .logo {
-			top: 0;
-			width: 5.375rem;
-		}
-		.tradition-page header .tickets-nav-mobile {
-			top: .25rem;
-			left: 7.875rem;
-			padding: .25rem 1.25rem;
-		}
-		.tradition-page header #menu-icon {
-			top: .875rem;
-			right: 1.25rem;
-			width: 1.125rem;
-		}
-		.tradition-page header #menu-icon:not(.open) div {
-			height: 2px;
-			margin-bottom: 3px;
-		}
-		.tradition-page footer #froman {
-			width: min(17.3125rem, calc(100% - 2.5rem));
-		}
 		.tradition-page .newsletter-2027 {
 			padding: 4.75rem 0 3.75rem;
 		}
@@ -858,9 +737,6 @@ const placeholder = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, se
 </style>
 
 <script>
-	const archive = document.querySelector<HTMLDialogElement>('#history-archive');
-	document.querySelector('[data-open-archive]')?.addEventListener('click', () => archive?.showModal());
-
 	const mobile = matchMedia('(max-width: 600px)');
 	const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 	const features = document.querySelector<HTMLElement>('[data-features]');

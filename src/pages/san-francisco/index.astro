@@ -1,4 +1,5 @@
 ---
+import HeroBanner from '@/components/HeroBanner.astro';
 import Layout from '@/layouts/Layout.astro';
 
 import PageContainer from '@/components/PageContainer.astro';
@@ -10,8 +11,8 @@ import bandsData from './_bands';
 import opengraphImg from './_img/opengraph-image.jpg';
 import jsonLD from './_jsonLD.json';
 
-import heroImg from './_img/hero.jpg';
-import heroImgMobile from './_img/hero-mobile.jpg';
+import heroImg from './_img/hero.webp';
+import heroImgMobile from './_img/hero-mobile.webp';
 import videoCoverImg from './_img/video-cover.jpg';
 import introImg from './_img/intro.jpg';
 import lineupImg from './_img/lineup.jpg';
@@ -34,15 +35,7 @@ import ResponsiveImage from '@/components/ResponsiveImage.astro';
 	jsonLD={jsonLD}
 >
 	<section id="hero">
-		<PageContainer>
-			<div class="graphics">
-				<picture>
-					<source media="(min-width: 680px)" srcset={heroImg.src} />
-					<source srcset={heroImgMobile.src} />
-					<img src={heroImg.src} alt="Mustache Bash SF 2025" />
-				</picture>
-			</div>
-		</PageContainer>
+		<HeroBanner desktop={heroImg} mobile={heroImgMobile} alt="Mustache Bash San Francisco 2025" />
 	</section>
 
 	<section id="tagline-video">
@@ -238,23 +231,12 @@ import ResponsiveImage from '@/components/ResponsiveImage.astro';
 		background: #dfe3e6;
 		box-sizing: border-box;
 	}
-	#hero .container-1230 {
-		position: relative;
-	}
 	@media (max-width: 600px) {
 		#hero {
 			background: #dfe3e6;
 			height: auto;
 			padding-bottom: 3em;
 		}
-	}
-	#hero .graphics {
-		margin-left: -1.875em;
-		margin-right: -1.875em;
-	}
-	#hero .graphics img,
-	#hero .graphics picture {
-		max-width: 100%;
 	}
 	#tagline-video {
 		background-color: #dfe3e6;
@@ -374,9 +356,8 @@ import ResponsiveImage from '@/components/ResponsiveImage.astro';
 		border-radius: 400px;
 	}
 	#intro .intro-text .ghost-button:hover {
-		background: transparent;
-		color: #ffffff;
-		box-shadow: inset 0 0 12px -1px #dfe3e6;
+		background: #fff;
+		color: #000;
 	}
 	@media (max-width: 769px) {
 		#intro .intro-text .ghost-button {
@@ -570,9 +551,8 @@ import ResponsiveImage from '@/components/ResponsiveImage.astro';
 	}
 
 	#venue .ghost-button:hover {
-		background: transparent;
-		color: #231917;
-		box-shadow: inset 0 0 12px -1px #dfe3e6;
+		background: #000;
+		color: #fff;
 	}
 
 	.hotel {
@@ -650,9 +630,8 @@ import ResponsiveImage from '@/components/ResponsiveImage.astro';
 	}
 
 	#room .room-text .ghost-button:hover {
-		background: transparent;
-		color: #231917;
-		box-shadow: inset 0 0 12px -1px #dfe3e6;
+		background: #000;
+		color: #fff;
 	}
 
 	#room .room-image {

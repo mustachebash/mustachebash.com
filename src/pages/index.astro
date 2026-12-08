@@ -1,4 +1,5 @@
 ---
+import HeroBanner from '@/components/HeroBanner.astro';
 import Layout from '../layouts/Layout.astro';
 
 import { Image } from 'astro:assets';
@@ -11,6 +12,7 @@ import PresaleTicker from '../components/PresaleTicker.astro';
 import opengraphImg from './_img/opengraph-image.jpg';
 
 import heroImg from './_img/hero.webp';
+import heroAvif from './_img/hero.avif';
 import heroImgMobile from './_img/hero-mobile.webp';
 import videoCoverImg from './_img/home-video-still.jpg';
 import videoCoverMobileImg from './_img/home-video-still-mobile.jpg';
@@ -20,6 +22,8 @@ import nextBashPosterImg from './_img/next-bash-poster.webp';
 import photoBreakImg from './_img/photo-break.webp';
 
 const recapUrl = 'https://youtu.be/dAb-nCPd2rQ';
+const desktopVideoId = 'y6_wSRdGZ2I';
+const mobileVideoId = 'sAiQslMPP7M';
 ---
 
 <Layout
@@ -29,15 +33,7 @@ const recapUrl = 'https://youtu.be/dAb-nCPd2rQ';
 	openGraphDescription="A party, a reunion, an excuse to take pride in the dirty fuzz you fertilize above your upper lip. Whatever you call it, let it be known: The Mustache Bash is calling."
 >
 	<section id="hero">
-		<PageContainer>
-			<div class="graphics">
-				<picture>
-					<source media="(min-width: 680px)" srcset={heroImg.src} />
-					<source srcset={heroImgMobile.src} width={heroImgMobile.width} height={heroImgMobile.height} />
-					<img src={heroImg.src} width={heroImg.width} height={heroImg.height} alt="The Mustache Bash" />
-				</picture>
-			</div>
-		</PageContainer>
+		<HeroBanner desktop={heroImg} desktopAvif={heroAvif} mobile={heroImgMobile} alt="The Mustache Bash. Mission Beach, San Diego." />
 	</section>
 
 	<section id="tagline-video">
@@ -47,12 +43,18 @@ const recapUrl = 'https://youtu.be/dAb-nCPd2rQ';
 					<h2>Where the soul of<br />&lsquo;75 comes alive</h2>
 					<p>A boutique celebration of free love, funkified fashion and the thick staches of yesteryear.</p>
 				</div>
-				<a class="video" href={recapUrl} target="_blank" rel="noopener noreferrer">
-					<picture>
-						<source media="(max-width: 679px)" srcset={videoCoverMobileImg.src} width={videoCoverMobileImg.width} height={videoCoverMobileImg.height} />
-						<img src={videoCoverImg.src} width={videoCoverImg.width} height={videoCoverImg.height} alt="Watch the Mustache Bash video" />
-					</picture>
-				</a>
+				<div class="video" data-desktop-video={desktopVideoId} data-mobile-video={mobileVideoId}>
+					<div class="video-screen" id="home-video">
+						<a class="video-poster" href={`https://youtu.be/${desktopVideoId}`} target="_blank" rel="noopener noreferrer">
+							<picture>
+								<source media="(width < 680px)" srcset={videoCoverMobileImg.src} width={videoCoverMobileImg.width} height={videoCoverMobileImg.height} />
+								<img src={videoCoverImg.src} width={videoCoverImg.width} height={videoCoverImg.height} alt="" />
+							</picture>
+							<span>Watch on YouTube</span>
+						</a>
+					</div>
+					<button class="video-sound" type="button" aria-controls="home-video" disabled>Unmute video</button>
+				</div>
 				<a class="watch-more" href={recapUrl} target="_blank" rel="noopener noreferrer">Watch More</a>
 			</div>
 		</PageContainer>
@@ -96,56 +98,200 @@ const recapUrl = 'https://youtu.be/dAb-nCPd2rQ';
 
 	<section id="photo-break">
 		<div class="photo-wrapper">
-			<Image layout="full-width" src={photoBreakImg} format="webp" quality={64} alt="Gallery" />
+			<Image
+				layout="full-width"
+				src={photoBreakImg}
+				format="webp"
+				sizes="(min-width: 1230px) 1170px, (min-width: 680px) calc(100vw - 60px), 100vw"
+				quality={64}
+				alt="Gallery"
+			/>
 		</div>
 	</section>
 
-	<GalleryPreview subtitleEnding="From Past Years" />
+	<GalleryPreview />
 
 	<section id="intro" aria-labelledby="bash-title">
-		<Image
-			class="intro-image"
-			src={introImg}
-			layout="constrained"
-			widths={[360, 600, 700, 960, introImg.width]}
-			sizes="(min-width: 680px) 50vw, 100vw"
-			quality={74}
-			alt="Disco collage with a sign reading The Bash returns 03.27.27"
-		/>
-		<div class="intro-text">
-			<h2 id="bash-title">The Bash</h2>
-			<p class="intro-subtitle">Enter an Otherworldly<br />Phenomenon of Funk</p>
-			<p class="intro-copy">
-				Welcome, one and all, to an immersive ’70s experience like nothing else on earth. Some call it a music festival. Others call it a costume party. Many call it a family and anyone
-				who’s ever been calls it the best day of the year. Truth be told, Stache Bash is all those things and more.
-			</p>
-			<a class="ghost-button intro-link" href="/tradition">Explore the Bash</a>
+		<div class="intro-layout">
+			<Image
+				class="intro-image"
+				src={introImg}
+				layout="constrained"
+				widths={[360, 600, 700, 960, introImg.width]}
+				sizes="(min-width: 1230px) 585px, (min-width: 680px) calc(50vw - 30px), 100vw"
+				quality={74}
+				alt="Disco collage with a sign reading The Bash returns 03.27.27"
+			/>
+			<div class="intro-text">
+				<h2 id="bash-title">The Bash</h2>
+				<p class="intro-subtitle">Enter an Otherworldly<br />Phenomenon of Funk</p>
+				<p class="intro-copy">
+					Welcome, one and all, to an immersive ’70s experience like nothing else on earth. Some call it a music festival. Others call it a costume party. Many call it a family and
+					anyone who’s ever been calls it the best day of the year. Truth be told, Stache Bash is all those things and more.
+				</p>
+				<a class="ghost-button intro-link" href="/tradition">Explore the Bash</a>
+			</div>
 		</div>
 	</section>
 </Layout>
+
+<script>
+	interface YouTubePlayer {
+		mute(): void;
+		unMute(): void;
+		playVideo(): void;
+		getOptions(module: string): string[];
+		getOption(module: 'captions', option: 'track'): { languageCode?: string } | undefined;
+		setOption(module: 'captions', option: 'track', value: Record<string, never>): void;
+		destroy(): void;
+	}
+
+	interface YouTubePlayerOptions {
+		events: {
+			onReady(event: { target: YouTubePlayer }): void;
+			onStateChange(event: { target: YouTubePlayer; data: number }): void;
+			onApiChange(event: { target: YouTubePlayer }): void;
+			onError(): void;
+		};
+	}
+
+	const youtube = window as Window & {
+		YT?: {
+			Player: new (iframe: HTMLIFrameElement, options: YouTubePlayerOptions) => YouTubePlayer;
+			PlayerState: { PLAYING: number };
+		};
+		onYouTubeIframeAPIReady?: () => void;
+	};
+
+	const video = document.querySelector<HTMLElement>('#tagline-video .video')!;
+	const screen = video.querySelector<HTMLElement>('.video-screen')!;
+	const poster = video.querySelector<HTMLAnchorElement>('.video-poster')!;
+	const unmute = video.querySelector<HTMLButtonElement>('.video-sound')!;
+	const mobile = matchMedia('(width < 680px)');
+
+	if (video.dataset.desktopVideo && video.dataset.mobileVideo) {
+		const { desktopVideo, mobileVideo } = video.dataset;
+		let videoId = '';
+		let player: YouTubePlayer | undefined;
+		let readyPlayer: YouTubePlayer | undefined;
+		let autoplayPending = false;
+		let visible = false;
+		let loadingApi = false;
+
+		function clearCaptions(target: YouTubePlayer) {
+			if (target.getOptions('captions')?.includes('track') && target.getOption('captions', 'track')?.languageCode) {
+				target.setOption('captions', 'track', {});
+			}
+		}
+
+		function resetPlayer() {
+			player?.destroy();
+			player = readyPlayer = undefined;
+			unmute.disabled = true;
+			poster.hidden = false;
+		}
+
+		function autoplay() {
+			if (visible && readyPlayer && autoplayPending) {
+				autoplayPending = false;
+				readyPlayer.playVideo();
+			}
+		}
+
+		function syncVideo() {
+			const selectedId = mobile.matches ? mobileVideo : desktopVideo;
+			poster.href = `https://youtu.be/${selectedId}`;
+			if (selectedId !== videoId) {
+				resetPlayer();
+				videoId = '';
+			}
+			if (!visible || selectedId === videoId) return;
+
+			if (!youtube.YT?.Player) {
+				if (loadingApi) return;
+				loadingApi = true;
+				youtube.onYouTubeIframeAPIReady = syncVideo;
+				const script = document.createElement('script');
+				script.src = 'https://www.youtube.com/iframe_api';
+				script.async = true;
+				document.head.append(script);
+				return;
+			}
+
+			videoId = selectedId;
+			const url = new URL(`https://www.youtube.com/embed/${videoId}`);
+			url.search = new URLSearchParams({
+				controls: '0',
+				cc_load_policy: '3',
+				enablejsapi: '1',
+				iv_load_policy: '3',
+				origin: location.origin,
+				playsinline: '1',
+				rel: '0'
+			}).toString();
+			if (mobile.matches) {
+				url.searchParams.set('loop', '1');
+				url.searchParams.set('playlist', videoId);
+			}
+
+			const iframe = document.createElement('iframe');
+			iframe.src = url.href;
+			iframe.title = 'The Mustache Bash video';
+			iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+			iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+			screen.append(iframe);
+			poster.hidden = true;
+			player = new youtube.YT.Player(iframe, {
+				events: {
+					onReady({ target }) {
+						if (!iframe.isConnected) return;
+						target.mute();
+						clearCaptions(target);
+						readyPlayer = target;
+						autoplayPending = true;
+						unmute.disabled = false;
+						autoplay();
+					},
+					onStateChange({ data, target }) {
+						if (iframe.isConnected && data === youtube.YT?.PlayerState.PLAYING) clearCaptions(target);
+					},
+					onApiChange({ target }) {
+						if (iframe.isConnected) clearCaptions(target);
+					},
+					onError() {
+						if (iframe.isConnected) resetPlayer();
+					}
+				}
+			});
+		}
+
+		unmute.addEventListener('click', () => {
+			readyPlayer?.unMute();
+			readyPlayer?.playVideo();
+		});
+		mobile.addEventListener('change', syncVideo);
+		syncVideo();
+		new IntersectionObserver(
+			([entry]) => {
+				visible = (entry?.intersectionRatio ?? 0) >= 0.51;
+				syncVideo();
+				autoplay();
+			},
+			{ threshold: 0.51 }
+		).observe(screen);
+	}
+</script>
 
 <style>
 	#hero {
 		background: #e1e6e9;
 		box-sizing: border-box;
 	}
-	#hero .container-1230 {
-		position: relative;
-	}
 	@media (max-width: 600px) {
 		#hero {
 			height: auto;
 			padding-bottom: 3em;
 		}
-	}
-	#hero .graphics {
-		margin-left: -1.875em;
-		margin-right: -1.875em;
-	}
-	#hero .graphics img {
-		display: block;
-		width: 100%;
-		height: auto;
 	}
 	#tagline-video {
 		background-color: #e1e6e9;
@@ -188,11 +334,69 @@ const recapUrl = 'https://youtu.be/dAb-nCPd2rQ';
 	.video {
 		grid-area: video;
 	}
+	.video-screen {
+		position: relative;
+		aspect-ratio: 16 / 9;
+		min-height: 200px;
+		border-radius: 1.125rem;
+		overflow: hidden;
+		background-color: #000;
+	}
+	.video-poster,
+	.video-screen :global(iframe) {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+	}
+	.video-screen :global(iframe) {
+		border: 0;
+	}
+	.video-poster span {
+		position: absolute;
+		bottom: 1rem;
+		left: 1rem;
+		padding: 0.5rem 0.875rem;
+		border-radius: 999px;
+		background: #000;
+		color: #fff;
+		font-size: 0.875rem;
+		font-weight: 700;
+	}
+	.video-poster:focus-visible span {
+		outline: 2px solid #fff;
+		outline-offset: 2px;
+	}
 	.video img {
 		display: block;
 		width: 100%;
-		height: auto;
-		border-radius: 1.125rem;
+		height: 100%;
+		object-fit: cover;
+	}
+	.video-sound {
+		display: block;
+		margin: 0.5rem 0 0 auto;
+		padding: 0.5rem 0.875rem;
+		border: 1px solid currentColor;
+		border-radius: 999px;
+		background: transparent;
+		color: #000;
+		cursor: pointer;
+		font-size: 0.875rem;
+		font-weight: 700;
+	}
+	.video-sound:hover {
+		background-color: #000;
+		color: #fff;
+	}
+	.video-sound:disabled {
+		visibility: hidden;
+	}
+	@media (hover: hover) {
+		.video:not(:hover) .video-sound:not(:focus-visible) {
+			opacity: 0;
+			pointer-events: none;
+		}
 	}
 	.watch-more {
 		grid-area: watch-more;
@@ -215,13 +419,20 @@ const recapUrl = 'https://youtu.be/dAb-nCPd2rQ';
 		border-color: #000;
 		color: #fff;
 	}
-	@media (max-width: 679px) {
+	@media (width < 680px) {
 		#tagline-video {
 			padding: 0 0 3.75rem;
 		}
 		.video-layout {
 			grid-template: "tagline" "video" "watch-more" / minmax(0, 1fr);
 			max-width: 30rem;
+			margin-inline: auto;
+		}
+		.video-screen {
+			aspect-ratio: 9 / 16;
+		}
+		.video {
+			width: min(100%, 56.25svh);
 			margin-inline: auto;
 		}
 		.tagline {
@@ -248,9 +459,11 @@ const recapUrl = 'https://youtu.be/dAb-nCPd2rQ';
 		}
 	}
 	#intro {
-		display: grid;
 		background-color: #000;
 		color: #e1e5e8;
+	}
+	.intro-layout {
+		display: grid;
 	}
 	#intro .intro-image {
 		display: block;
@@ -301,12 +514,17 @@ const recapUrl = 'https://youtu.be/dAb-nCPd2rQ';
 		letter-spacing: 0.05em;
 	}
 	#intro .intro-link:hover {
-		background-color: #e1e5e8;
-		border-color: #e1e5e8;
+		background-color: #fff;
+		border-color: #fff;
 		color: #000;
 	}
 	@media (min-width: 680px) {
-		#intro {
+		#photo-break .photo-wrapper,
+		.intro-layout {
+			width: min(calc(100% - 3.75rem), 1170px);
+			margin-inline: auto;
+		}
+		.intro-layout {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 			align-items: center;
 		}
