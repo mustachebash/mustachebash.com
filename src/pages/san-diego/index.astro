@@ -39,46 +39,42 @@ import ResponsiveImage from '@/components/ResponsiveImage.astro';
 	</section>
 
 	<section id="tagline-video">
-		<PageContainer>
-			<div class="flex-row">
-				<div class="tagline">
-					<h3>Welcome to the<br />Mustache Bash</h3>
-					<h4>The Funkiest Disco Day On Earth</h4>
-					<a class="watch-more desktop-watch" href="https://youtu.be/dAb-nCPd2rQ" target="_blank" rel="noopener noreferrer">Watch More</a>
-				</div>
-				<div class="video img-wrap">
-					<a href="https://youtu.be/dAb-nCPd2rQ" target="_blank">
-						<picture>
-							<source media="(max-width: 600px)" srcset={videoCoverMobileImg.src} />
-							<img src={videoCoverImg.src} alt="The Mustache Bash Experience" />
-						</picture>
-					</a>
-					<a class="watch-more mobile-watch" href="https://youtu.be/dAb-nCPd2rQ" target="_blank" rel="noopener noreferrer">Watch More</a>
-				</div>
+		<div class="split-layout">
+			<div class="tagline split-copy">
+				<h3>Welcome to the<br />Mustache Bash</h3>
+				<h4>The Funkiest Disco Day On Earth</h4>
+				<a class="watch-more desktop-watch" href="https://youtu.be/dAb-nCPd2rQ" target="_blank" rel="noopener noreferrer">Watch More</a>
 			</div>
-		</PageContainer>
+			<div class="video split-media">
+				<a href="https://youtu.be/dAb-nCPd2rQ" target="_blank">
+					<picture>
+						<source media="(width < 680px)" srcset={videoCoverMobileImg.src} width={videoCoverMobileImg.width} height={videoCoverMobileImg.height} />
+						<img src={videoCoverImg.src} width={videoCoverImg.width} height={videoCoverImg.height} alt="The Mustache Bash Experience" />
+					</picture>
+				</a>
+				<a class="watch-more mobile-watch" href="https://youtu.be/dAb-nCPd2rQ" target="_blank" rel="noopener noreferrer">Watch More</a>
+			</div>
+		</div>
 	</section>
 
 	<section id="intro">
-		<PageContainer>
-			<div class="flex-row">
-				<div class="intro-image">
-					<ResponsiveImage src={introImg} alt="A mustached man wearing mirrored sunglasses at the beach. Lineup dropping soon!" />
-				</div>
-
-				<div class="intro-text">
-					<h4>Looking Back...<br />Bashing Forward</h4>
-					<p>
-						We’re still saddle-sore from the 2026 Mustache Bash—and wow, San Diego showed up to shine. The sun was beaming, the vibes were pristine, and Bashers turned
-						Mission Bay into a disco daydream. History was made with the first-ever Stache-N-Fashion Show where our community proved once again that style is the essence
-						of funk. And then there was that moment—Danilo Plessow closing out the night on the beach at the Fire Stage. A sweaty, shimmering, soul-lifting finale that
-						reminded all of us why we Bash in the first place.
-					</p>
-					<p>We’re bringing it back around on March 27, 2027—ready to funk harder and brighter than ever before. Lock in your passes, partner. We’re in for another wild ride.</p>
-					<div class="follow-button"><a class="ghost-button" href="#tickets">Get&nbsp;Tickets</a></div>
-				</div>
+		<div class="split-layout">
+			<div class="intro-image split-media">
+				<ResponsiveImage src={introImg} alt="A mustached man wearing mirrored sunglasses at the beach. Lineup dropping soon!" />
 			</div>
-		</PageContainer>
+
+			<div class="intro-text split-copy">
+				<h4>Looking Back...<br />Bashing Forward</h4>
+				<p>
+					We’re still saddle-sore from the 2026 Mustache Bash—and wow, San Diego showed up to shine. The sun was beaming, the vibes were pristine, and Bashers turned
+					Mission Bay into a disco daydream. History was made with the first-ever Stache-N-Fashion Show where our community proved once again that style is the essence
+					of funk. And then there was that moment—Danilo Plessow closing out the night on the beach at the Fire Stage. A sweaty, shimmering, soul-lifting finale that
+					reminded all of us why we Bash in the first place.
+				</p>
+				<p>We’re bringing it back around on March 27, 2027—ready to funk harder and brighter than ever before. Lock in your passes, partner. We’re in for another wild ride.</p>
+				<div class="follow-button"><a class="ghost-button" href="#tickets">Get&nbsp;Tickets</a></div>
+			</div>
+		</div>
 
 		<PresaleTicker />
 	</section>
@@ -100,28 +96,48 @@ import ResponsiveImage from '@/components/ResponsiveImage.astro';
 	]}/>
 
 	<section id="venue">
-		<PageContainer><div class="flex-row">
-			<div class="venue-description section-description"><h3 class="section-title">Venue</h3><h4 class="section-subtitle">Mariner’s Point Park, <br class="venue-mobile-break" />Mission Beach</h4>
-				<p class="section-copy">Sand, sailboats and a psychedelic sunset. Other than that, expect that same ole boogie by the bay. Studio 54-style disco? Yup. Free-for-all roller rink? Double yup. Bottomless bars, three stages, live funk bands, disco DJs and thousands of funky souls spirited in their '70s best? You funkin' betcha!</p>
+		<div class="split-layout">
+			<div class="venue-description section-description split-copy">
+				<h3 class="section-title">Venue</h3>
+				<h4 class="section-subtitle">Mariner’s Point Park, <br class="venue-mobile-break" />Mission Beach</h4>
+				<p class="section-copy">
+					Sand, sailboats and a psychedelic sunset. Other than that, expect that same ole boogie by the bay. Studio 54-style disco? Yup. Free-for-all roller rink? Double yup.
+					Bottomless bars, three stages, live funk bands, disco DJs and thousands of funky souls spirited in their '70s best? You funkin' betcha!
+				</p>
 				<a class="ghost-button" href="https://maps.google.com/?q=Mariners+Point+Park+San+Diego" target="_blank" rel="noopener noreferrer">Get Directions</a>
-			</div><div class="venue-image"><img src={venueImg.src} width={venueImg.width} height={venueImg.height} alt="Mariner’s Point Park" /></div>
-		</div></PageContainer>
+			</div>
+			<div class="split-media">
+				<img src={venueImg.src} width={venueImg.width} height={venueImg.height} alt="Mariner’s Point Park" />
+			</div>
+		</div>
 	</section>
 	<section class="photo-break"><img src={photoBreakImg.src} alt="Bashers dancing at the festival" /></section>
 
 	<GalleryPreview desktopLinkLabel="View the Archive" />
 
-	<section id="vip"><PageContainer><div class="flex-row">
-		<div class="vip-description section-description"><h3 class="section-title">VIP Experience</h3><h4 class="section-subtitle">Upgrade Your Ticket</h4>
-			<p class="section-copy">If you've ever Bashed, you know it's one big VIP experience! But back again by popular demand, we present the Bash VIP experience for those with a taste for extra space. There's only a handful of these bad mamajamas available so get 'em while the gettin's good! VIP Ticket includes:</p>
-			<p class="section-copy">Dedicated VIP Entry Lanes<br />
-				Exclusive VIP Viewing Area<br />
-				Shaded Lounge Space with Comfy Furniture<br />
-				Premium VIP-Only Bars<br />
-				Private VIP Restrooms</p>
-			<a class="ghost-button" href="#tickets">Get Tickets</a>
-		</div><div class="vip-image"><img src={vipImg.src} alt="A man in a white suit beside a white horse" /></div>
-	</div></PageContainer></section>
+	<section id="vip">
+		<div class="split-layout">
+			<div class="vip-description section-description split-copy">
+				<h3 class="section-title">VIP Experience</h3>
+				<h4 class="section-subtitle">Upgrade Your Ticket</h4>
+				<p class="section-copy">
+					If you've ever Bashed, you know it's one big VIP experience! But back again by popular demand, we present the Bash VIP experience for those with a taste for extra space.
+					There's only a handful of these bad mamajamas available so get 'em while the gettin's good! VIP Ticket includes:
+				</p>
+				<p class="section-copy">
+					Dedicated VIP Entry Lanes<br />
+					Exclusive VIP Viewing Area<br />
+					Shaded Lounge Space with Comfy Furniture<br />
+					Premium VIP-Only Bars<br />
+					Private VIP Restrooms
+				</p>
+				<a class="ghost-button" href="#tickets">Get Tickets</a>
+			</div>
+			<div class="split-media">
+				<img src={vipImg.src} width={vipImg.width} height={vipImg.height} alt="A man in a white suit beside a white horse" />
+			</div>
+		</div>
+	</section>
 	<NewsletterSignup design2027 />
 	<section id="event-faq" aria-labelledby="event-faq-title">
 		<PageContainer>
@@ -151,10 +167,6 @@ import ResponsiveImage from '@/components/ResponsiveImage.astro';
 
 <style>
 	.photo-break img { display: block; width: 100%; height: auto; }
-	#venue img, #vip img { display: block; max-width: 100%; height: auto; }
-	#vip { background: #dfe3e6; }
-	#vip .vip-image { overflow: hidden; }
-	#vip .vip-image img { width: 100%; }
 	#event-faq {
 		background: #fff;
 		padding: 5.625rem 0 7.25rem;
@@ -187,7 +199,6 @@ import ResponsiveImage from '@/components/ResponsiveImage.astro';
 		text-decoration: underline;
 		overflow-wrap: anywhere;
 	}
-	@media (max-width: 600px) { #vip .vip-image { margin: 2em -1.875em 0; } }
 	#hero {
 		background: #e0e5e8;
 		box-sizing: border-box;
@@ -200,7 +211,6 @@ import ResponsiveImage from '@/components/ResponsiveImage.astro';
 	}
 	#tagline-video {
 		background-color: #e0e5e8;
-		padding-bottom: 2em;
 	}
 	@media (max-width: 679px) {
 		#hero,
@@ -209,12 +219,7 @@ import ResponsiveImage from '@/components/ResponsiveImage.astro';
 		}
 	}
 	#tagline-video .tagline {
-		flex: 3 1;
-	}
-	@media (min-width: 770px) {
-		#tagline-video .tagline {
-			padding-top: 3em;
-		}
+		padding-block: 2rem;
 	}
 	#tagline-video .tagline h3 {
 		font-weight: 500;
@@ -228,9 +233,6 @@ import ResponsiveImage from '@/components/ResponsiveImage.astro';
 	}
 	#tagline-video .tagline h3.next-line {
 		margin: 0;
-	}
-	#tagline-video .video {
-		flex: 5 1;
 	}
 	#tagline-video .tagline h4 {
 		margin: 0.5em 0 1em;
@@ -251,21 +253,13 @@ import ResponsiveImage from '@/components/ResponsiveImage.astro';
 		background: #000;
 		color: #fff;
 	}
-	#tagline-video .video img {
-		border-radius: 16px;
-	}
 	#tagline-video .mobile-watch { display: none; }
-	@media (max-width: 600px) {
+	@media (width < 680px) {
 		#tagline-video {
 			padding-bottom: 3.75rem;
 		}
-		#tagline-video .flex-row {
-			margin-inline: calc(clamp(1.125rem, 5.56vw, 1.5rem) - 1.875rem);
-		}
 		#tagline-video .tagline {
-			width: auto;
-			padding: 0;
-			margin: 0 0 1.875rem;
+			padding-block: 0 1.875rem;
 		}
 		#tagline-video .tagline h3,
 		#tagline-video .tagline h4 {
@@ -317,15 +311,8 @@ import ResponsiveImage from '@/components/ResponsiveImage.astro';
 	}
 	#intro .intro-text {
 		--type-scale-x: 0.936;
-		flex: 3 1;
-		padding: 3rem 0;
+		padding-block: 3rem;
 		color: #e1e5e8;
-	}
-	@media (min-width: 770px) {
-		#intro .intro-text {
-			margin-left: 7em;
-			align-self: center;
-		}
 	}
 	#intro .intro-text h4 {
 		margin: 0 0 1rem;
@@ -345,10 +332,9 @@ import ResponsiveImage from '@/components/ResponsiveImage.astro';
 		font-size: 1.125rem;
 		line-height: 1.5rem;
 	}
-	@media (max-width: 600px) {
+	@media (width < 680px) {
 		#intro .intro-text {
-			margin-inline: -0.625rem;
-			padding: 3.25rem 0 4rem;
+			padding-block: 3.25rem 4rem;
 		}
 		#intro .intro-text h4 {
 			font-size: min(3.75rem, 16.667vw);
@@ -369,10 +355,6 @@ import ResponsiveImage from '@/components/ResponsiveImage.astro';
 	#intro .intro-text .ghost-button:hover {
 		background: #fff;
 		color: #000;
-	}
-	#intro .intro-image {
-		flex: 4 1;
-		margin: 0 -1.875em;
 	}
 	#lineup .lineup-image {
 		margin: 0 -1.875em;
@@ -497,8 +479,6 @@ import ResponsiveImage from '@/components/ResponsiveImage.astro';
 	}
 	#venue {
 		background-color: #e1e5e8;
-		padding-top: 4.5em;
-		padding-bottom: 7em;
 	}
 	#venue h4 {
 		margin-top: 0;
@@ -506,17 +486,8 @@ import ResponsiveImage from '@/components/ResponsiveImage.astro';
 	#venue p {
 		margin-bottom: 2em;
 	}
-	#venue .venue-image,
 	#venue .venue-description {
-		flex: 1 0 50%;
-		box-sizing: border-box;
-	}
-	#venue .venue-image {
-		position: relative;
-		padding: 2em 0 3em;
-	}
-	#venue .venue-description {
-		padding: 1.25em 4.375em 0 0;
+		padding-block: 3rem;
 	}
 	#venue .ghost-button {
 		color: #000000;
@@ -527,20 +498,9 @@ import ResponsiveImage from '@/components/ResponsiveImage.astro';
 		background: #000;
 		color: #fff;
 	}
-	@media (max-width: 600px) {
-		#venue {
-			padding: 0;
-		}
+	@media (width < 680px) {
 		#venue .venue-description {
-			order: 1;
-			padding: 3rem 0 0;
-		}
-		#venue .venue-image {
-			order: 2;
-		}
-		#venue .venue-image img {
-			height: auto;
-			max-width: 100%;
+			padding-bottom: 2rem;
 		}
 	}
 	#preparty {
@@ -683,16 +643,9 @@ import ResponsiveImage from '@/components/ResponsiveImage.astro';
 	}
 	#vip {
 		background: #e1e5e8;
-		padding: 5.5em 0 3.75em;
-		overflow: hidden;
 	}
 	#vip .vip-description {
-		flex: 3 1;
-	}
-	@media (min-width: 770px) {
-		#vip .vip-description {
-			margin-right: 7em;
-		}
+		padding-block: 3rem;
 	}
 	#vip .vip-description h4 {
 		color: #000000;
@@ -716,35 +669,9 @@ import ResponsiveImage from '@/components/ResponsiveImage.astro';
 		background: #000;
 		color: #fff;
 	}
-	@media (max-width: 769px) {
-		#vip .vip-description .ghost-button {
-			display: inline-block;
-			margin-bottom: 3em;
-		}
-	}
-	#vip .vip-image {
-		flex: 4 1;
-		margin: 0 -2em;
-	}
-	@media (min-width: 770px) {
-		#vip .vip-image {
-			margin: -6.25em -2em -6.25em;
-		}
-	}
-	@media (max-width: 600px) {
-		#vip {
-			padding: 0;
-		}
+	@media (width < 680px) {
 		#vip .vip-description {
-			order: 1;
-			padding: 2em 0 0;
-		}
-		#vip .vip-image {
-			order: 2;
-		}
-		#vip .vip-image img {
-			height: auto;
-			max-width: 100%;
+			padding-block: 2rem;
 		}
 	}
 	#hotels {
@@ -888,9 +815,6 @@ import ResponsiveImage from '@/components/ResponsiveImage.astro';
 		transform-origin: center;
 	}
 	@media (max-width: 600px) {
-		.san-diego .section-description {
-			margin-inline: -0.625rem;
-		}
 		.san-diego .section-description > :is(.section-subtitle, .section-copy) {
 			width: calc(100% / var(--section-type-width));
 			transform: scaleX(var(--section-type-width));

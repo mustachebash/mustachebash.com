@@ -100,32 +100,23 @@ const mobileVideoId = 'sAiQslMPP7M';
 	</section>
 
 	<section id="photo-break">
-		<div class="photo-wrapper">
-			<Image
-				layout="full-width"
-				src={photoBreakImg}
-				format="webp"
-				sizes="(min-width: 1230px) 1170px, (min-width: 680px) calc(100vw - 60px), 100vw"
-				quality={64}
-				alt="Gallery"
-			/>
-		</div>
+		<Image layout="full-width" src={photoBreakImg} format="webp" quality={64} alt="A crowd dancing beneath the Mustache Bash tent" />
 	</section>
 
 	<GalleryPreview />
 
 	<section id="intro" aria-labelledby="bash-title">
-		<div class="intro-layout">
+		<div class="split-layout">
 			<Image
-				class="intro-image"
+				class="split-media"
 				src={introImg}
 				layout="constrained"
 				widths={[360, 600, 700, 960, introImg.width]}
-				sizes="(min-width: 1230px) 585px, (min-width: 680px) calc(50vw - 30px), 100vw"
+				sizes="(min-width: 680px) 50vw, 100vw"
 				quality={74}
 				alt="Disco collage with a sign reading The Bash returns 03.27.27"
 			/>
-			<div class="intro-text">
+			<div class="intro-text split-copy">
 				<h2 id="bash-title">The Bash</h2>
 				<p class="intro-subtitle">Enter an Otherworldly<br />Phenomenon of Funk</p>
 				<p class="intro-copy">
@@ -482,18 +473,9 @@ const mobileVideoId = 'sAiQslMPP7M';
 		background-color: #000;
 		color: #e1e5e8;
 	}
-	.intro-layout {
-		display: grid;
-	}
-	#intro .intro-image {
-		display: block;
-		width: 100%;
-		height: auto;
-	}
 	.intro-text {
-		box-sizing: content-box;
-		max-width: 18rem;
-		padding: 3.25rem 1.25rem 3.75rem;
+		--split-copy-width: 22rem;
+		padding-block: 3.25rem 3.75rem;
 	}
 	#bash-title,
 	.intro-subtitle {
@@ -539,23 +521,8 @@ const mobileVideoId = 'sAiQslMPP7M';
 		color: #000;
 	}
 	@media (min-width: 680px) {
-		#photo-break .photo-wrapper,
-		.intro-layout {
-			width: min(calc(100% - 3.75rem), 1170px);
-			margin-inline: auto;
-		}
-		.intro-layout {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-			align-items: center;
-		}
-		#intro .intro-image {
-			height: 100%;
-			object-fit: cover;
-		}
 		.intro-text {
-			justify-self: center;
 			padding-block: 2rem 4rem;
-			padding-left: 2.25rem;
 		}
 		#bash-title {
 			font-size: clamp(4.5rem, 8vw, 6.25rem);
@@ -676,11 +643,8 @@ const mobileVideoId = 'sAiQslMPP7M';
 		user-select: none;
 		position: relative;
 	}
-	#photo-break .photo-wrapper {
-		text-align: center;
-	}
-	#photo-break .photo-wrapper img {
-		max-width: 100%;
+	#photo-break img {
+		width: 100%;
 		height: auto;
 		display: block;
 	}
