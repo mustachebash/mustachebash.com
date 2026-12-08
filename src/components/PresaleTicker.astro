@@ -2,7 +2,7 @@
 const presaleMessage = 'Limited Supply Available ••• Presale Tickets on Sale Now •••';
 ---
 
-<p class="presale-ticker">
+<a class="presale-ticker" href="/san-diego#tickets">
 	<span class="presale-ticker-message">{presaleMessage}</span>
 	<span class="presale-ticker-track" aria-hidden="true">
 		{[0, 1].map(() => (
@@ -11,10 +11,11 @@ const presaleMessage = 'Limited Supply Available ••• Presale Tickets on Sa
 			</span>
 		))}
 	</span>
-</p>
+</a>
 
 <style>
 	.presale-ticker {
+		display: block;
 		overflow: hidden;
 		margin: 0;
 		padding: 0.6875rem 0;
@@ -44,8 +45,12 @@ const presaleMessage = 'Limited Supply Available ••• Presale Tickets on Sa
 	.presale-ticker-group > span {
 		padding-inline: 0.125em;
 	}
-	.presale-ticker:hover .presale-ticker-track {
+	.presale-ticker:is(:hover, :focus-visible) .presale-ticker-track {
 		animation-play-state: paused;
+	}
+	.presale-ticker:focus-visible {
+		outline: 2px solid #fff;
+		outline-offset: -4px;
 	}
 	@keyframes presale-ticker-scroll {
 		to {

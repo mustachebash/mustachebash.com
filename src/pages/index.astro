@@ -1,4 +1,5 @@
 ---
+import HeroBanner from '@/components/HeroBanner.astro';
 import Layout from '../layouts/Layout.astro';
 
 import { Image } from 'astro:assets';
@@ -11,6 +12,7 @@ import PresaleTicker from '../components/PresaleTicker.astro';
 import opengraphImg from './_img/opengraph-image.jpg';
 
 import heroImg from './_img/hero.webp';
+import heroAvif from './_img/hero.avif';
 import heroImgMobile from './_img/hero-mobile.webp';
 import videoCoverImg from './_img/home-video-still.jpg';
 import videoCoverMobileImg from './_img/home-video-still-mobile.jpg';
@@ -31,15 +33,7 @@ const mobileVideoId = 'sAiQslMPP7M';
 	openGraphDescription="A party, a reunion, an excuse to take pride in the dirty fuzz you fertilize above your upper lip. Whatever you call it, let it be known: The Mustache Bash is calling."
 >
 	<section id="hero">
-		<PageContainer>
-			<div class="graphics">
-				<picture>
-					<source media="(min-width: 680px)" srcset={heroImg.src} />
-					<source srcset={heroImgMobile.src} width={heroImgMobile.width} height={heroImgMobile.height} />
-					<img src={heroImg.src} width={heroImg.width} height={heroImg.height} alt="The Mustache Bash" />
-				</picture>
-			</div>
-		</PageContainer>
+		<HeroBanner desktop={heroImg} desktopAvif={heroAvif} mobile={heroImgMobile} alt="The Mustache Bash. Mission Beach, San Diego." />
 	</section>
 
 	<section id="tagline-video">
@@ -118,7 +112,7 @@ const mobileVideoId = 'sAiQslMPP7M';
 		</div>
 	</section>
 
-	<GalleryPreview subtitleEnding="From Past Years" />
+	<GalleryPreview />
 
 	<section id="intro" aria-labelledby="bash-title">
 		<Image
@@ -303,23 +297,11 @@ const mobileVideoId = 'sAiQslMPP7M';
 		background: #e1e6e9;
 		box-sizing: border-box;
 	}
-	#hero .container-1230 {
-		position: relative;
-	}
 	@media (max-width: 600px) {
 		#hero {
 			height: auto;
 			padding-bottom: 3em;
 		}
-	}
-	#hero .graphics {
-		margin-left: -1.875em;
-		margin-right: -1.875em;
-	}
-	#hero .graphics img {
-		display: block;
-		width: 100%;
-		height: auto;
 	}
 	#tagline-video {
 		background-color: #e1e6e9;
@@ -548,8 +530,8 @@ const mobileVideoId = 'sAiQslMPP7M';
 		letter-spacing: 0.05em;
 	}
 	#intro .intro-link:hover {
-		background-color: #e1e5e8;
-		border-color: #e1e5e8;
+		background-color: #fff;
+		border-color: #fff;
 		color: #000;
 	}
 	@media (min-width: 680px) {

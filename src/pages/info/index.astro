@@ -1,4 +1,5 @@
 ---
+import HeroBanner from '@/components/HeroBanner.astro';
 import Layout from '@/layouts/Layout.astro';
 
 import PageContainer from '@/components/PageContainer.astro';
@@ -17,15 +18,7 @@ import heroImgMobile from './_img/hero-mobile.jpg';
 	openGraphDescription="A party, a reunion, an excuse to take pride in the dirty fuzz you fertilize above your upper lip. Whatever you call it, let it be known: The Mustache Bash is calling."
 >
 	<section id="hero">
-		<PageContainer>
-			<div class="graphics">
-				<picture>
-					<source media="(min-width: 680px)" srcset={heroImg.src} />
-					<source srcset={heroImgMobile.src} />
-					<img src={heroImg.src} alt="Mustache Bash FAQs" />
-				</picture>
-			</div>
-		</PageContainer>
+		<HeroBanner desktop={heroImg} mobile={heroImgMobile} alt="Mustache Bash FAQs" />
 	</section>
 
 	<section id="intro">
@@ -195,9 +188,6 @@ import heroImgMobile from './_img/hero-mobile.jpg';
 			box-sizing: border-box;
 		}
 
-		#hero .container-1230 {
-			position: relative;
-		}
 
 		@media (max-width: 600px) {
 			#hero {
@@ -207,15 +197,7 @@ import heroImgMobile from './_img/hero-mobile.jpg';
 			}
 		}
 
-		#hero .graphics {
-			margin-left: -1.875em;
-			margin-right: -1.875em;
-		}
 
-		#hero .graphics img,
-		#hero .graphics picture {
-			max-width: 100%;
-		}
 
 		#intro {
 			background-color: #dfe3e6;

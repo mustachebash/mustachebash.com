@@ -155,6 +155,12 @@ const { eventIds } = Astro.props;
 <style is:global>
 	#tickets {
 		background: #ffffff;
+		scroll-margin-top: 5.625rem;
+	}
+	@media (max-width: 600px) {
+		#tickets {
+			scroll-margin-top: 4.8125rem;
+		}
 	}
 	#tickets h4 {
 		margin-top: 0;

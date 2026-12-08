@@ -15,7 +15,6 @@ interface Props {
 }
 
 const { title, openGraphTitle, openGraphDescription, openGraphImage, jsonLD, robots, bodyClass } = Astro.props;
-const traditionDesign = bodyClass === 'tradition-page';
 
 // This allows us to use an absolute URL but still process and hash the image name
 const ogImageURL = openGraphImage ? new URL(openGraphImage.src, Astro.site).href : '';
@@ -208,42 +207,19 @@ const ogImageURL = openGraphImage ? new URL(openGraphImage.src, Astro.site).href
 						<p>In San Diego</p>
 						<p>March 27, 2027</p>
 					</div>
-					<div class="tickets-nav-mobile"><a href="/san-diego#tickets">{traditionDesign ? 'TICKETS' : 'GET TICKETS'}</a></div>
-					<div id="menu-icon">
-						<div></div>
-						<div></div>
-						<div></div>
-					</div>
-					<nav>
+					<div class="tickets-nav-mobile"><a href="/san-diego#tickets">Tickets</a></div>
+					<button id="menu-icon" type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-navigation">
+						<span></span>
+						<span></span>
+						<span></span>
+					</button>
+					<nav id="main-navigation" aria-label="Main navigation">
 						<ul>
 							<li><a href="/san-diego">San Diego</a></li>
-							{!traditionDesign && <li><a href="/san-francisco">San Francisco</a></li>}
 							<li><a href="/tradition">The Bash</a></li>
 							<li><a href="/gallery">Gallery</a></li>
 							<li><a href="/info">Info</a></li>
 							<li class="tickets-nav"><a href="/san-diego#tickets">GET TICKETS</a></li>
-							{!traditionDesign && (
-								<>
-									<li class="social">
-										<a href="https://www.facebook.com/MustacheBashSD/" target="_blank">
-											<svg class="facebook-icon social-icon" aria-labelledby="simpleicons-facebook-icon" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
-												><title id="simpleicons-facebook-icon">Facebook icon</title><path
-													d="M22.676 0H1.324C.593 0 0 .593 0 1.324v21.352C0 23.408.593 24 1.324 24h11.494v-9.294H9.689v-3.621h3.129V8.41c0-3.099 1.894-4.785 4.659-4.785 1.325 0 2.464.097 2.796.141v3.24h-1.921c-1.5 0-1.792.721-1.792 1.771v2.311h3.584l-.465 3.63H16.56V24h6.115c.733 0 1.325-.592 1.325-1.324V1.324C24 .593 23.408 0 22.676 0"
-												></path></svg
-											>
-										</a>
-									</li>
-									<li class="social">
-										<a href="https://www.instagram.com/themustachebash" target="_blank">
-											<svg class="instagram-icon social-icon" aria-labelledby="simpleicons-instagram-icon" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
-												><title id="simpleicons-instagram-icon">Instagram icon</title><path
-													d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"
-												></path></svg
-											>
-										</a>
-									</li>
-								</>
-							)}
 						</ul>
 					</nav>
 				</div>
@@ -309,41 +285,37 @@ const ogImageURL = openGraphImage ? new URL(openGraphImage.src, Astro.site).href
 			<nav>
 				<ul>
 					<li><a href="/san-diego">San Diego</a></li>
-					{!traditionDesign && <li><a href="/san-francisco">San Francisco</a></li>}
-					<li><a href="/tradition">{traditionDesign ? 'The Bash' : 'Tradition'}</a></li>
+					<li><a href="/tradition">The Bash</a></li>
 					<li><a href="/gallery">Gallery</a></li>
 					<li><a href="/info">Info</a></li>
-					{traditionDesign && <li><a href="/san-diego#tickets">Get Tickets</a></li>}
+					<li><a href="/san-diego#tickets">Get Tickets</a></li>
 				</ul>
 			</nav>
-			<aside class="social">
-				{traditionDesign && (
-					<a class="recap-link" href="https://youtu.be/dAb-nCPd2rQ" aria-label="Watch the Mustache Bash recap on YouTube">
-						<svg class="social-icon" aria-hidden="true" viewBox="0 0 24 24">
-							<path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z" />
+			<div class="social" role="group" aria-label="Social links">
+				<a href="https://youtu.be/dAb-nCPd2rQ" aria-label="YouTube">
+					<svg class="social-icon" aria-hidden="true" viewBox="0 0 24 24">
+						<path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z" />
 						</svg>
-					</a>
-				)}
-				<a href="https://www.facebook.com/MustacheBashSD/">
+				</a>
+				<a href="https://www.instagram.com/themustachebash/" aria-label="Instagram">
+					<svg class="instagram-icon social-icon" aria-labelledby="simpleicons-instagram-icon" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+						><title id="simpleicons-instagram-icon">Instagram icon</title><path
+							d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"
+							></path></svg
+					>
+				</a>
+				<a href="https://www.facebook.com/MustacheBashSD/" aria-label="Facebook">
 					<svg class="facebook-icon social-icon" aria-labelledby="simpleicons-facebook-icon" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
 						><title id="simpleicons-facebook-icon">Facebook icon</title><path
 							d="M22.676 0H1.324C.593 0 0 .593 0 1.324v21.352C0 23.408.593 24 1.324 24h11.494v-9.294H9.689v-3.621h3.129V8.41c0-3.099 1.894-4.785 4.659-4.785 1.325 0 2.464.097 2.796.141v3.24h-1.921c-1.5 0-1.792.721-1.792 1.771v2.311h3.584l-.465 3.63H16.56V24h6.115c.733 0 1.325-.592 1.325-1.324V1.324C24 .593 23.408 0 22.676 0"
 						></path></svg
 					>
 				</a>
-				<a href="https://www.instagram.com/themustachebash/" target="_blank">
-					<svg class="instagram-icon social-icon" aria-labelledby="simpleicons-instagram-icon" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
-						><title id="simpleicons-instagram-icon">Instagram icon</title><path
-							d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"
-							fill="#061f39"></path></svg
-					>
-				</a>
-				{!traditionDesign && <a class="instagram-link" href="instagram://tag?name=themustachebash" target="_blank">#themustachebash</a>}
-			</aside>
+			</div>
 			<p id="privacy-refund">
 				<a href="/privacy-policy" target="_blank">Privacy Policy</a> - All Sales are Final
 			</p>
-			<p id="copyright">&copy;2011-2026 Mustache Bash. All Rights Reserved.</p>
+			<p id="copyright">&copy;2011-2026 Mustache Bash. All rights reserved.</p>
 		</footer>
 	</body>
 </html>
@@ -367,7 +339,7 @@ const ogImageURL = openGraphImage ? new URL(openGraphImage.src, Astro.site).href
 		letter-spacing: 2px;
 		text-align: center;
 	}
-	@media (min-width: 600px) {
+	@media (width > 600px) {
 		nav li {
 			margin-bottom: 0;
 			display: inline-block;
@@ -410,12 +382,14 @@ const ogImageURL = openGraphImage ? new URL(openGraphImage.src, Astro.site).href
 		/* 118/16 */
 	}
 	@media (max-width: 600px) {
+		header :global(.container) {
+			padding-inline: 1.25rem;
+		}
 		header .logo {
 			position: relative;
 			top: 4px;
-			width: 5.75em;
-			/* 92/16 */
-			flex: 0 3 6em;
+			width: 5.25rem;
+			flex: 0 3 5.25rem;
 		}
 	}
 	header .date-callout {
@@ -430,7 +404,7 @@ const ogImageURL = openGraphImage ? new URL(openGraphImage.src, Astro.site).href
 		text-align: left;
 		line-height: 1em;
 		text-transform: uppercase;
-		color: #5472ea;
+		color: #3366ff;
 		margin: 0;
 		margin-bottom: 0.4em;
 	}
@@ -455,15 +429,37 @@ const ogImageURL = openGraphImage ? new URL(openGraphImage.src, Astro.site).href
 		header nav {
 			position: absolute;
 			left: 0;
-			top: 0;
-			/* 90/16 */
+			top: 3.75rem;
 			width: 100%;
 			background: #231917;
-			padding-top: 0;
-			height: 100vh;
+			padding: 0;
+			visibility: hidden;
+		}
+		header #menu-icon.open + nav {
+			visibility: visible;
+			max-height: calc(100dvh - 4.8125rem);
+			overflow-y: auto;
+		}
+		header nav ul {
+			display: grid;
+			gap: 0;
+			max-width: 30rem;
+			margin-inline: auto;
+			padding: 0.5rem 1.875rem 1.25rem;
+		}
+		header nav li {
+			margin: 0;
+			border-bottom: 1px solid rgb(247 241 223 / 24%);
+		}
+		header nav li > a {
+			display: block;
+			padding: 0.75rem 0;
+		}
+		header nav .tickets-nav {
+			display: none;
 		}
 	}
-	@media (min-width: 600px) {
+	@media (width > 600px) {
 		header nav {
 			max-height: 100vh;
 		}
@@ -475,22 +471,30 @@ const ogImageURL = openGraphImage ? new URL(openGraphImage.src, Astro.site).href
 		text-transform: uppercase;
 		color: #f7f1df;
 	}
-	header nav .tickets-nav {
+	header nav .tickets-nav a,
+	header .tickets-nav-mobile a {
+		display: inline-block;
 		background: #f3e339;
 		padding: 0.5em 1.5em;
 		border-radius: 400px;
 	}
-	header nav .tickets-nav a {
-		color: #000000;
+	header nav .tickets-nav a,
+	header .tickets-nav-mobile a {
+		color: #000;
+	}
+	header .tickets-nav-mobile a {
+		padding-inline: 0.875em;
+	}
+	header nav .tickets-nav a:hover,
+	header .tickets-nav-mobile a:hover {
+		background: #fff;
 	}
 	header .tickets-nav-mobile {
 		display: none;
 		position: absolute;
-		left: 140px;
+		left: 50%;
 		top: 3px;
-		background: #f3e339;
-		padding: 0.5em 1em;
-		border-radius: 400px;
+		transform: translateX(-50%);
 		text-transform: uppercase;
 		font-family: 'brandon-grotesque', Helvetica, Arial, sans-serif;
 		font-size: 16px;
@@ -506,57 +510,41 @@ const ogImageURL = openGraphImage ? new URL(openGraphImage.src, Astro.site).href
 	}
 	header #menu-icon {
 		position: absolute;
-		width: 30px;
-		top: 1em;
-		right: 1.875em;
-		/* 30/16 */
+		width: 2.75rem;
+		height: 2.75rem;
+		padding: 0.625rem 0.4375rem;
+		background: transparent;
+		top: 0.375rem;
+		right: 0.8125rem;
 		z-index: 99999;
 	}
-	header #menu-icon div {
+	header #menu-icon span {
+		display: block;
 		height: 4px;
 		background: #ffffff;
 		margin-bottom: 4px;
 		transition: all 300ms;
 	}
-	header #menu-icon div:last-child {
+	header #menu-icon span:last-child {
 		margin-bottom: 0;
 	}
-	@media (min-width: 600px) {
+	@media (width > 600px) {
 		header #menu-icon {
 			display: none;
 		}
 	}
-	header #menu-icon.open div {
+	header #menu-icon.open span {
 		opacity: 0;
 	}
-	header #menu-icon.open div:first-child,
-	header #menu-icon.open div:last-child {
+	header #menu-icon.open span:first-child,
+	header #menu-icon.open span:last-child {
 		opacity: 1;
 	}
-	header #menu-icon.open div:first-child {
+	header #menu-icon.open span:first-child {
 		transform: rotate(45deg) translate3d(5px, 6px, 0);
 	}
-	header #menu-icon.open div:last-child {
+	header #menu-icon.open span:last-child {
 		transform: rotate(-45deg) translate3d(5px, -6px, 0);
-	}
-	header #menu-icon.open + nav {
-		max-height: 1000px;
-	}
-	header .social {
-		display: none;
-		width: 20px;
-		margin: 0;
-		margin-left: 15px;
-		position: relative;
-		top: 4px;
-	}
-	header .social .social-icon {
-		fill: #f7f1df;
-	}
-	@media (min-width: 600px) {
-		header .social {
-			display: inline-block;
-		}
 	}
 	footer {
 		background-color: #ffffff;
@@ -566,7 +554,7 @@ const ogImageURL = openGraphImage ? new URL(openGraphImage.src, Astro.site).href
 	footer #froman {
 		width: 17.3125em;
 		/* 277/16 */
-		margin: 0 auto 60px;
+		margin: 0 auto 2rem;
 	}
 	footer #froman .svg-froman {
 		fill: #302922;
@@ -591,27 +579,26 @@ const ogImageURL = openGraphImage ? new URL(openGraphImage.src, Astro.site).href
 		}
 	}
 	footer .social {
-		margin-top: 20px;
-	}
-	footer .social svg {
-		margin-right: 10px;
-		width: 20px;
-		fill: #302922;
-	}
-	@media (min-width: 600px) {
-		footer .social svg {
-			margin-right: 20px;
-		}
+		display: flex;
+		justify-content: center;
+		gap: 0.875rem;
+		margin-top: 1rem;
 	}
 	footer .social a {
-		color: #302922;
-		font-size: 24px;
-		letter-spacing: 2px;
+		display: grid;
+		place-items: center;
+		width: 2rem;
+		height: 2rem;
+		border-radius: 50%;
+		background: #000;
+		color: #fff;
 	}
-	footer .instagram-link {
-		cursor: default;
-		font-family: 'league-gothic', Helvetica, Arial, sans-serif;
-		text-transform: uppercase;
+	footer .social svg {
+		width: 1.125rem;
+		fill: currentColor;
+	}
+	footer .social a:hover {
+		background: #302922;
 	}
 	footer #privacy-refund {
 		color: #302922;
@@ -623,7 +610,7 @@ const ogImageURL = openGraphImage ? new URL(openGraphImage.src, Astro.site).href
 		color: #302922;
 		text-decoration: underline;
 	}
-	@media (min-width: 600px) {
+	@media (width > 600px) {
 		footer #privacy-refund {
 			font-size: 16px;
 		}
@@ -633,7 +620,7 @@ const ogImageURL = openGraphImage ? new URL(openGraphImage.src, Astro.site).href
 		font-size: 14px;
 		text-align: center;
 	}
-	@media (min-width: 600px) {
+	@media (width > 600px) {
 		footer #copyright {
 			font-size: 16px;
 		}
@@ -665,7 +652,7 @@ const ogImageURL = openGraphImage ? new URL(openGraphImage.src, Astro.site).href
 
 				window.cancelAnimationFrame(scrollAnimationReqId);
 
-				document.querySelector('#menu-icon')?.classList.remove('open');
+				setMenuOpen(false);
 
 				// Offset by 90/77px for the header
 				const offset = window.innerWidth > 768 ? 90 : 77,
@@ -701,10 +688,16 @@ const ogImageURL = openGraphImage ? new URL(openGraphImage.src, Astro.site).href
 		});
 	}
 
-	// Mobile menu
-	document.querySelector('#menu-icon')?.addEventListener('click', e => {
-		if (!(e.currentTarget instanceof Element)) return;
-
-		e.currentTarget.classList.toggle('open');
+	const menu = document.querySelector<HTMLButtonElement>('#menu-icon');
+	function setMenuOpen(open: boolean) {
+		menu?.classList.toggle('open', open);
+		menu?.setAttribute('aria-expanded', String(open));
+	}
+	menu?.addEventListener('click', () => setMenuOpen(menu.getAttribute('aria-expanded') !== 'true'));
+	document.addEventListener('keydown', event => {
+		if (event.key === 'Escape' && menu?.getAttribute('aria-expanded') === 'true') {
+			setMenuOpen(false);
+			menu.focus();
+		}
 	});
 </script>

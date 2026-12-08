@@ -218,7 +218,7 @@ button.yellow {
 	color: #000000;
 }
 button.yellow:hover {
-	background-color: #f6ea69;
+	background-color: #fff;
 }
 button.yellow:active {
 	box-shadow: inset 0 0 6px 0 #ebd80e;
@@ -262,8 +262,8 @@ p {
 }
 .ghost-button {
 	display: block;
-	border: 1px solid #072039;
-	color: #072039;
+	border: 1px solid #000;
+	color: #000;
 	font-size: 1em;
 	/* 16/16 */
 	text-transform: uppercase;
@@ -275,6 +275,6 @@ p {
 	transition: color, background-color, 0.2s;
 }
 .ghost-button:hover {
-	background: #072039;
+	background: #000;
 	color: #ffffff;
 }

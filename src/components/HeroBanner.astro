@@ -1,0 +1,35 @@
+---
+interface Props {
+	desktop: ImageMetadata;
+	desktopAvif?: ImageMetadata;
+	mobile: ImageMetadata;
+	alt: string;
+}
+
+const { desktop, desktopAvif, mobile, alt } = Astro.props;
+---
+
+<picture>
+	<source media="(width < 680px)" srcset={mobile.src} width={mobile.width} height={mobile.height} />
+	{desktopAvif && <source type="image/avif" srcset={desktopAvif.src} width={desktopAvif.width} height={desktopAvif.height} />}
+	<img src={desktop.src} width={desktop.width} height={desktop.height} alt={alt} fetchpriority="high" />
+</picture>
+
+<style>
+	picture,
+	img {
+		display: block;
+		width: 100%;
+		max-width: 100%;
+	}
+	img {
+		height: auto;
+	}
+	@media (width < 680px) {
+		img {
+			aspect-ratio: 1;
+			object-fit: cover;
+			object-position: center top;
+		}
+	}
+</style>
