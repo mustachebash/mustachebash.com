@@ -15,6 +15,7 @@ interface Props {
 }
 
 const { title, openGraphTitle, openGraphDescription, openGraphImage, jsonLD, robots, bodyClass } = Astro.props;
+const upcomingBashDate = 'March 27, 2027';
 
 // This allows us to use an absolute URL but still process and hash the image name
 const ogImageURL = openGraphImage ? new URL(openGraphImage.src, Astro.site).href : '';
@@ -205,7 +206,7 @@ const ogImageURL = openGraphImage ? new URL(openGraphImage.src, Astro.site).href
 					<div class="date-callout">
 						<p>Upcoming Bash</p>
 						<p>In San Diego</p>
-						<p>March 27, 2027</p>
+						<p>{upcomingBashDate}</p>
 					</div>
 					<div class="tickets-nav-mobile"><a href="/san-diego#tickets">Tickets</a></div>
 					<button id="menu-icon" type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-navigation">
@@ -221,6 +222,7 @@ const ogImageURL = openGraphImage ? new URL(openGraphImage.src, Astro.site).href
 							<li><a href="/info">Info</a></li>
 							<li class="tickets-nav"><a href="/san-diego#tickets">GET TICKETS</a></li>
 						</ul>
+						<p class="mobile-menu-date">Upcoming Bash in<br />San Diego {upcomingBashDate}</p>
 					</nav>
 				</div>
 			</PageContainer>
@@ -425,13 +427,16 @@ const ogImageURL = openGraphImage ? new URL(openGraphImage.src, Astro.site).href
 		/* 12/16 */
 		transition: max-height 300ms;
 	}
+	header .mobile-menu-date {
+		display: none;
+	}
 	@media (max-width: 600px) {
 		header nav {
 			position: absolute;
 			left: 0;
 			top: 3.75rem;
 			width: 100%;
-			background: #231917;
+			background: #2d2321;
 			padding: 0;
 			visibility: hidden;
 		}
@@ -439,24 +444,35 @@ const ogImageURL = openGraphImage ? new URL(openGraphImage.src, Astro.site).href
 			visibility: visible;
 			max-height: calc(100dvh - 4.8125rem);
 			overflow-y: auto;
+			overscroll-behavior-y: contain;
 		}
 		header nav ul {
-			display: grid;
-			gap: 0;
 			max-width: 30rem;
 			margin-inline: auto;
-			padding: 0.5rem 1.875rem 1.25rem;
+			padding: 1.875rem 1.25rem 0;
 		}
 		header nav li {
 			margin: 0;
-			border-bottom: 1px solid rgb(247 241 223 / 24%);
+			font-size: 1.0625rem;
 		}
 		header nav li > a {
-			display: block;
-			padding: 0.75rem 0;
+			display: grid;
+			place-items: center;
+			min-height: 3.375rem;
+			color: #fff;
 		}
 		header nav .tickets-nav {
 			display: none;
+		}
+		header .mobile-menu-date {
+			display: block;
+			margin: 1.5rem 0 0;
+			padding: 0 1.25rem 3.375rem;
+			color: #3366ff;
+			font: 700 1.0625rem/1.25 'brandon-grotesque', Helvetica, Arial, sans-serif;
+			letter-spacing: 2px;
+			text-align: center;
+			text-transform: uppercase;
 		}
 	}
 	@media (width > 600px) {
@@ -533,18 +549,27 @@ const ogImageURL = openGraphImage ? new URL(openGraphImage.src, Astro.site).href
 			display: none;
 		}
 	}
+	header #menu-icon.open {
+		top: 0;
+	}
 	header #menu-icon.open span {
 		opacity: 0;
 	}
 	header #menu-icon.open span:first-child,
 	header #menu-icon.open span:last-child {
+		position: absolute;
+		top: calc(50% - 1px);
+		left: calc(50% - 0.5625rem);
+		width: 1.125rem;
+		height: 2px;
+		margin: 0;
 		opacity: 1;
 	}
 	header #menu-icon.open span:first-child {
-		transform: rotate(45deg) translate3d(5px, 6px, 0);
+		transform: rotate(45deg);
 	}
 	header #menu-icon.open span:last-child {
-		transform: rotate(-45deg) translate3d(5px, -6px, 0);
+		transform: rotate(-45deg);
 	}
 	footer {
 		background-color: #ffffff;
