@@ -63,10 +63,7 @@ import ResponsiveImage from '@/components/ResponsiveImage.astro';
 		<PageContainer>
 			<div class="flex-row">
 				<div class="intro-image">
-					<div class="lineup-teaser">
-						<ResponsiveImage src={introImg} alt="A mustached man wearing mirrored sunglasses at the beach" />
-						<span class="lineup-sticker"><span>Lineup<br />Dropping<br />Soon!</span></span>
-					</div>
+					<ResponsiveImage src={introImg} alt="A mustached man wearing mirrored sunglasses at the beach. Lineup dropping soon!" />
 				</div>
 
 				<div class="intro-text">
@@ -376,29 +373,6 @@ import ResponsiveImage from '@/components/ResponsiveImage.astro';
 	#intro .intro-image {
 		flex: 4 1;
 		margin: 0 -1.875em;
-	}
-	.lineup-teaser {
-		position: relative;
-		container-type: inline-size;
-	}
-	.lineup-teaser :global(img) {
-		width: 100%;
-	}
-	.lineup-sticker {
-		position: absolute;
-		top: 79.5%;
-		left: 80.2%;
-		display: grid;
-		align-content: center;
-		width: 17.6%;
-		aspect-ratio: 1;
-		transform: translate(-50%, -50%) rotate(13.5deg);
-		border-radius: 2.4cqw;
-		background: #1583df;
-		color: white;
-		font: 400 4.2cqw/0.94 'league-gothic', 'Arial Narrow', sans-serif;
-		text-align: center;
-		text-transform: uppercase;
 	}
 	#lineup .lineup-image {
 		margin: 0 -1.875em;
