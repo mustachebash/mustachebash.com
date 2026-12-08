@@ -107,7 +107,14 @@ const mobileVideoId = 'sAiQslMPP7M';
 
 	<section id="photo-break">
 		<div class="photo-wrapper">
-			<Image layout="full-width" src={photoBreakImg} format="webp" quality={64} alt="Gallery" />
+			<Image
+				layout="full-width"
+				src={photoBreakImg}
+				format="webp"
+				sizes="(min-width: 1230px) 1170px, (min-width: 680px) calc(100vw - 60px), 100vw"
+				quality={64}
+				alt="Gallery"
+			/>
 		</div>
 	</section>
 
@@ -119,7 +126,7 @@ const mobileVideoId = 'sAiQslMPP7M';
 			src={introImg}
 			layout="constrained"
 			widths={[360, 600, 700, 960, introImg.width]}
-			sizes="(min-width: 680px) 50vw, 100vw"
+			sizes="(min-width: 1230px) 585px, (min-width: 680px) calc(50vw - 30px), 100vw"
 			quality={74}
 			alt="Disco collage with a sign reading The Bash returns 03.27.27"
 		/>
@@ -546,6 +553,11 @@ const mobileVideoId = 'sAiQslMPP7M';
 		color: #000;
 	}
 	@media (min-width: 680px) {
+		#photo-break .photo-wrapper,
+		#intro {
+			width: min(calc(100% - 3.75rem), 1170px);
+			margin-inline: auto;
+		}
 		#intro {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 			align-items: center;
