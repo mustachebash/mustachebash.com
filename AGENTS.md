@@ -27,11 +27,17 @@ stands: for local development, clone `development`, not this repo on its own.
 
 ## Running it
 
-| Context              | How                                                                                                                                                                                                               |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Local dev (humans)   | `docker compose up` from `development`. The `web` service runs `npm start` (`astro dev`) on port 4321 behind the dev nginx proxy at `https://mustachebash.local.mrstache.io` or `https://mustachebash.localhost`. |
-| Cloud agent sessions | Work natively: `npm ci`, then `npm test` and `npm run build`. There is no local API here, so the ticket selector and checkout won't load data. Don't point the site at the production API to work around that.    |
-| Parity gate          | CI builds the real Alpine Docker image. If native and Docker disagree, Docker wins.                                                                                                                               |
+- **Parent checkout with Compose available:** Follow the `development` repo's
+  `AGENTS.md` for setup and integration testing, including in cloud sessions.
+  Run `docker compose up` from `development`. The `web` service runs `npm start`
+  (`astro dev`) on port 4321 behind the dev nginx proxy at
+  `https://mustachebash.local.mrstache.io` or `https://mustachebash.localhost`.
+- **Standalone checkout or no Compose:** Run `npm ci`, then `npm test` and
+  `npm run build` natively.
+- **Browser testing:** If the development API is unavailable, mock API requests
+  before loading the page. Never substitute the production API.
+- **Parity:** CI builds the Alpine Docker image. If native and Docker disagree,
+  Docker wins.
 
 Commands (`package.json`):
 
@@ -96,7 +102,7 @@ apple-developer-merchantid-domain-association   # Apple Pay domain file, served 
   mobile crop switched at `width < 680px`).
 - Prefer `.webp` (and `.avif` for heroes). Keep page images under about
   150 KB; supply a separate mobile crop where the design changes.
-- Give every image meaningful `alt` text.
+- Give informative images meaningful `alt` text. Use `alt=""` for decorative images.
 
 ### Interactivity: vanilla first, React only when state demands it
 
@@ -168,6 +174,12 @@ non-public value to the client schema. Other config: `site` is
 `/assets/`, and production source maps point at
 `https://mustachebash.com/assets/`.
 
+Production builds default to the production API, even when served locally
+with `npm run preview`. `STAGE_PREVIEW` disables purchases and Apple Pay,
+but newsletter signups, ticket transfers and browser error reports can still
+reach production. Route these requests to the development API or mock them
+before testing.
+
 ## Build, CI, staging and releases
 
 - **Dockerfile** is multi-stage on `node:24.12-alpine3.23`: `base` →
@@ -176,8 +188,8 @@ non-public value to the client schema. Other config: `site` is
   with `mustachebash.conf` and the Apple Pay file. The `staging` target is the
   same build with `STAGE_PREVIEW=true`, behind basic auth. The commented-out
   block at the top is the old single-stage file.
-- A new file the build needs must be added to the bind mounts in both the
-  `build` and `staging-build` stages, or the Docker build won't see it.
+- Add new build inputs outside existing bind mounts to both `build` and
+  `staging-build`. Both stages already mount all of `src/`.
 - **CI** (`continuous-integration.yml`, on PRs): `npm cit` (install +
   `npm test`), then builds and pushes the image to `ghcr.io/mustachebash/public`
   and runs `nginx -t` in it. CI does not run `npm run lint`.
@@ -222,8 +234,15 @@ Event-specific values are hard-coded. When rolling to a new Bash, check:
 - Dockerfiles stay multi-stage, with `npm ci` inside the image.
 - Before pushing: `npm test` and `npm run build` must pass. Run
   `npx prettier --check` and `npx eslint` on the files you changed.
-- Check changes at mobile (≤600px) and desktop widths, and with reduced
-  motion for anything animated.
+
+## Visual validation
+
+- For visual changes, capture before and after screenshots at representative
+  mobile (≤600px) and desktop widths. Check for horizontal overflow,
+  unintended wrapping, incorrect image cropping and layout shifts.
+- Test interactive changes with both keyboard and pointer input.
+- Verify animations with reduced motion enabled.
+- Report any visual or functional checks you couldn't complete.
 
 ## Formatting
 
@@ -246,7 +265,7 @@ undefined. So:
 - Default branch is `main`. Branch with a short prefix: `feature/…`, `fix/…`,
   `update/…`.
 - One concern per PR. Describe what changes for a visitor (before/after), and
-  include screenshots for visual changes.
+  include the before and after screenshots for visual changes.
 - Don't merge your own PR, and don't publish releases or tags.
 
 ## Don't
