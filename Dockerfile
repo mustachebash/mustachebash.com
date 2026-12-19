@@ -10,7 +10,7 @@
 # RUN npm run build
 
 # # release
-# FROM nginx:1.27.3-alpine AS release
+# FROM nginx:1.30.6-alpine3.24 AS release
 # # Replace the default config
 # ADD mustachebash.conf /etc/nginx/conf.d/default.conf
 # COPY apple-developer-merchantid-domain-association /etc/nginx/apple-developer-merchantid-domain-association
@@ -18,7 +18,7 @@
 # WORKDIR /static
 
 # Base
-FROM node:24.12-alpine3.23 AS base
+FROM node:24.22.1-alpine3.23 AS base
 RUN mkdir -p /build
 WORKDIR /build
 COPY package.json package-lock.json ./
@@ -51,14 +51,14 @@ RUN --mount=type=cache,target=/root/.npm \
 	--mount=type=bind,source=.env.production,target=.env.production \
 	STAGE_PREVIEW=true npm run build
 
-FROM nginx:1.27.3-alpine AS staging
+FROM nginx:1.30.6-alpine3.24 AS staging
 COPY .do/nginx-staging.conf /etc/nginx/conf.d/default.conf
 COPY --chmod=755 .do/40-staging-auth.sh /docker-entrypoint.d/40-staging-auth.sh
 COPY --from=staging-build /build/dist /static
 WORKDIR /static
 
 # release
-FROM nginx:1.27.3-alpine AS release
+FROM nginx:1.30.6-alpine3.24 AS release
 # Replace the default config
 ADD mustachebash.conf /etc/nginx/conf.d/default.conf
 COPY apple-developer-merchantid-domain-association /etc/nginx/apple-developer-merchantid-domain-association
