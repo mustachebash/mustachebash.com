@@ -170,7 +170,7 @@ const Main = () => {
 					email: recipientEmail.trim()
 				},
 				tickets: tickets
-					.filter(ticket => selectedTransferTickets.includes(ticket.id))
+					.filter(ticket => ticket.status === 'active' && selectedTransferTickets.includes(ticket.id))
 					.map(ticket => ({
 						id: ticket.id,
 						orderId: ticket.orderId,
@@ -179,6 +179,12 @@ const Main = () => {
 			})
 		})
 			.then(response => {
+				if (response.status === 409) {
+					// One or more tickets were checked in or transferred since the page loaded
+					fetchTicketData();
+					setSelectedTransferTickets([]);
+					throw new Error('Only tickets that have not been checked in or transferred can be transferred. Your tickets have been refreshed.');
+				}
 				if (!response.ok) throw new Error('Transfer failed');
 
 				return response;
@@ -191,7 +197,7 @@ const Main = () => {
 			})
 			.catch(e => {
 				console.error(e);
-				alert('Transfer failed');
+				alert(e instanceof Error && e.message !== 'Transfer failed' ? e.message : 'Transfer failed');
 			});
 	}, [recipientName, recipientEmail, selectedTransferTickets, tickets, fetchTicketData]);
 
@@ -389,9 +395,11 @@ const Main = () => {
 											Upgrade
 										</button>
 									)}
-									<button className="yellow" onClick={openTransferDialog}>
-										Transfer
-									</button>
+									{eventTickets.some(ticket => ticket.status === 'active') && (
+										<button className="yellow" onClick={openTransferDialog}>
+											Transfer
+										</button>
+									)}
 								</div>
 								<ul>
 									{[...eventTickets]
@@ -467,20 +475,23 @@ const Main = () => {
 					trust.
 				</p>
 				<ul>
-					{tickets.map(({ id, eventName }, i) => (
-						<li key={id}>
-							<input
-								type="checkbox"
-								value={id}
-								id={`ticket-transfer-${id}-checkbox`}
-								onChange={handleTicketTransferCheckboxChange}
-								checked={selectedTransferTickets.some(tid => tid === id)}
-							/>
-							<label htmlFor={`ticket-transfer-${id}-checkbox`}>
-								#{i + 1} - {eventName}
-							</label>
-						</li>
-					))}
+					{/* Checked in or already transferred tickets can't be transferred */}
+					{tickets
+						.filter(ticket => ticket.status === 'active')
+						.map(({ id, eventName }, i) => (
+							<li key={id}>
+								<input
+									type="checkbox"
+									value={id}
+									id={`ticket-transfer-${id}-checkbox`}
+									onChange={handleTicketTransferCheckboxChange}
+									checked={selectedTransferTickets.some(tid => tid === id)}
+								/>
+								<label htmlFor={`ticket-transfer-${id}-checkbox`}>
+									#{i + 1} - {eventName}
+								</label>
+							</li>
+						))}
 				</ul>
 				<div>
 					<label htmlFor="recipient-name">Recipient Name{recipientNameError ? <span className={styles.labelError}> - Full Name Required</span> : ''}</label>
