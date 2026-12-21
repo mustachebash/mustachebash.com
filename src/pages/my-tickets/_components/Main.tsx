@@ -35,6 +35,15 @@ type Accommodation = {
 	eventDate: string;
 };
 
+// VIP first, then by id. The ticket list and the transfer dialog both number tickets in this order
+const sortTicketsByTier = (a: EventTicket, b: EventTicket) => {
+	// Rank by tier first
+	if (a.admissionTier === 'vip' && b.admissionTier !== 'vip') return -1;
+	if (a.admissionTier !== 'vip' && b.admissionTier === 'vip') return 1;
+
+	return a.id > b.id ? 1 : -1;
+};
+
 const Main = () => {
 	const orderToken = new URLSearchParams(location.search).get('t'),
 		[customer, setCustomer] = useState<Record<string, any> | null>(null),
@@ -304,6 +313,14 @@ const Main = () => {
 		eventsById[eventId].tickets.push(ticket);
 	});
 
+	// Checked in or already transferred tickets can't be transferred. Keep each ticket's number from the list so they match
+	const transferableTickets = Object.values(eventsById).flatMap(({ tickets: eventTickets }) =>
+		[...eventTickets]
+			.sort(sortTicketsByTier)
+			.map((ticket, i) => ({ ...ticket, ticketNumber: i + 1 }))
+			.filter(ticket => ticket.status === 'active')
+	);
+
 	return (
 		<main className={styles.main}>
 			<div className="container-1230">
@@ -402,36 +419,28 @@ const Main = () => {
 									)}
 								</div>
 								<ul>
-									{[...eventTickets]
-										.sort((a, b) => {
-											// Rank by tier first
-											if (a.admissionTier === 'vip' && b.admissionTier !== 'vip') return -1;
-											if (a.admissionTier !== 'vip' && b.admissionTier === 'vip') return 1;
+									{[...eventTickets].sort(sortTicketsByTier).map((ticket, i) => {
+										const { id, orderId, admissionTier } = ticket,
+											ticketId = id.slice(0, 8),
+											confirmationId = orderId.slice(0, 8);
 
-											return a.id > b.id ? 1 : -1;
-										})
-										.map((ticket, i) => {
-											const { id, orderId, admissionTier } = ticket,
-												ticketId = id.slice(0, 8),
-												confirmationId = orderId.slice(0, 8);
-
-											return (
-												<li className={admissionTier === 'vip' ? 'vip-tier' : 'general-tier'} key={id}>
-													<div className="info">
-														<div className="ticket-number">
-															<h2>#{i + 1}</h2>
-														</div>
-														<div className="ticket-tier">
-															<h5>{admissionTier === 'vip' ? <span>VIP &#128378;</span> : window.innerWidth > 420 ? 'General Admission' : 'GA'}</h5>
-														</div>
-														<div className="ticket-ids">
-															<p>Ticket #{ticketId}</p>
-															<p>Confirmation #{confirmationId}</p>
-														</div>
+										return (
+											<li className={admissionTier === 'vip' ? 'vip-tier' : 'general-tier'} key={id}>
+												<div className="info">
+													<div className="ticket-number">
+														<h2>#{i + 1}</h2>
 													</div>
-												</li>
-											);
-										})}
+													<div className="ticket-tier">
+														<h5>{admissionTier === 'vip' ? <span>VIP &#128378;</span> : window.innerWidth > 420 ? 'General Admission' : 'GA'}</h5>
+													</div>
+													<div className="ticket-ids">
+														<p>Ticket #{ticketId}</p>
+														<p>Confirmation #{confirmationId}</p>
+													</div>
+												</div>
+											</li>
+										);
+									})}
 								</ul>
 							</div>
 						))}
@@ -475,23 +484,20 @@ const Main = () => {
 					trust.
 				</p>
 				<ul>
-					{/* Checked in or already transferred tickets can't be transferred */}
-					{tickets
-						.filter(ticket => ticket.status === 'active')
-						.map(({ id, eventName }, i) => (
-							<li key={id}>
-								<input
-									type="checkbox"
-									value={id}
-									id={`ticket-transfer-${id}-checkbox`}
-									onChange={handleTicketTransferCheckboxChange}
-									checked={selectedTransferTickets.some(tid => tid === id)}
-								/>
-								<label htmlFor={`ticket-transfer-${id}-checkbox`}>
-									#{i + 1} - {eventName}
-								</label>
-							</li>
-						))}
+					{transferableTickets.map(({ id, eventName, admissionTier, ticketNumber }) => (
+						<li key={id}>
+							<input
+								type="checkbox"
+								value={id}
+								id={`ticket-transfer-${id}-checkbox`}
+								onChange={handleTicketTransferCheckboxChange}
+								checked={selectedTransferTickets.some(tid => tid === id)}
+							/>
+							<label htmlFor={`ticket-transfer-${id}-checkbox`}>
+								#{ticketNumber} - {admissionTier === 'vip' ? 'VIP' : 'General Admission'} - {eventName}
+							</label>
+						</li>
+					))}
 				</ul>
 				<div>
 					<label htmlFor="recipient-name">Recipient Name{recipientNameError ? <span className={styles.labelError}> - Full Name Required</span> : ''}</label>
