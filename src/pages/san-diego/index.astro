@@ -22,6 +22,10 @@ import photoBreakImg from './_img/photo-break.webp';
 import vipImg from './_img/vip-2027.webp';
 import lineupImg from './_img/lineup.webp';
 import lineupImgMobile from './_img/lineup-mobile.webp';
+import hotelsImg from './_img/hotels.jpg';
+import bahiaImg from './_img/bahia.png';
+import danaImg from './_img/dana.png';
+import hyattImg from './_img/hyatt.png';
 
 import ResponsiveImage from '@/components/ResponsiveImage.astro';
 ---
@@ -121,6 +125,23 @@ import ResponsiveImage from '@/components/ResponsiveImage.astro';
 				Private VIP Restrooms</p>
 			<a class="ghost-button" href="#tickets">Get Tickets</a>
 		</div><div class="vip-image"><img src={vipImg.src} alt="A man in a white suit beside a white horse" /></div>
+	</div></PageContainer></section>
+	<section id="hotels"><PageContainer><div class="flex-row">
+		<div class="hotels-description section-description"><h3 class="section-title">Get a Room</h3><h4 class="section-subtitle">Discounted Hotels Steps from the Bash</h4>
+			<p class="section-copy">...no seriously. The Bash is an all-weekend affair, and with the beachfront location, even locals won't wanna stray far. To keep everyone comfortable for the weekend, we partnered with Mission Beach's top hotels to offer discounted rooms exclusively for Bashers. Book using the links below:</p>
+			<div class="links-flex">
+				<div><a class="ghost-button" href="https://be.synxis.com/?Hotel=64070&Chain=17551&arrive=2027-03-25&adult=1&promo=STACHE" target="_blank" rel="noopener noreferrer">Book the Bahia</a></div>
+				<div><img src={bahiaImg.src} alt="Bahia Resort Hotel" /></div>
+			</div>
+			<div class="links-flex">
+				<div><a class="ghost-button" href="https://res.windsurfercrs.com/ibe/details.aspx?propertyid=17116&nights=7&checkin=03/24/2027&group=2703LWUET&lang=en-us&adults=2" target="_blank" rel="noopener noreferrer">Book the Dana</a></div>
+				<div><img src={danaImg.src} alt="The Dana on Mission Bay" /></div>
+			</div>
+			<div class="links-flex">
+				<div><a class="ghost-button" href="https://www.hyatt.com/events/en-US/group-booking/SANIS/36338199/G-4MUS" target="_blank" rel="noopener noreferrer">Book the Hyatt</a></div>
+				<div><img src={hyattImg.src} alt="Hyatt Regency Mission Bay" /></div>
+			</div>
+		</div><div class="hotels-image"><ResponsiveImage src={hotelsImg} alt="Guests lounging at a vintage motel pool" /></div>
 	</div></PageContainer></section>
 	<NewsletterSignup design2027 />
 	<section id="event-faq" aria-labelledby="event-faq-title">
